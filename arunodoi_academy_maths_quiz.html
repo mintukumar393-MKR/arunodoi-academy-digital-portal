@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Arunodoi Academy Mathematics MCQ Quiz">
+<title>Mathematics Quiz | Arunodoi Academy</title>
+<style>
+:root{--navy:#17365d;--blue:#245b9e;--gold:#f2b544;--bg:#f3f6fb;--ink:#1e293b;--muted:#64748b;--green:#16834a;--red:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+header{background:linear-gradient(120deg,#17365d,#2874b8);color:#fff;padding:28px 16px;text-align:center}
+header .school{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#dbeafe;font-weight:700}
+header h1{margin:7px 0 4px;font-size:clamp(24px,4vw,34px)}
+header p{margin:0;color:#e5efff}
+.wrap{max-width:900px;margin:24px auto;padding:0 14px 40px}
+.panel{background:#fff;border-radius:16px;padding:20px;box-shadow:0 5px 20px rgba(20,45,80,.08);margin-bottom:16px}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.field{flex:1;min-width:190px}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+select,button{font:inherit}
+select{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:var(--ink)}
+button{border:0;border-radius:9px;padding:11px 17px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+button:hover{filter:brightness(.94)}
+button.secondary{background:#e8eef7;color:var(--navy)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin-bottom:12px}
+.progress{height:8px;background:#e8edf5;border-radius:99px;overflow:hidden;margin:8px 0 18px}
+.progress>div{height:100%;width:0;background:var(--gold);transition:width .2s}
+.qnum{color:var(--blue);font-weight:700;font-size:14px}
+.question{font-size:19px;font-weight:700;margin:8px 0 18px}
+.options{display:grid;gap:10px}
+.option{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid #d8e0eb;border-radius:10px;cursor:pointer;background:#fff}
+.option:hover{border-color:#7da5d6;background:#f7faff}
+.option input{margin-top:5px;accent-color:var(--blue)}
+.option.correct{border-color:#69b88a;background:#effaf3}
+.option.wrong{border-color:#e28a82;background:#fff3f2}
+.feedback{margin-top:14px;padding:12px 14px;border-radius:10px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:#effaf3;color:#12643a}
+.feedback.bad{background:#fff3f2;color:#9d2b22}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.score{text-align:center}
+.score .big{font-size:42px;font-weight:800;color:var(--navy)}
+.small{color:var(--muted);font-size:13px}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:8px}
+.notice{font-size:13px;color:#79521a;background:#fff8e8;border:1px solid #f2d99c;padding:12px;border-radius:10px;margin-top:14px}
+@media(max-width:560px){.panel{padding:16px}.question{font-size:17px}.actions button{flex:1}}
+</style>
+</head>
+<body>
+<header>
+  <div class="school">Arunodoi Academy</div>
+  <h1>Mathematics MCQ Quiz</h1>
+  <p>Practise • Learn • Improve</p>
+</header>
+<main class="wrap">
+  <section class="panel">
+    <div class="controls">
+      <div class="field">
+        <label for="lesson">Select lesson</label>
+        <select id="lesson">
+          <option value="all">All lessons (33 questions)</option>
+          <option value="7">Lesson 7 – Linear Equations in One Variable</option>
+          <option value="8">Lesson 8 – Direct and Inverse Proportion</option>
+          <option value="9">Lesson 9 – Comparing Quantities</option>
+          <option value="11">Lesson 11 – Understanding Quadrilaterals</option>
+        </select>
+      </div>
+      <button id="startBtn">Start Quiz</button>
+    </div>
+    <p class="small">Choose a lesson or practise all available questions. Each question gives instant feedback.</p>
+  </section>
+
+  <section id="quizPanel" class="panel hidden">
+    <div class="meta"><span id="lessonName"></span><span id="counter"></span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <div class="qnum" id="qnum"></div>
+    <div class="question" id="question"></div>
+    <div class="options" id="options"></div>
+    <div id="feedback" class="feedback" aria-live="polite"></div>
+    <div class="actions">
+      <button class="secondary" id="quitBtn">Exit Quiz</button>
+      <button id="nextBtn" disabled>Next Question</button>
+    </div>
+  </section>
+
+  <section id="resultPanel" class="panel score hidden">
+    <h2>Quiz Completed!</h2>
+    <div class="big" id="scoreText"></div>
+    <p id="resultMessage"></p>
+    <p class="small" id="resultDetail"></p>
+    <button id="retryBtn">Try Again</button>
+    <button class="secondary" id="changeBtn">Choose Another Lesson</button>
+    <div class="notice"><strong>Teacher's note:</strong> Lesson 9, Question 13 has no matching correct option in the printed choices. The calculated amount is ₹36,300. It is included for practice but excluded from the score.</div>
+  </section>
+  <footer>Arunodoi Academy | Mathematics Practice Quiz</footer>
+</main>
+<script>
+const questions = [
+{lesson:7,q:"The linear equation that represents the statement “4 times the number of coins in my pocket plus 5 more is 29” is:",o:["4x − 5 = 29","4x + 29 = 5","4x + 5 = 29","None of these"],a:2},
+{lesson:7,q:"The value of x in the equation 1/(x + 1) = 5 is:",o:["−4/5","4/5","5/4","−5/4"],a:0},
+{lesson:7,q:"The solution of the equation (x − 2a)/2 = 0 is:",o:["x = 2a − 2","x = 2a","x = 2a + 2","x = −2a"],a:1},
+{lesson:7,q:"Two complementary angles differ by 14°. The angles are:",o:["50°, 36°","53°, 39°","60°, 46°","52°, 38°"],a:3},
+{lesson:7,q:"If 5(x − 3) − 4(x − 2) = 0, the value of x is:",o:["8","−7","−8","7"],a:3},
+{lesson:7,q:"While solving an equation the same number or expression can be:",o:["Added or subtracted on both sides","Multiplied on both sides","Divided, if non-zero on both sides","All of these"],a:3},
+{lesson:7,q:"If 1.8x − 6.3 = −0.3x, then x is equal to:",o:["3","−0.3","0","−1"],a:0},
+
+{lesson:8,q:"The quantity of rice sold by two shopkeepers is in the ratio 3 : 5. If the second shopkeeper sold 25 kg of rice, the quantity sold by the first shopkeeper is:",o:["18 kg","15 kg","20 kg","12 kg"],a:1},
+{lesson:8,q:"If 30 men take 10 days to build a wall, then 25 men will take how many days to build the same wall?",o:["13","11","12","14"],a:2},
+{lesson:8,q:"x is in inverse variation with y. If x is 8 and the constant of variation is 48, the value of y is:",o:["9","13","12","6"],a:3},
+{lesson:8,q:"Pinky bought 15 chocolates for ₹240. Cost of 10 chocolates is:",o:["₹160","₹155","₹150","₹165"],a:0},
+{lesson:8,q:"If p = 4q, then p and q vary ______ with each other.",o:["Inversely","Directly","Insufficient information","None of these"],a:1},
+{lesson:8,q:"2 men can do a piece of work in 10 days. How many men are needed to complete the work in 5 days?",o:["5 men","8 men","4 men","6 men"],a:2},
+{lesson:8,q:"10 computer operators can type 120 pages in 2 hours. How many operators should work if the job is to be completed in 30 minutes?",o:["40","45","50","55"],a:0},
+
+{lesson:9,q:"The decimal equivalent of 5½% is:",o:["0.55","0.055","5.5","0.0055"],a:1},
+{lesson:9,q:"The ratio 6 : 25 is equal to:",o:["20%","22%","24%","25%"],a:2},
+{lesson:9,q:"If x% of 50 is 2, then the value of x is:",o:["5","4","3","2"],a:1},
+{lesson:9,q:"Sonam saves 15% of her income per month. If she saves ₹450 per month, her income is:",o:["₹4,000","₹2,500","₹3,000","₹3,500"],a:2},
+{lesson:9,q:"If 17% of a certain number of mangoes is equal to 1,360, the number of mangoes is:",o:["8,000","6,000","8,500","7,000"],a:0},
+{lesson:9,q:"The duty on goods worth ₹6,200 at 2½% is:",o:["₹125","₹135","₹145","₹155"],a:3},
+{lesson:9,q:"A single discount equivalent to two successive discounts of 10% and 5% is:",o:["14%","14.5%","15%","15.5%"],a:1},
+{lesson:9,q:"The list price of a book is ₹130. If it is sold at a discount of 15%, its S.P. is:",o:["₹110","₹115","₹110.50","₹115.50"],a:2},
+{lesson:9,q:"Anu purchased a perfume for ₹1,770 including tax. If the rate of tax is 18%, the printed price (without tax) of the perfume is:",o:["₹1,650","₹1,700","₹1,640","₹1,500"],a:3},
+{lesson:9,q:"If 60% of the 2500 valid voters went to poll their votes, then how many did not vote?",o:["500","1,000","1,500","2,000"],a:1},
+{lesson:9,q:"The list price of a phone corner is ₹1200. If it is available at 20% discount then its sale price is:",o:["₹240","₹480","₹960","₹1,180"],a:2},
+{lesson:9,q:"Ramit bought a bike for ₹14,8000. What is its value after 1 year if rate of depreciation is 15% p.a.?",o:["₹22,200","₹1,25,800","₹12,6000","₹140,000"],a:1},
+{lesson:9,q:"Gauri borrowed 30,000 from a bank at the rate of 10% p.a. compound annually. The amount she has to return after 2 years is:",o:["₹63,00","₹32,300","₹33,000","₹1,36,300"],a:null,excluded:true,explain:"The printed options do not contain the calculated amount. At 10% compound interest for 2 years, the amount is ₹36,300."},
+
+{lesson:11,q:"In quadrilateral FISH, ∠FIS = ∠ISH = ∠SHF and ∠HFI = 150°, then ∠FIS = ?",o:["80°","70°","75°","85°"],a:1},
+{lesson:11,q:"Draw a line TALK and a parallelogram ALUM. If ∠KLU = 4x and ∠TAM = 5x, what are the values of x and ∠AMU?",o:["20° and 100°","30° and 120°","20° and 80°","30° and 150°"],a:0},
+{lesson:11,q:"A figure that is both a rectangle and a rhombus is:",o:["Kite","Rhombus","Square","Rectangle"],a:2},
+{lesson:11,q:"A quadrilateral with two pairs of parallel sides is:",o:["Kite","Quadrilateral","Trapezium","Parallelogram"],a:3},
+{lesson:11,q:"A figure in which the longer diagonal bisects the shorter one is:",o:["Kite","Parallelogram","Rhombus","Square"],a:0},
+{lesson:11,q:"The angles of a quadrilateral are in the ratio 1 : 2 : 3 : 4. What type of quadrilateral is formed?",o:["Parallelogram","Trapezium","Rhombus","Square"],a:1}
+];
+
+const lessonTitles = {
+  7:"Lesson 7 – Linear Equations in One Variable",
+  8:"Lesson 8 – Direct and Inverse Proportion",
+  9:"Lesson 9 – Comparing Quantities",
+  11:"Lesson 11 – Understanding Quadrilaterals"
+};
+let active=[], index=0, score=0, answered=false, scoredTotal=0;
+const $=id=>document.getElementById(id);
+function startQuiz(){
+  const selected=$("lesson").value;
+  active=questions.filter(q=>selected==="all"||String(q.lesson)===selected);
+  index=0;score=0;scoredTotal=active.filter(q=>!q.excluded).length;
+  $("resultPanel").classList.add("hidden");
+  $("quizPanel").classList.remove("hidden");
+  $("lessonName").textContent=selected==="all"?"All available lessons":lessonTitles[selected];
+  renderQuestion();
+}
+function renderQuestion(){
+  answered=false;
+  const item=active[index];
+  $("counter").textContent=`Question ${index+1} of ${active.length}`;
+  $("qnum").textContent=`QUESTION ${index+1}`;
+  $("question").textContent=item.q;
+  $("progressBar").style.width=`${(index/active.length)*100}%`;
+  $("options").innerHTML="";
+  $("feedback").className="feedback";
+  $("feedback").textContent="";
+  $("nextBtn").disabled=true;
+  $("nextBtn").textContent=index===active.length-1?"View Result":"Next Question";
+  item.o.forEach((choice,i)=>{
+    const label=document.createElement("label");
+    label.className="option";
+    const radio=document.createElement("input");
+    radio.type="radio";radio.name="answer";radio.value=i;
+    radio.addEventListener("change",()=>chooseAnswer(i));
+    const span=document.createElement("span");
+    span.textContent=`${String.fromCharCode(65+i)}. ${choice}`;
+    label.append(radio,span);
+    $("options").append(label);
+  });
+}
+function chooseAnswer(choice){
+  if(answered)return;
+  answered=true;
+  const item=active[index];
+  const labels=[...$("options").children];
+  labels.forEach((el,i)=>{
+    el.querySelector("input").disabled=true;
+    if(!item.excluded&&i===item.a)el.classList.add("correct");
+    if(i===choice&&i!==item.a)el.classList.add("wrong");
+  });
+  const feedback=$("feedback");
+  feedback.classList.add("show");
+  if(item.excluded){
+    feedback.classList.add("bad");
+    feedback.textContent=item.explain+" This question is not counted in your score.";
+  }else if(choice===item.a){
+    score++;
+    feedback.classList.add("good");
+    feedback.textContent="Correct! Well done.";
+  }else{
+    feedback.classList.add("bad");
+    feedback.textContent=`Not quite. Correct answer: ${String.fromCharCode(65+item.a)}. ${item.o[item.a]}`;
+  }
+  $("nextBtn").disabled=false;
+}
+function nextQuestion(){
+  if(index<active.length-1){index++;renderQuestion();}
+  else showResult();
+}
+function showResult(){
+  $("quizPanel").classList.add("hidden");
+  $("resultPanel").classList.remove("hidden");
+  const percent=scoredTotal?Math.round(score/scoredTotal*100):0;
+  $("scoreText").textContent=`${score} / ${scoredTotal}`;
+  $("resultMessage").textContent=percent>=80?"Excellent work! Keep it up.":percent>=50?"Good effort! Practise a little more.":"Keep practising. You can improve!";
+  $("resultDetail").textContent=`Your score: ${percent}% · ${active.length} questions attempted`;
+}
+$("startBtn").addEventListener("click",startQuiz);
+$("nextBtn").addEventListener("click",nextQuestion);
+$("quitBtn").addEventListener("click",()=>{$("quizPanel").classList.add("hidden");});
+$("retryBtn").addEventListener("click",startQuiz);
+$("changeBtn").addEventListener("click",()=>{$("resultPanel").classList.add("hidden");window.scrollTo({top:0,behavior:"smooth"});});
+</script>
+</body>
+</html>
