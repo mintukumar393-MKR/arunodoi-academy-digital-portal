@@ -3,1115 +3,184 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Class IV Grammar Online Test</title>
-
+<meta name="description" content="Class VIII Mathematics MCQ Revision Quiz - Arunodoi Academy">
+<title>Mathematics MCQ Revision Quiz | Arunodoi Academy</title>
+<link rel="stylesheet" href="style.css">
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    background: #eef3f8;
-    font-family: Arial, sans-serif;
-    color: #222;
-}
-
-.container {
-    max-width: 900px;
-    margin: auto;
-    padding: 15px;
-}
-
-.paper {
-    background: #fff;
-    border-radius: 14px;
-    box-shadow: 0 4px 18px #0002;
-    overflow: hidden;
-}
-
-/* HEADER */
-.header {
-    background: linear-gradient(135deg, #3157d5, #7048d9);
-    color: #fff;
-    text-align: center;
-    padding: 24px 15px;
-}
-
-.header h1 {
-    margin: 0;
-    font-size: 27px;
-}
-
-.header h2 {
-    margin: 8px 0;
-    font-size: 19px;
-}
-
-.header p {
-    margin: 5px;
-}
-
-/* INFO */
-.info {
-    display: flex;
-    justify-content: space-between;
-    padding: 14px 20px;
-    background: #f5f7ff;
-    font-weight: bold;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-/* STUDENT NAME */
-.student {
-    padding: 20px;
-}
-
-.student input {
-    width: 100%;
-    padding: 11px;
-    border: 1px solid #aaa;
-    border-radius: 7px;
-    font-size: 16px;
-}
-
-/* SECTION */
-.section {
-    padding: 20px;
-    border-bottom: 1px solid #ddd;
-}
-
-.section h3 {
-    margin: 0 0 8px;
-    color: #3157d5;
-    font-size: 18px;
-}
-
-.instruction {
-    font-weight: bold;
-    margin-bottom: 15px;
-}
-
-/* QUESTION */
-.q {
-    padding: 15px;
-    margin: 12px 0;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    background: #fafcff;
-}
-
-.q p {
-    margin: 0 0 10px;
-    font-weight: 600;
-    line-height: 1.5;
-}
-
-/* TEXT INPUT */
-.blank {
-    width: 180px;
-    max-width: 100%;
-    padding: 8px;
-    border: 1px solid #aaa;
-    border-radius: 6px;
-    font-size: 15px;
-}
-
-/* WORD BOX */
-.wordbox {
-    padding: 12px;
-    background: #f0f3fa;
-    border-radius: 8px;
-    font-weight: bold;
-    line-height: 1.8;
-    margin-bottom: 15px;
-}
-
-/* OPTIONS */
-.options label {
-    display: block;
-    padding: 8px;
-    border-radius: 6px;
-    margin: 4px 0;
-    cursor: pointer;
-}
-
-.options label:hover {
-    background: #eef2ff;
-}
-
-/* FEEDBACK */
-.feedback {
-    display: none;
-    margin-top: 12px;
-    padding: 10px 12px;
-    border-radius: 8px;
-    font-weight: bold;
-}
-
-.feedback.correct {
-    display: block;
-    background: #e7f8ec;
-    color: #19713a;
-    border: 1px solid #52ad70;
-}
-
-.feedback.incorrect {
-    display: block;
-    background: #fff0f0;
-    color: #b42318;
-    border: 1px solid #e26b65;
-}
-
-.feedback.unanswered {
-    display: block;
-    background: #fff8e5;
-    color: #8a6100;
-    border: 1px solid #e1b84c;
-}
-
-/* QUESTION RESULT COLORS */
-.correctBox {
-    border-color: #52ad70 !important;
-    background: #f0fff4 !important;
-}
-
-.incorrectBox {
-    border-color: #e26b65 !important;
-    background: #fff5f5 !important;
-}
-
-/* SUBMIT */
-.submit {
-    padding: 20px;
-}
-
-button {
-    width: 100%;
-    padding: 14px;
-    background: #3157d5;
-    color: white;
-    border: 0;
-    border-radius: 8px;
-    font-size: 17px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-button:hover {
-    background: #2444ad;
-}
-
-/* FINAL RESULT */
-#result {
-    display: none;
-    margin-top: 18px;
-    padding: 20px;
-    text-align: center;
-    border-radius: 10px;
-    background: #eaf8ee;
-    border: 2px solid #55a76c;
-}
-
-.score {
-    font-size: 30px;
-    font-weight: bold;
-    color: #23743b;
-    margin: 8px;
-}
-
-/* FOOTER */
-.footer {
-    text-align: center;
-    padding: 18px;
-    font-weight: bold;
-}
-
-/* MOBILE */
-@media (max-width: 600px) {
-
-    .header h1 {
-        font-size: 22px;
-    }
-
-    .header h2 {
-        font-size: 16px;
-    }
-
-    .section {
-        padding: 15px;
-    }
-
-    .q {
-        padding: 12px;
-    }
-}
+:root{--navy:#17365d;--blue:#245b9e;--gold:#f2b544;--bg:#f3f6fb;--ink:#1e293b;--muted:#64748b;--green:#16834a;--red:#c0392b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+header{background:linear-gradient(120deg,#17365d,#2874b8);color:#fff;padding:34px 16px;text-align:center}
+header .school{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#dbeafe;font-weight:700}
+header h1{margin:8px 0;font-size:clamp(25px,4vw,38px)}header p{margin:0;color:#e5efff}
+.wrap{max-width:980px;margin:24px auto;padding:0 14px 50px}
+.panel,.question-card,.result-panel{background:#fff;border:1px solid #e1e8f0;border-radius:15px;padding:19px;margin-bottom:16px;box-shadow:0 5px 20px rgba(20,45,80,.06)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.field input,.field select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;background:#fff}
+.instructions{margin:0;padding-left:20px;color:#475569}.instructions li{margin:4px 0}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}
+.progress{height:9px;background:#e5eaf1;border-radius:20px;overflow:hidden;margin:10px 0 4px}.progress>div{height:100%;width:0;background:var(--gold);transition:width .2s}
+.question-card{padding:20px}.meta{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--blue)}
+.question-card h3{font-size:17px;line-height:1.5;margin:9px 0 14px}
+.option{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;margin:8px 0;border:1px solid #dce4ed;border-radius:9px;cursor:pointer}
+.option:hover{background:#f5f8fc;border-color:#9db5d2}.option input{margin-top:5px;accent-color:var(--blue)}
+.option.selected{border-color:var(--blue);background:#eff6ff}.option.correct{border-color:var(--green);background:#effaf3}.option.wrong{border-color:var(--red);background:#fff2f1}
+.feedback{display:none;margin-top:12px;padding:10px 12px;border-radius:8px;font-size:14px}.feedback.show{display:block}
+.feedback.good{background:#effaf3;color:#166534}.feedback.bad{background:#fff2f1;color:#991b1b}.feedback.info{background:#fff8e7;color:#854d0e}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:24px 0}
+button{border:0;border-radius:9px;padding:12px 19px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--blue);color:#fff}.secondary{background:#e8eef7;color:var(--navy)}
+button:disabled{opacity:.45;cursor:not-allowed}.result-panel{display:none;text-align:center;padding:25px}
+.score{font-size:40px;font-weight:800;color:var(--blue)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.stat{background:#f3f6fb;padding:13px;border-radius:10px}.stat strong{display:block;font-size:23px}
+.review{text-align:left;margin-top:22px}.review-row{padding:12px;border-bottom:1px solid #e5eaf1}
+.small{font-size:13px;color:var(--muted)}footer{text-align:center;color:#64748b;padding:22px 12px;font-size:13px}
+@media(max-width:650px){.controls{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.question-card{padding:16px}}
 </style>
 </head>
-
-
 <body>
-
-<div class="container">
-
-<div class="paper">
-
-<!-- ================= HEADER ================= -->
-
-<div class="header">
-
-<h1>ARUNODAI ACADEMY</h1>
-
-<h2>
-HALF YEARLY EXAMINATION – 2026–2027
-</h2>
-
-<p>
-<b>SUBJECT – GRAMMAR</b>
-</p>
-
-<p>
-<b>CLASS – IV (FOUR)</b>
-</p>
-
-</div>
-
-
-<!-- ================= EXAM INFO ================= -->
-
-<div class="info">
-
-<span>
-Time: 1 Hour
-</span>
-
-<span>
-Full Marks: 19
-</span>
-
-</div>
-
-
-<!-- ================= STUDENT NAME ================= -->
-
-<div class="student">
-
-<label>
-<b>Student Name</b>
-</label>
-
-<input
-type="text"
-id="studentName"
-placeholder="Enter your full name">
-
-</div>
-
-
-<form id="testForm">
-
-
-<!-- ================================================= -->
-<!-- QUESTION 1 -->
-<!-- ================================================= -->
-
-<div class="section">
-
-<h3>
-Q1. Complete these sentences with the correct forms of the adjectives in the brackets.
-</h3>
-
-<div class="instruction">
-(6 × 1 = 6)
-</div>
-
-
-<div class="q">
-
-<p>
-a) Sneha's hair is ________ (long) than mine.
-</p>
-
-<input
-class="blank textAnswer"
-data-answer="longer">
-
-<div class="feedback"></div>
-
-</div>
-
-
-<div class="q">
-
-<p>
-b) That hotel is the ________ (cheap) in town.
-</p>
-
-<input
-class="blank textAnswer"
-data-answer="cheapest">
-
-<div class="feedback"></div>
-
-</div>
-
-
-<div class="q">
-
-<p>
-c) My mother is ________ (young) than my aunt.
-</p>
-
-<input
-class="blank textAnswer"
-data-answer="younger">
-
-<div class="feedback"></div>
-
-</div>
-
-
-<div class="q">
-
-<p>
-d) My friend is ________ (patient) than I am.
-</p>
-
-<input
-class="blank textAnswer"
-data-answer="more patient">
-
-<div class="feedback"></div>
-
-</div>
-
-
-<div class="q">
-
-<p>
-e) I want a ________ (big) school bag in class 4.
-</p>
-
-<input
-class="blank textAnswer"
-data-answer="big">
-
-<div class="feedback"></div>
-
-</div>
-
-
-<div class="q">
-
-<p>
-f) That was the ________ (funny) film I've ever seen!
-</p>
-
-<input
-class="blank textAnswer"
-data-answer="funniest">
-
-<div class="feedback"></div>
-
-</div>
-
-</div>
-
-
-<!-- ================================================= -->
-<!-- QUESTION 2 -->
-<!-- ================================================= -->
-
-<div class="section">
-
-<h3>
-Q2. Complete these sentences with adverbs from the box.
-</h3>
-
-<div class="instruction">
-(5 × 1 = 5)
-</div>
-
-
-<div class="wordbox">
-
-when, early, very, together, rarely,
-absolutely, silently, thoroughly
-
-</div>
-
-
-<div class="q">
-
-<p>
-a) They ________ go out of town.
-<i>(adverb of frequency)</i>
-</p>
-
-<input
-class="blank textAnswer"
-data-answer="rarely">
-
-<div class="feedback"></div>
-
-</div>
-
-
-<div class="q">
-
-<p>
-b) Ruby learnt the spellings ________.
-<i>(adverb of manner)</i>
-</p>
-
-<input
-class="blank textAnswer"
-data-answer="thoroughly">
-
-<div class="feedback"></div>
-
-</div>
-
-
-<div class="q">
-
-<p>
-c) Are you ________ sure that this is the correct address?
-<i>(adverb of degree)</i>
-</p>
-
-<input
-class="blank textAnswer"
-data-answer="absolutely">
-
-<div class="feedback"></div>
-
-</div>
-
-
-<div class="q">
-
-<p>
-d) We cleaned our classroom ________ quickly.
-<i>(adverb of degree)</i>
-</p>
-
-<input
-class="blank textAnswer"
-data-answer="very">
-
-<div class="feedback"></div>
-
-</div>
-
-
-<div class="q">
-
-<p>
-e) ________ did she go to Kolkata?
-<i>(interrogative adverb)</i>
-</p>
-
-<input
-class="blank textAnswer"
-data-answer="when">
-
-<div class="feedback"></div>
-
-</div>
-
-</div>
-
-
-<!-- ================================================= -->
-<!-- QUESTION 3 -->
-<!-- ================================================= -->
-
-<div class="section">
-
-<h3>
-Q3. Write the names of the people who do these jobs.
-</h3>
-
-<div class="instruction">
-(4 × 1 = 4)
-</div>
-
-
-<div class="q">
-
-<p>
-a) A ________ cuts people's hair.
-</p>
-
-<input
-class="blank textAnswer"
-data-answer="barber">
-
-<div class="feedback"></div>
-
-</div>
-
-
-<div class="q">
-
-<p>
-b) A ________ sells flowers.
-</p>
-
-<input
-class="blank textAnswer"
-data-answer="florist">
-
-<div class="feedback"></div>
-
-</div>
-
-
-<div class="q">
-
-<p>
-c) A ________ weaves clothes.
-</p>
-
-<input
-class="blank textAnswer"
-data-answer="weaver">
-
-<div class="feedback"></div>
-
-</div>
-
-
-<div class="q">
-
-<p>
-d) An ________ makes or sells spectacles.
-</p>
-
-<input
-class="blank textAnswer"
-data-answer="optician">
-
-<div class="feedback"></div>
-
-</div>
-
-</div>
-
-
-<!-- ================================================= -->
-<!-- QUESTION 4 -->
-<!-- ================================================= -->
-
-<div class="section">
-
-<h3>
-Q4. Choose the correct object to complete these sentences.
-</h3>
-
-<div class="instruction">
-(4 × 1 = 4)
-</div>
-
-
-<!-- Q4 a -->
-
-<div
-class="q mcq"
-data-answer="them">
-
-<p>
-a) You should help ________.
-</p>
-
-<div class="options">
-
-<label>
-<input
-type="radio"
-name="q16"
-value="them">
-
-i) them
-</label>
-
-
-<label>
-<input
-type="radio"
-name="q16"
-value="they">
-
-ii) they
-</label>
-
-</div>
-
-<div class="feedback"></div>
-
-</div>
-
-
-<!-- Q4 b -->
-
-<div
-class="q mcq"
-data-answer="him">
-
-<p>
-b) I called ________.
-</p>
-
-<div class="options">
-
-<label>
-<input
-type="radio"
-name="q17"
-value="he">
-
-i) he
-</label>
-
-
-<label>
-<input
-type="radio"
-name="q17"
-value="him">
-
-ii) him
-</label>
-
-</div>
-
-<div class="feedback"></div>
-
-</div>
-
-
-<!-- Q4 c -->
-
-<div
-class="q mcq"
-data-answer="me">
-
-<p>
-c) A dog followed ________.
-</p>
-
-<div class="options">
-
-<label>
-<input
-type="radio"
-name="q18"
-value="me">
-
-i) me
-</label>
-
-
-<label>
-<input
-type="radio"
-name="q18"
-value="my">
-
-ii) my
-</label>
-
-</div>
-
-<div class="feedback"></div>
-
-</div>
-
-
-<!-- Q4 d -->
-
-<div
-class="q mcq"
-data-answer="it">
-
-<p>
-d) Maya took ________.
-</p>
-
-<div class="options">
-
-<label>
-<input
-type="radio"
-name="q19"
-value="it">
-
-i) it
-</label>
-
-
-<label>
-<input
-type="radio"
-name="q19"
-value="they">
-
-ii) they
-</label>
-
-</div>
-
-<div class="feedback"></div>
-
-</div>
-
-</div>
-
-
-<!-- ================================================= -->
-<!-- SUBMIT -->
-<!-- ================================================= -->
-
-<div class="submit">
-
-<button type="submit">
-SUBMIT TEST
-</button>
-
-
-<div id="result">
-
-<div>
-Test Submitted Successfully
-</div>
-
-<div
-class="score"
-id="score">
-</div>
-
-<div id="message"></div>
-
-</div>
-
-</div>
-
-</form>
-
-
-<div class="footer">
-
-****** Best of Luck ******
-
-</div>
-
-</div>
-
-</div>
-
-
-<!-- ================================================= -->
-<!-- JAVASCRIPT -->
-<!-- ================================================= -->
-
+<header>
+ <div class="school">Arunodoi Academy • Tangla, Udalguri, Assam</div>
+ <h1>Mathematics MCQ Revision Quiz</h1>
+ <p>Class VIII • Chapter-wise Practice Test</p>
+</header>
+<main class="wrap">
+ <section class="panel">
+  <h2 style="margin-top:0">Quiz Instructions</h2>
+  <ul class="instructions">
+   <li>Enter the student's name and select a chapter, or attempt all chapters.</li>
+   <li>Each automatically checked question carries 1 mark.</li>
+   <li>Select an option to receive immediate feedback.</li>
+   <li>Click Submit Quiz to view the final score and answer review.</li>
+   <li>One question has unclear/mismatched printed options. It is included for discussion but not scored.</li>
+  </ul>
+ </section>
+ <section class="panel">
+  <div class="controls">
+   <div class="field"><label for="studentName">Student Name</label><input id="studentName" type="text" placeholder="Enter student's full name"></div>
+   <div class="field"><label for="chapter">Select Chapter</label>
+    <select id="chapter">
+     <option value="all">All Chapters (40 questions)</option>
+     <option>Polynomials</option><option>Linear Equations in Two Variables</option>
+     <option>Understanding Quadrilaterals</option><option>Areas of Parallelograms</option>
+     <option>Circles</option><option>Surface Areas and Volumes</option>
+    </select>
+   </div>
+  </div>
+  <div class="toolbar"><strong id="count">40 questions</strong><span class="small" id="progressText">0 answered</span></div>
+  <div class="progress"><div id="bar"></div></div>
+ </section>
+ <div id="questions"></div>
+ <div class="actions"><button class="primary" id="submit">Submit Quiz</button><button class="secondary" id="reset">Reset Quiz</button></div>
+ <section class="result-panel" id="result" aria-live="polite">
+  <h2>Quiz Result</h2><p id="studentResult"></p><div class="score" id="score">0 / 0</div>
+  <div class="stats"><div class="stat"><strong id="correct">0</strong>Correct</div><div class="stat"><strong id="wrong">0</strong>Incorrect</div><div class="stat"><strong id="unanswered">0</strong>Unanswered</div></div>
+  <p id="message"></p><div class="review" id="review"></div>
+  <div class="actions"><button class="primary" onclick="window.print()">Print Result</button><button class="secondary" id="again">Try Again</button></div>
+ </section>
+</main>
+<footer>Arunodoi Academy • Learn • Explore • Grow</footer>
 <script>
-
-document
-.getElementById("testForm")
-.addEventListener("submit", function(e) {
-
-    e.preventDefault();
-
-
-    /* Student name */
-
-    const name =
-        document
-        .getElementById("studentName")
-        .value
-        .trim() || "Student";
-
-
-    let score = 0;
-
-
-    /* ==========================================
-       CHECK TEXT QUESTIONS
-       ========================================== */
-
-    document
-    .querySelectorAll(".textAnswer")
-    .forEach(function(input) {
-
-
-        const questionBox =
-            input.parentElement;
-
-
-        const feedback =
-            questionBox.querySelector(".feedback");
-
-
-        const given =
-            input.value
-            .trim()
-            .toLowerCase()
-            .replace(/\s+/g, " ");
-
-
-        const answer =
-            input.dataset.answer
-            .toLowerCase();
-
-
-        /* Remove old result */
-
-        feedback.className =
-            "feedback";
-
-
-        questionBox.classList.remove(
-            "correctBox",
-            "incorrectBox"
-        );
-
-
-        /* NOT ANSWERED */
-
-        if (!given) {
-
-            feedback.classList.add(
-                "unanswered"
-            );
-
-            feedback.innerHTML =
-                "⚠️ Not answered. " +
-                "<b>Correct answer: " +
-                input.dataset.answer +
-                "</b>";
-
-        }
-
-
-        /* CORRECT */
-
-        else if (given === answer) {
-
-            score++;
-
-
-            questionBox.classList.add(
-                "correctBox"
-            );
-
-
-            feedback.classList.add(
-                "correct"
-            );
-
-
-            feedback.innerHTML =
-                "✅ Correct!";
-
-        }
-
-
-        /* INCORRECT */
-
-        else {
-
-            questionBox.classList.add(
-                "incorrectBox"
-            );
-
-
-            feedback.classList.add(
-                "incorrect"
-            );
-
-
-            feedback.innerHTML =
-                "❌ Incorrect. " +
-                "<b>Correct answer: " +
-                input.dataset.answer +
-                "</b>";
-
-        }
-
-    });
-
-
-    /* ==========================================
-       CHECK MCQ QUESTIONS
-       ========================================== */
-
-    document
-    .querySelectorAll(".mcq")
-    .forEach(function(question) {
-
-
-        const feedback =
-            question.querySelector(
-                ".feedback"
-            );
-
-
-        const selected =
-            question.querySelector(
-                "input:checked"
-            );
-
-
-        const correctAnswer =
-            question.dataset.answer;
-
-
-        question.classList.remove(
-            "correctBox",
-            "incorrectBox"
-        );
-
-
-        feedback.className =
-            "feedback";
-
-
-        /* NOT ANSWERED */
-
-        if (!selected) {
-
-            feedback.classList.add(
-                "unanswered"
-            );
-
-
-            feedback.innerHTML =
-                "⚠️ Not answered. " +
-                "<b>Correct answer: " +
-                correctAnswer +
-                "</b>";
-
-        }
-
-
-        /* CORRECT */
-
-        else if (
-            selected.value === correctAnswer
-        ) {
-
-            score++;
-
-
-            question.classList.add(
-                "correctBox"
-            );
-
-
-            feedback.classList.add(
-                "correct"
-            );
-
-
-            feedback.innerHTML =
-                "✅ Correct!";
-
-        }
-
-
-        /* INCORRECT */
-
-        else {
-
-            question.classList.add(
-                "incorrectBox"
-            );
-
-
-            feedback.classList.add(
-                "incorrect"
-            );
-
-
-            feedback.innerHTML =
-                "❌ Incorrect. " +
-                "<b>Correct answer: " +
-                correctAnswer +
-                "</b>";
-
-        }
-
-    });
-
-
-    /* ==========================================
-       FINAL SCORE
-       ========================================== */
-
-    document
-    .getElementById("score")
-    .textContent =
-        name + " — " +
-        score +
-        " / 19";
-
-
-    let message;
-
-
-    if (score === 19) {
-
-        message =
-            "🏆 Excellent! Perfect Score!";
-
-    }
-
-    else if (score >= 15) {
-
-        message =
-            "🌟 Very Good! Keep it up!";
-
-    }
-
-    else if (score >= 10) {
-
-        message =
-            "👍 Good effort! Keep practising.";
-
-    }
-
-    else {
-
-        message =
-            "📚 Keep practising and try again!";
-
-    }
-
-
-    document
-    .getElementById("message")
-    .textContent = message;
-
-
-    document
-    .getElementById("result")
-    .style.display = "block";
-
-
-    /* Scroll to score */
-
-    document
-    .getElementById("result")
-    .scrollIntoView({
-        behavior: "smooth"
-    });
-
-});
-
+const Q=[
+["Polynomials","Q5","Which of the following are the zeroes of the polynomial x² − x − 6?",["(i) and (ii)","(ii) and (iii)","(i) and (iv)","(iii) and (iv)"],2,"x² − x − 6 = (x − 3)(x + 2), so the zeroes are 3 and −2."],
+["Polynomials","Q6","Two statements: (1) The degree of the zero polynomial is not defined. (2) The degree of the non-zero constant polynomial is zero. Choose the correct option.",["Both statements are true.","Both statements are false.","Statement 1 is true but Statement 2 is false.","Statement 1 is false but Statement 2 is true."],0,"Both statements are true."],
+["Polynomials","Q7","Which of the following are constant polynomials? (i) 5  (ii) x  (iii) 0  (iv) 5x",["(i) and (ii)","(iii) and (iv)","(i) and (iii)","(i) and (iv)"],2,"5 and 0 are constant polynomials."],
+["Polynomials","Q8","Match: (A) Zero of the zero polynomial is; (B) √2 is a polynomial of degree; (C) Degree of the zero polynomial is. (P) Zero; (Q) Not defined; (R) Any real number.",["A→P, B→Q, C→R","A→R, B→P, C→Q","A→R, B→Q, C→P","A→P, B→R, C→Q"],1,"A→R, B→P, C→Q."],
+["Polynomials","Q9","If (3x − 1)⁷ = a₇x⁷ + a₆x⁶ + … + a₁x + a₀, then a₇ + a₆ + … + a₁ + a₀ is:",["0","128","1","64"],1,"Put x=1. The sum of coefficients is (3−1)⁷=128."],
+["Polynomials","Q7 – Factorisation","For factorisation of 2x² − x − 45, the steps are random: (i) 2x(x−5)+9(x−5); (ii) 2x²−(10−9)x−45; (iii) (x−5)(2x+9); (iv) 2x²−10x+9x−45. Choose the correct order.",["(ii)→(i)→(iii)→(iv)","(i)→(iv)→(ii)→(iii)","(ii)→(iv)→(i)→(iii)","(i)→(ii)→(iv)→(iii)"],2,"Rewrite the middle term, split it, group the terms, then factor."],
+["Polynomials","Q8 – Assertion & Reason","Assertion: If a≠0 and ax²+bx+a is exactly divisible by (x−a), then a²+b+1=0. Reason: If (x−a) is a factor of f(x), then f(a)=0.",["Both are true and Reason correctly explains Assertion.","Both are true but Reason does not explain Assertion.","Assertion is true but Reason is false.","Assertion is false but Reason is true."],0,"By the Factor Theorem, f(a)=a(a²+b+1)=0; since a≠0, a²+b+1=0."],
+["Polynomials","Q9 – Factors","If (x+1) and (x−1) are factors of P(x)=ax³+bx²+cx+d, then:",["a+d=0","b+d=0","b+c=0","a+b=0"],1,"P(1)=0 and P(−1)=0. Adding gives 2b+2d=0, so b+d=0."],
+
+["Linear Equations in Two Variables","Q7","Each of the points (−2,2), (0,0), (3,−3) satisfies the linear equation:",["x−y=0","x+y=0","−x+2y=0","x−3y=0"],1,"For all three ordered pairs, x+y=0."],
+["Linear Equations in Two Variables","Q8 – Statements","Statement P: If (2,0) is a solution of 2x+3y=k, then k=4. Statement Q: If (3,4) is a solution of 3y=ax+7, then a=½. Choose the correct option.",["Both P and Q are true.","Both P and Q are false.","P is true but Q is false.","P is false but Q is true."],2,"P gives k=4. Q gives 12=3a+7, so a=5/3, not 1/2."],
+["Linear Equations in Two Variables","Q9","Consider 2x−3y=12. (i) It has infinitely many solutions. (ii) (5,7) is a solution. (iii) (6,0) is not a solution. (iv) (9,2) is a solution. Choose the correct option.",["(i) and (iv)","(ii) and (iv)","(iii) and (iv)","(i) and (iii)"],0,"A linear equation in two variables has infinitely many solutions; (9,2) satisfies it."],
+
+["Understanding Quadrilaterals","Q8 – Assertion & Reason","Assertion: Opposite angles of a parallelogram are equal. Reason: If one pair of opposite sides of a quadrilateral are equal and parallel, then it is a parallelogram.",["Both are true and Reason correctly explains Assertion.","Both are true, but Reason does not explain Assertion.","Assertion is true, but Reason is false.","Assertion is false, but Reason is true."],1,"Both statements are true, but the reason is a parallelogram test, not the explanation for equal opposite angles."],
+["Understanding Quadrilaterals","Q9","The diagonals of a parallelogram:",["Do not bisect each other.","Are equal.","Bisect each other.","Are perpendicular to each other."],2,"The diagonals of a parallelogram bisect each other."],
+["Understanding Quadrilaterals","Q10","Consider: (i) A square is a parallelogram. (ii) A square is a rhombus. Choose the correct option.",["Only (i) is true.","Only (ii) is true.","Both (i) and (ii) are true.","Both (i) and (ii) are false."],2,"A square is both a parallelogram and a rhombus."],
+["Understanding Quadrilaterals","Q11 – Match","Match: 1 Rectangle; 2 Parallelogram; 3 Square; 4 Rhombus. Properties: (i) Opposite sides equal and parallel; (ii) Diagonals equal; (iii) Diagonals bisect at right angles; (iv) All sides equal and each angle is 90°.",["1→(ii), 2→(i), 3→(iv), 4→(iii)","1→(ii), 2→(iv), 3→(i), 4→(iii)","1→(ii), 2→(iii), 3→(iv), 4→(i)","1→(i), 2→(ii), 3→(iii), 4→(iv)"],0,"Rectangle→equal diagonals; parallelogram→opposite sides equal and parallel; square→all sides equal and right angles; rhombus→diagonals perpendicular."],
+["Understanding Quadrilaterals","Q12","A parallelogram is also a rhombus if: (i) All sides are equal. (ii) Opposite angles are equal. (iii) Diagonals bisect each other at right angles. (iv) All angles are 90°.",["(i) and (iii) are correct.","(i) and (ii) are correct.","(iii) and (iv) are correct.","Only (iv) is correct."],0,"A parallelogram is a rhombus when all sides are equal; equivalently, its diagonals bisect at right angles."],
+["Understanding Quadrilaterals","Q13","(i) In a parallelogram, diagonals are always equal. (ii) A trapezium is also a parallelogram. Choose the correct option.",["Only (i) is true.","Only (ii) is true.","Both (i) and (ii) are false.","Both (i) and (ii) are true."],2,"A general parallelogram does not necessarily have equal diagonals, and a trapezium is not generally a parallelogram."],
+["Understanding Quadrilaterals","Q14","The diagonals of a rhombus intersect at 90°, and each diagonal bisects:",["One angle only.","All angles.","Two opposite angles.","No angle."],2,"Each diagonal of a rhombus bisects a pair of opposite angles."],
+["Understanding Quadrilaterals","Q15","Which property is true for both rhombus and rectangle?",["All sides are equal.","All angles are equal.","Diagonals bisect each other.","Diagonals are perpendicular to each other."],2,"The diagonals of both a rhombus and a rectangle bisect each other."],
+["Understanding Quadrilaterals","Q8 – Mid-point Theorem","If DE joins the mid-points of sides AB and AC of triangle ABC, then quadrilateral DECB is a:",["Rectangle","Parallelogram","Trapezium","Rhombus"],2,"DE is parallel to BC, giving one pair of opposite sides parallel."],
+["Understanding Quadrilaterals","Q9 – Mid-point Theorem","The mid-points of AB, BC and AC are P, Q and R respectively in triangle ABC. Then quadrilateral APQR is a:",["Trapezium","Parallelogram","Rectangle","Square"],1,"AP is parallel to QR, and PQ is parallel to AR; hence APQR is a parallelogram."],
+["Understanding Quadrilaterals","Q10 – Mid-point Theorem","(i) The segment joining the mid-points of two sides of a triangle is always one third of the third side. (ii) The line joining the mid-points of two sides of a triangle is parallel to the third side.",["(i) is true, but (ii) is false.","(i) is false, but (ii) is true.","Both (i) and (ii) are true.","Both (i) and (ii) are false."],1,"The mid-point theorem says the segment is half the third side and parallel to it."],
+
+["Areas of Parallelograms","Q5","ABCD is a parallelogram in which DL ⟂ AB. If AB=10 cm and DL=4 cm, then its area is:",["40 cm²","80 cm²","20 cm²","196 cm²"],0,"Area = base × corresponding height = 10 × 4 = 40 cm²."],
+["Areas of Parallelograms","Q6 – Teacher Review","The area of parallelogram ABCD (Fig. 9.13) is:",["AB × BM","BC × BN","DC × DL","AD × DL"],null,"The photographed figure and listed options do not clearly show a matching base–perpendicular-height pair. Discuss this item with the teacher; it is not scored."],
+
+["Circles","Q3 – Exercise 10.1","What is the name of the continuous piece between two points of a circle?",["Segment","Diameter","Arc","Chord"],2,"An arc is a continuous part of the circumference between two points."],
+["Circles","Q4 – Exercise 10.1","In how many parts does a circle divide a plane?",["4","3","2","1"],1,"A circle divides the plane into three parts: interior, the circle itself, and exterior."],
+["Circles","Example 1","P) Equal chords of a circle subtend equal angles at the centre. Q) Diameter of a circle is equal to two times the radius.",["P is true, Q is false.","P is false, Q is true.","Both P and Q are true.","Both P and Q are false."],2,"Both statements are true."],
+["Circles","Example 2 – Assertion & Reason","Assertion: If angles subtended by chords at the centre are equal, then the chords are equal in length. Reason: Equal chords of a circle subtend equal angles at the centre.",["A is true, R is true and R correctly explains A.","A is true, R is true, but R does not explain A.","A is true, R is false.","A is false, R is true."],0,"The textbook image prints Answer: A."],
+["Circles","Q3 – Exercise 10.2","P) A circle has only finite number of equal chords. Q) Equal chords of a circle subtend equal angles at the centre.",["P is true, Q is false.","P is false, Q is true.","Both P and Q are true.","Both P and Q are false."],1,"P is false; Q is true."],
+["Circles","Q4 – Exercise 10.3 – Match","Match: P) Number of circles through three given non-collinear points; Q) Centre of the circle through the vertices of a triangle; R) Line through the centre that bisects a chord is ___ to the chord; S) Number of circles through two given points. Column-II: 1 Perpendicular; 2 Infinite; 3 One; 4 Circumcentre.",["P→4, Q→3, R→2, S→1","P→3, Q→4, R→1, S→2","P→2, Q→1, R→4, S→3","P→1, Q→2, R→3, S→4"],1,"Three non-collinear points determine one circle; the triangle's circumcentre is its centre; the line is perpendicular to the chord; two points lie on infinitely many circles."],
+["Circles","Q7 – Assertion & Reason","Assertion: Two chords PQ and RS are each 5 cm from the centre, so PQ=RS. Reason: Chords equidistant from the centre of a circle are equal in length.",["A and R are true and R correctly explains A.","A and R are true but R does not explain A.","A is true, R is false.","A is false, R is true."],0,"The reason directly explains the assertion."],
+["Circles","Q8 – Statements","Which statements are correct? (i) Chords equidistant from the centre are equal. (ii) Equal chords of congruent circles subtend equal angles at their centres. (iii) Infinitely many circles pass through three given points. (iv) Circles with different centres and equal radii are concentric.",["(i), (iii)","(i), (ii), (iii)","(i), (ii)","(ii), (iii), (iv)"],2,"(i) and (ii) are true. Three non-collinear points determine one circle; concentric circles have the same centre."],
+
+["Surface Areas and Volumes","Q9 – Cone – Assertion & Reason","Assertion: Curved surface area of a cone is 330 cm² and diameter is 14 cm; its slant height is 15 cm. Reason: Curved surface area of a right circular cone is πrl.",["A and R are true and R correctly explains A.","A and R are true but R does not explain A.","A is true, R is false.","A is false, R is true."],0,"r=7 cm and l=330/(π×7)=15 cm using π=22/7."],
+["Surface Areas and Volumes","Q10 – Cone","The total surface area of a cone of radius r/2 and slant height 2l is:",["2πrl","2πr(l+r)","πr(l+r/4)","πr(l+r)"],2,"TSA = π(r/2)(2l)+π(r/2)² = πr(l+r/4)."],
+["Surface Areas and Volumes","Q10 – Sphere / Hemisphere","Statement 1: Surface area of a sphere is πr² if its radius is r/2. Statement 2: If the radius is r/2, total surface area of a hemisphere is 3πr²/4. Choose the visible alternative.",["Both statements are true.","Both statements are false."],0,"Both are true. Only two answer options were visible in the photograph."],
+["Surface Areas and Volumes","Q10 – Cone Volume","If the height of a cone is doubled, then its volume is increased by:",["200%","50%","100%","10%"],2,"With the same base radius, volume is directly proportional to height. Doubling it increases volume by 100%."],
+["Surface Areas and Volumes","Q11 – Match","Match: (A) Total surface area of a cone; (B) Slant height with radius r and height h; (C) Curved surface area; (D) Volume. (P) πrl; (Q) ⅓πr²h; (R) √(r²+h²); (S) πrl+πr².",["A→S, B→P, C→R, D→Q","A→S, B→R, C→P, D→Q","A→R, B→S, C→P, D→Q","A→P, B→S, C→R, D→Q"],1,"TSA→S; slant height→R; curved surface area→P; volume→Q."],
+["Surface Areas and Volumes","Q12 – Cone","If h, s and v denote the height, curved surface area and volume of a right circular cone, then 6πvh³ − 2s²h² + 18v² is:",["8π","16π²h","0","2πr²h"],2,"Using s=πrl, v=⅓πr²h and l²=r²+h², the expression simplifies to zero."],
+["Surface Areas and Volumes","Q13 – Cone – Statements","Statement 1: If volumes of two cones are in ratio 1:4 and base radii in ratio 4:5, their heights are in ratio 25:64. Statement 2: Volume of a right circular cone is ⅓ × (area of base) × height.",["Both statements are true.","Both statements are false.","Statement 1 is true but Statement 2 is false.","Statement 1 is false but Statement 2 is true."],0,"From V∝r²h, h₁:h₂=(1/4)×(25/16)=25:64. The volume formula is also true."],
+["Surface Areas and Volumes","Q11 – Sphere – Statements","Statement 1: The surface area of the largest sphere inside an empty cube of side a cm is πa² cm². Statement 2: The volume of a sphere of radius r is ¾πr³.",["Both statements are true.","Both statements are false.","Statement 1 is true but Statement 2 is false.","Statement 1 is false but Statement 2 is true."],2,"The inscribed sphere has radius a/2, so its area is πa². The sphere volume is 4/3πr³, not 3/4πr³."]
+];
+
+const root=document.getElementById("questions"), filter=document.getElementById("chapter");
+let shown=[],locked=false;
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function render(){
+ locked=false;document.getElementById("result").style.display="none";
+ shown=filter.value==="all"?Q.slice():Q.filter(x=>x[0]===filter.value);
+ document.getElementById("count").textContent=shown.length+" questions";
+ root.innerHTML=shown.map((x,i)=>'<section class="question-card" data-i="'+i+'"><div class="meta">'+safe(x[0])+' • '+safe(x[1])+' • Question '+(i+1)+'</div><h3>'+safe(x[2])+'</h3><div>'+x[3].map((o,j)=>'<label class="option" data-o="'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"><span><b>'+String.fromCharCode(65+j)+'.</b> '+safe(o)+'</span></label>').join("")+'</div><div class="feedback" id="f'+i+'"></div></section>').join("");
+ root.querySelectorAll("input").forEach(el=>el.addEventListener("change",answer));
+ updateProgress();
+}
+function answer(e){
+ if(locked)return;
+ const card=e.target.closest(".question-card"),i=+card.dataset.i,q=shown[i],n=+e.target.value,fb=document.getElementById("f"+i);
+ card.querySelectorAll(".option").forEach((el,j)=>{el.classList.toggle("selected",j===n);el.classList.remove("correct","wrong");});
+ fb.className="feedback show";
+ if(q[4]===null){fb.classList.add("info");fb.textContent="Teacher discussion item — not scored. "+q[5];}
+ else if(n===q[4]){fb.classList.add("good");fb.textContent="Correct! "+q[5];card.querySelectorAll(".option")[n].classList.add("correct");}
+ else{fb.classList.add("bad");fb.textContent="Not quite. Correct answer: "+String.fromCharCode(65+q[4])+". "+q[3][q[4]]+". "+q[5];card.querySelectorAll(".option")[n].classList.add("wrong");card.querySelectorAll(".option")[q[4]].classList.add("correct");}
+ updateProgress();
+}
+function updateProgress(){
+ const n=shown.filter((q,i)=>document.querySelector('input[name="q'+i+'"]:checked')).length;
+ document.getElementById("progressText").textContent=n+" of "+shown.length+" answered";
+ document.getElementById("bar").style.width=(shown.length?n/shown.length*100:0)+"%";
+}
+function submitQuiz(){
+ if(locked)return;
+ const name=document.getElementById("studentName").value.trim();
+ if(!name){alert("Please enter the student's name before submitting.");document.getElementById("studentName").focus();return;}
+ locked=true;let c=0,w=0,u=0,skip=0,rows=[];
+ shown.forEach((q,i)=>{
+  const sel=document.querySelector('input[name="q'+i+'"]:checked'),v=sel?+sel.value:null;
+  let status,correctAnswer;
+  if(q[4]===null){skip++;status="Not scored";correctAnswer="Teacher discussion";}
+  else if(v===null){u++;status="Unanswered";correctAnswer=String.fromCharCode(65+q[4])+". "+q[3][q[4]];}
+  else if(v===q[4]){c++;status="Correct";correctAnswer=String.fromCharCode(65+q[4])+". "+q[3][q[4]];}
+  else{w++;status="Incorrect";correctAnswer=String.fromCharCode(65+q[4])+". "+q[3][q[4]];}
+  rows.push('<div class="review-row"><b>'+safe(q[0])+' — '+safe(q[1])+': '+status+'</b><br><span class="small">Correct answer: '+safe(correctAnswer)+'<br>'+safe(q[5])+'</span></div>');
+  root.querySelectorAll('[data-i="'+i+'"] input').forEach(el=>el.disabled=true);
+ });
+ const total=shown.filter(q=>q[4]!==null).length;
+ document.getElementById("studentResult").textContent="Student: "+name;
+ document.getElementById("score").textContent=c+" / "+total;
+ document.getElementById("correct").textContent=c;document.getElementById("wrong").textContent=w;document.getElementById("unanswered").textContent=u;
+ document.getElementById("message").textContent="Score: "+(total?Math.round(c/total*100):0)+"%"+(skip?" • "+skip+" question not scored because the source options need teacher review.":"");
+ document.getElementById("review").innerHTML="<h3>Answer Review</h3>"+rows.join("");
+ const r=document.getElementById("result");r.style.display="block";r.scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("submit").addEventListener("click",submitQuiz);
+document.getElementById("reset").addEventListener("click",()=>{filter.value="all";document.getElementById("studentName").value="";render();window.scrollTo({top:0,behavior:"smooth"});});
+document.getElementById("again").addEventListener("click",()=>{render();window.scrollTo({top:0,behavior:"smooth"});});
+filter.addEventListener("change",render);render();
 </script>
-
 </body>
 </html>
