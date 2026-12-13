@@ -5,182 +5,2129 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Class VIII Mathematics MCQ Revision Quiz - Arunodoi Academy">
 <title>Mathematics MCQ Revision Quiz | Arunodoi Academy</title>
-<link rel="stylesheet" href="style.css">
 <style>
-:root{--navy:#17365d;--blue:#245b9e;--gold:#f2b544;--bg:#f3f6fb;--ink:#1e293b;--muted:#64748b;--green:#16834a;--red:#c0392b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
-header{background:linear-gradient(120deg,#17365d,#2874b8);color:#fff;padding:34px 16px;text-align:center}
-header .school{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#dbeafe;font-weight:700}
-header h1{margin:8px 0;font-size:clamp(25px,4vw,38px)}header p{margin:0;color:#e5efff}
-.wrap{max-width:980px;margin:24px auto;padding:0 14px 50px}
-.panel,.question-card,.result-panel{background:#fff;border:1px solid #e1e8f0;border-radius:15px;padding:19px;margin-bottom:16px;box-shadow:0 5px 20px rgba(20,45,80,.06)}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
-.field input,.field select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;background:#fff}
-.instructions{margin:0;padding-left:20px;color:#475569}.instructions li{margin:4px 0}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0}
-.progress{height:9px;background:#e5eaf1;border-radius:20px;overflow:hidden;margin:10px 0 4px}.progress>div{height:100%;width:0;background:var(--gold);transition:width .2s}
-.question-card{padding:20px}.meta{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--blue)}
-.question-card h3{font-size:17px;line-height:1.5;margin:9px 0 14px}
-.option{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;margin:8px 0;border:1px solid #dce4ed;border-radius:9px;cursor:pointer}
-.option:hover{background:#f5f8fc;border-color:#9db5d2}.option input{margin-top:5px;accent-color:var(--blue)}
-.option.selected{border-color:var(--blue);background:#eff6ff}.option.correct{border-color:var(--green);background:#effaf3}.option.wrong{border-color:var(--red);background:#fff2f1}
-.feedback{display:none;margin-top:12px;padding:10px 12px;border-radius:8px;font-size:14px}.feedback.show{display:block}
-.feedback.good{background:#effaf3;color:#166534}.feedback.bad{background:#fff2f1;color:#991b1b}.feedback.info{background:#fff8e7;color:#854d0e}
-.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:24px 0}
-button{border:0;border-radius:9px;padding:12px 19px;font:inherit;font-weight:700;cursor:pointer}
-.primary{background:var(--blue);color:#fff}.secondary{background:#e8eef7;color:var(--navy)}
-button:disabled{opacity:.45;cursor:not-allowed}.result-panel{display:none;text-align:center;padding:25px}
-.score{font-size:40px;font-weight:800;color:var(--blue)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
-.stat{background:#f3f6fb;padding:13px;border-radius:10px}.stat strong{display:block;font-size:23px}
-.review{text-align:left;margin-top:22px}.review-row{padding:12px;border-bottom:1px solid #e5eaf1}
-.small{font-size:13px;color:var(--muted)}footer{text-align:center;color:#64748b;padding:22px 12px;font-size:13px}
-@media(max-width:650px){.controls{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.question-card{padding:16px}}
+  :root {
+    --navy: #17365d;
+    --blue: #245b9e;
+    --blue-light: #eff6ff;
+    --gold: #f2b544;
+    --bg: #f3f6fb;
+    --card: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --border: #dce4ed;
+    --green: #16834a;
+    --green-bg: #effaf3;
+    --red: #c0392b;
+    --red-bg: #fff2f1;
+    --amber: #854d0e;
+    --amber-bg: #fff8e7;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.55;
+  }
+
+  header {
+    background: linear-gradient(125deg, #122b4c, #245b9e 58%, #2e7bc4);
+    color: #fff;
+    padding: 32px 16px 28px;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(18, 43, 76, 0.16);
+  }
+
+  header .school {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #dbeafe;
+    font-weight: 700;
+  }
+
+  header h1 {
+    margin: 6px 0 4px;
+    font-size: clamp(24px, 4vw, 36px);
+    letter-spacing: -0.3px;
+  }
+
+  header p {
+    margin: 0;
+    color: #e2eeff;
+    font-size: 15px;
+  }
+
+  .wrap {
+    max-width: 1000px;
+    margin: 22px auto;
+    padding: 0 14px 60px;
+  }
+
+  .panel, .question-card, .result-panel {
+    background: var(--card);
+    border: 1px solid #e1e8f0;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 18px rgba(20, 45, 80, 0.05);
+  }
+
+  .panel h2 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    color: var(--navy);
+  }
+
+  .instructions {
+    margin: 0;
+    padding-left: 20px;
+    color: #475569;
+    font-size: 14.5px;
+  }
+
+  .instructions li {
+    margin: 5px 0;
+  }
+
+  /* Controls Grid */
+  .controls {
+    display: grid;
+    grid-template-columns: 1.2fr 1.2fr 1fr;
+    gap: 14px;
+    align-items: end;
+  }
+
+  .field label {
+    display: block;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .field input, .field select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 14.5px;
+    background: #fff;
+    color: var(--ink);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  .field input:focus, .field select:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(36, 91, 158, 0.14);
+  }
+
+  /* Mode Switcher */
+  .mode-group {
+    display: flex;
+    background: #eef3f9;
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid #d5e0ed;
+  }
+
+  .mode-btn {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--muted);
+    transition: all 0.15s;
+  }
+
+  .mode-btn.active {
+    background: var(--blue);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(36, 91, 158, 0.25);
+  }
+
+  /* Toggle Switch Controls */
+  .toggle-row {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    align-items: center;
+  }
+
+  .chk-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--navy);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .chk-label input {
+    accent-color: var(--blue);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+  }
+
+  /* Sticky HUD Toolbar & Palette */
+  .sticky-hud {
+    position: sticky;
+    top: 8px;
+    z-index: 30;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border: 1px solid #d6e1ee;
+    border-radius: 15px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 24px rgba(18, 43, 76, 0.09);
+  }
+
+  .hud-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .hud-badges {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    background: #eef4fc;
+    color: var(--navy);
+  }
+
+  .badge.timer-badge {
+    background: #fff7ed;
+    color: #9a3412;
+    border: 1px solid #fed7aa;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hud-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .pill-btn {
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+  }
+
+  .pill-btn:hover {
+    background: #e2e8f0;
+  }
+
+  .pill-btn.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+
+  .progress {
+    height: 8px;
+    background: #e5eaf1;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 10px 0 8px;
+  }
+
+  .progress > div {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--blue), var(--gold));
+    transition: width 0.25s ease;
+  }
+
+  /* Question Navigator Palette */
+  .palette-wrap {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed #dce4ed;
+  }
+
+  .palette-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    max-height: 86px;
+    overflow-y: auto;
+    padding: 2px 0;
+  }
+
+  .pal-btn {
+    width: 30px;
+    height: 28px;
+    padding: 0;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 7px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.1s, background 0.15s;
+  }
+
+  .pal-btn:hover {
+    transform: translateY(-1px);
+    border-color: var(--blue);
+  }
+
+  .pal-btn.answered {
+    background: var(--blue);
+    color: #fff;
+    border-color: var(--blue);
+  }
+
+  .pal-btn.correct {
+    background: var(--green);
+    color: #fff;
+    border-color: var(--green);
+  }
+
+  .pal-btn.wrong {
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
+  }
+
+  /* Scratchpad Drawer */
+  .scratchpad-box {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .scratchpad-box.open {
+    display: block;
+  }
+
+  .scratchpad-box textarea {
+    width: 100%;
+    min-height: 78px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 9px 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    resize: vertical;
+  }
+
+  /* Inline Alert Toast */
+  .toast {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .toast.show {
+    display: flex;
+  }
+
+  .toast.info {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #1e40af;
+  }
+
+  /* Question Cards */
+  .question-card {
+    padding: 22px;
+    transition: border-color 0.2s;
+    scroll-margin-top: 160px;
+  }
+
+  .question-card.hidden-by-filter {
+    display: none;
+  }
+
+  .q-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .meta {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--blue);
+    background: var(--blue-light);
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+
+  .q-marks {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .question-card h3 {
+    font-size: 17px;
+    line-height: 1.55;
+    margin: 12px 0 14px;
+    color: #0f172a;
+    font-weight: 700;
+  }
+
+  /* Structured Match-the-Following Table & Interactive Dropdown Builder */
+  .match-table-wrap {
+    margin: 10px 0 14px;
+    overflow-x: auto;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 11px;
+    background: #fff;
+  }
+
+  .match-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.5px;
+    text-align: left;
+  }
+
+  .match-table th {
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 14px;
+    font-weight: 700;
+    font-size: 13.5px;
+    letter-spacing: 0.3px;
+    width: 50%;
+  }
+
+  .match-table th:first-child {
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .match-table td {
+    padding: 10px 14px;
+    border-top: 1px solid #e2e8f0;
+    vertical-align: middle;
+    color: var(--ink);
+  }
+
+  .match-table td:first-child {
+    border-right: 1px solid #e2e8f0;
+    background: #f8fafc;
+    font-weight: 500;
+  }
+
+  .match-interactive-bar {
+    background: #f1f5fb;
+    border: 1px solid #d4e0f0;
+    border-radius: 10px;
+    padding: 11px 14px;
+    margin-bottom: 14px;
+  }
+
+  .match-interactive-title {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  .match-select-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 8px;
+  }
+
+  .match-pair-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 6px 9px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .match-pair-box select {
+    flex: 1;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 4px 6px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue);
+    background: #f8fafc;
+    cursor: pointer;
+  }
+
+  /* Textbook MCQ Option Grid Layout (e.g., P Q R S table look) */
+  .option-grid-header {
+    display: grid;
+    grid-template-columns: 44px repeat(4, 1fr);
+    gap: 6px;
+    padding: 7px 14px;
+    background: #eef3f9;
+    border: 1px solid #d5e0ed;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--navy);
+    text-align: center;
+    margin-bottom: 6px;
+  }
+
+  .option-grid-header span:first-child {
+    text-align: left;
+  }
+
+  .option-grid-cells {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    flex: 1;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  .sub-items-box {
+    background: #f8fafc;
+    border: 1px solid #dbe4ef;
+    border-radius: 10px;
+    padding: 11px 14px;
+    margin: 8px 0 14px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 8px 16px;
+    font-size: 14.5px;
+    color: #1e293b;
+  }
+
+  .sub-items-box.single-col {
+    grid-template-columns: 1fr;
+  }
+
+  .statement-block {
+    background: #f8fafc;
+    border-left: 3.5px solid var(--blue);
+    border-radius: 0 9px 9px 0;
+    padding: 10px 14px;
+    margin: 8px 0 14px;
+    font-size: 14.5px;
+    color: #1e293b;
+  }
+
+  .statement-block p {
+    margin: 4px 0;
+  }
+
+  /* Inline Geometry Diagram Wrapper */
+  .diagram-box {
+    margin: 10px 0 16px;
+    padding: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    text-align: center;
+  }
+
+  .diagram-box svg {
+    max-width: 100%;
+    height: auto;
+    display: inline-block;
+  }
+
+  .diagram-caption {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  .option {
+    display: flex;
+    gap: 11px;
+    align-items: center;
+    padding: 12px 14px;
+    margin: 8px 0;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, transform 0.08s;
+    background: #fff;
+  }
+
+  .option:hover {
+    background: #f8fafc;
+    border-color: #9db5d2;
+  }
+
+  .option input {
+    margin: 0;
+    accent-color: var(--blue);
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+  }
+
+  .option.selected {
+    border-color: var(--blue);
+    background: var(--blue-light);
+  }
+
+  .option.correct {
+    border-color: var(--green);
+    background: var(--green-bg);
+  }
+
+  .option.wrong {
+    border-color: var(--red);
+    background: var(--red-bg);
+  }
+
+  .feedback {
+    display: none;
+    margin-top: 13px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .feedback.show {
+    display: block;
+  }
+
+  .feedback.good {
+    background: var(--green-bg);
+    color: #166534;
+    border-left: 4px solid var(--green);
+  }
+
+  .feedback.bad {
+    background: var(--red-bg);
+    color: #991b1b;
+    border-left: 4px solid var(--red);
+  }
+
+  .feedback.info {
+    background: var(--amber-bg);
+    color: var(--amber);
+    border-left: 4px solid #d97706;
+  }
+
+  .actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 24px 0;
+  }
+
+  button {
+    border: 0;
+    border-radius: 10px;
+    padding: 12px 22px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s, transform 0.1s, background 0.15s;
+  }
+
+  button:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .primary {
+    background: var(--blue);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(36, 91, 158, 0.24);
+  }
+
+  .primary:hover:not(:disabled) {
+    background: #1d4d88;
+  }
+
+  .secondary {
+    background: #e2e8f0;
+    color: var(--navy);
+  }
+
+  .secondary:hover:not(:disabled) {
+    background: #cbd5e1;
+  }
+
+  .danger-soft {
+    background: #fee2e2;
+    color: #991b1b;
+  }
+
+  .danger-soft:hover:not(:disabled) {
+    background: #fecaca;
+  }
+
+  button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  /* Result Panel */
+  .result-panel {
+    display: none;
+    text-align: center;
+    padding: 28px 22px;
+    border: 2px solid #cbd5e1;
+  }
+
+  .score {
+    font-size: clamp(34px, 5vw, 46px);
+    font-weight: 800;
+    color: var(--blue);
+    margin: 6px 0;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 18px 0;
+  }
+
+  .stat {
+    background: #f3f6fb;
+    padding: 14px 10px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .stat strong {
+    display: block;
+    font-size: 23px;
+    color: var(--navy);
+  }
+
+  /* Chapter Breakdown Bars */
+  .chapter-breakdown {
+    text-align: left;
+    margin: 22px 0;
+    padding: 16px;
+    background: #f8fafc;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .chapter-breakdown h3 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    color: var(--navy);
+  }
+
+  .chap-row {
+    margin-bottom: 10px;
+  }
+
+  .chap-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .chap-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .chap-bar {
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .chap-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: 99px;
+  }
+
+  .review {
+    text-align: left;
+    margin-top: 22px;
+  }
+
+  .review h3 {
+    color: var(--navy);
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 8px;
+  }
+
+  .review-row {
+    padding: 12px;
+    border-bottom: 1px solid #e5eaf1;
+  }
+
+  .review-row:last-child {
+    border-bottom: none;
+  }
+
+  .tag-ok { color: var(--green); font-weight: 800; }
+  .tag-no { color: var(--red); font-weight: 800; }
+  .tag-un { color: var(--amber); font-weight: 800; }
+
+  .small {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  footer {
+    text-align: center;
+    color: #64748b;
+    padding: 22px 12px;
+    font-size: 13px;
+  }
+
+  @media (max-width: 760px) {
+    .controls {
+      grid-template-columns: 1fr;
+    }
+    .stats {
+      grid-template-columns: 1fr 1fr;
+    }
+    .question-card {
+      padding: 16px;
+    }
+    .sticky-hud {
+      position: static;
+    }
+  }
+
+  @media print {
+    .sticky-hud, .actions, .instructions-panel, .setup-panel, footer, .match-interactive-bar {
+      display: none !important;
+    }
+    body {
+      background: #fff;
+    }
+    .result-panel {
+      display: block !important;
+      border: none;
+      box-shadow: none;
+    }
+  }
 </style>
 </head>
 <body>
+
 <header>
- <div class="school">Arunodoi Academy • Tangla, Udalguri, Assam</div>
- <h1>Mathematics MCQ Revision Quiz</h1>
- <p>Class VIII • Chapter-wise Practice Test</p>
+  <div class="school">Arunodoi Academy &bull; Tangla, Udalguri, Assam</div>
+  <h1>Mathematics MCQ Revision Quiz</h1>
+  <p>Class VIII &bull; Chapter-wise &amp; Match-the-Following Interactive Practice Test</p>
 </header>
+
 <main class="wrap">
- <section class="panel">
-  <h2 style="margin-top:0">Quiz Instructions</h2>
-  <ul class="instructions">
-   <li>Enter the student's name and select a chapter, or attempt all chapters.</li>
-   <li>Each automatically checked question carries 1 mark.</li>
-   <li>Select an option to receive immediate feedback.</li>
-   <li>Click Submit Quiz to view the final score and answer review.</li>
-   <li>One question has unclear/mismatched printed options. It is included for discussion but not scored.</li>
-  </ul>
- </section>
- <section class="panel">
-  <div class="controls">
-   <div class="field"><label for="studentName">Student Name</label><input id="studentName" type="text" placeholder="Enter student's full name"></div>
-   <div class="field"><label for="chapter">Select Chapter</label>
-    <select id="chapter">
-     <option value="all">All Chapters (40 questions)</option>
-     <option>Polynomials</option><option>Linear Equations in Two Variables</option>
-     <option>Understanding Quadrilaterals</option><option>Areas of Parallelograms</option>
-     <option>Circles</option><option>Surface Areas and Volumes</option>
-    </select>
-   </div>
+  <!-- Instructions -->
+  <section class="panel instructions-panel">
+    <h2>Quiz Instructions &amp; Modes</h2>
+    <ul class="instructions">
+      <li>Enter the student's full name and choose a specific chapter, <strong>Match the Following Only</strong>, or attempt <strong>All Chapters (40 questions)</strong>.</li>
+      <li><strong>Practice Mode:</strong> Select any option to receive immediate feedback and step-by-step explanations.</li>
+      <li><strong>Timed Exam Mode:</strong> Simulates an exam timer (1.5 minutes per question) and reveals scores &amp; solutions upon submission.</li>
+      <li>For <strong>Match the Following</strong> questions, you can either use the interactive dropdowns to match each row or click the MCQ combination directly.</li>
+    </ul>
+  </section>
+
+  <!-- Inline Notification Banner -->
+  <div class="toast" id="toast" role="alert">
+    <span id="toastMsg"></span>
+    <button type="button" class="pill-btn" onclick="hideToast()">Dismiss</button>
   </div>
-  <div class="toolbar"><strong id="count">40 questions</strong><span class="small" id="progressText">0 answered</span></div>
-  <div class="progress"><div id="bar"></div></div>
- </section>
- <div id="questions"></div>
- <div class="actions"><button class="primary" id="submit">Submit Quiz</button><button class="secondary" id="reset">Reset Quiz</button></div>
- <section class="result-panel" id="result" aria-live="polite">
-  <h2>Quiz Result</h2><p id="studentResult"></p><div class="score" id="score">0 / 0</div>
-  <div class="stats"><div class="stat"><strong id="correct">0</strong>Correct</div><div class="stat"><strong id="wrong">0</strong>Incorrect</div><div class="stat"><strong id="unanswered">0</strong>Unanswered</div></div>
-  <p id="message"></p><div class="review" id="review"></div>
-  <div class="actions"><button class="primary" onclick="window.print()">Print Result</button><button class="secondary" id="again">Try Again</button></div>
- </section>
+
+  <!-- Setup Controls -->
+  <section class="panel setup-panel">
+    <div class="controls">
+      <div class="field">
+        <label for="studentName">Student Name <span style="color:var(--red)">*</span></label>
+        <input id="studentName" type="text" placeholder="Enter student's full name" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="chapter">Select Chapter / Topic</label>
+        <select id="chapter">
+          <option value="all">All Chapters (40 Questions)</option>
+          <option value="Polynomials">1. Polynomials (8 Qs)</option>
+          <option value="Linear Equations in Two Variables">2. Linear Equations in Two Variables (3 Qs)</option>
+          <option value="Understanding Quadrilaterals">3. Understanding Quadrilaterals (11 Qs)</option>
+          <option value="Areas of Parallelograms">4. Areas of Parallelograms (2 Qs)</option>
+          <option value="Circles">5. Circles (8 Qs)</option>
+          <option value="Surface Areas and Volumes">6. Surface Areas and Volumes (8 Qs)</option>
+          <option value="match_only">Match the Following Questions Only (4 Qs)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Quiz Mode</label>
+        <div class="mode-group" role="group" aria-label="Quiz Mode">
+          <button type="button" class="mode-btn active" id="modePractice" data-mode="practice">Practice Mode</button>
+          <button type="button" class="mode-btn" id="modeExam" data-mode="exam">Timed Exam Mode</button>
+        </div>
+      </div>
+    </div>
+    <div class="toggle-row">
+      <label class="chk-label"><input type="checkbox" id="shuffleQuestions"> Shuffle Questions</label>
+      <label class="chk-label"><input type="checkbox" id="shuffleOptions"> Shuffle Options (A–D)</label>
+      <span class="small" style="margin-left:auto" id="modeHint">Practice Mode: Instant feedback &amp; solutions after each click.</span>
+    </div>
+  </section>
+
+  <!-- Sticky HUD Toolbar -->
+  <div class="sticky-hud" id="hud">
+    <div class="hud-top">
+      <div class="hud-badges">
+        <span class="badge" id="count">40 Questions</span>
+        <span class="badge" id="progressText">0 of 40 answered</span>
+        <span class="badge timer-badge" id="timerBadge" title="Quiz Timer">&#9201; <span id="timer">00:00</span></span>
+      </div>
+      <div class="hud-actions">
+        <button type="button" class="pill-btn active" data-qfilter="all">All</button>
+        <button type="button" class="pill-btn" data-qfilter="unanswered">Unanswered</button>
+        <button type="button" class="pill-btn" data-qfilter="wrong" id="wrongFilterPill" style="display:none">Incorrect Only</button>
+        <button type="button" class="pill-btn" id="toggleScratchpad">&#9998; Rough Work</button>
+      </div>
+    </div>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="palette-wrap">
+      <div class="palette-grid" id="paletteGrid" aria-label="Question Navigator"></div>
+    </div>
+    <div class="scratchpad-box" id="scratchpadBox">
+      <label for="scratchpad" class="small" style="display:block;font-weight:700;margin-bottom:4px">Rough Work Scratchpad (saved automatically in your browser):</label>
+      <textarea id="scratchpad" placeholder="Use this space for calculations (e.g., factorisation, πrl, coordinates)..."></textarea>
+    </div>
+  </div>
+
+  <!-- Questions Container -->
+  <div id="questions"></div>
+
+  <!-- Main Action Buttons -->
+  <div class="actions">
+    <button type="button" class="primary" id="submit">Submit Quiz</button>
+    <button type="button" class="secondary" id="reset">Reset Answers</button>
+    <button type="button" class="danger-soft" id="clearStorage">Clear Saved Progress</button>
+  </div>
+
+  <!-- Result Report Panel -->
+  <section class="result-panel" id="result" aria-live="polite">
+    <h2>Quiz Performance Report</h2>
+    <p id="studentResult" style="font-weight:700;color:var(--navy);margin-bottom:4px"></p>
+    <div class="score" id="score">0 / 0</div>
+    <div class="stats">
+      <div class="stat"><strong id="correct" style="color:var(--green)">0</strong>Correct</div>
+      <div class="stat"><strong id="wrong" style="color:var(--red)">0</strong>Incorrect</div>
+      <div class="stat"><strong id="unanswered" style="color:var(--amber)">0</strong>Unanswered</div>
+      <div class="stat"><strong id="timeTaken">00:00</strong>Time Taken</div>
+    </div>
+    <p id="message" style="font-weight:700;font-size:16px"></p>
+
+    <div class="chapter-breakdown" id="chapterBreakdown"></div>
+    <div class="review" id="review"></div>
+
+    <div class="actions">
+      <button type="button" class="primary" onclick="window.print()">Print Result Report</button>
+      <button type="button" class="secondary" id="again">Attempt Again</button>
+    </div>
+  </section>
 </main>
-<footer>Arunodoi Academy • Learn • Explore • Grow</footer>
+
+<footer>Arunodoi Academy &bull; Learn &bull; Explore &bull; Grow</footer>
+
 <script>
-const Q=[
-["Polynomials","Q5","Which of the following are the zeroes of the polynomial x² − x − 6?",["(i) and (ii)","(ii) and (iii)","(i) and (iv)","(iii) and (iv)"],2,"x² − x − 6 = (x − 3)(x + 2), so the zeroes are 3 and −2."],
-["Polynomials","Q6","Two statements: (1) The degree of the zero polynomial is not defined. (2) The degree of the non-zero constant polynomial is zero. Choose the correct option.",["Both statements are true.","Both statements are false.","Statement 1 is true but Statement 2 is false.","Statement 1 is false but Statement 2 is true."],0,"Both statements are true."],
-["Polynomials","Q7","Which of the following are constant polynomials? (i) 5  (ii) x  (iii) 0  (iv) 5x",["(i) and (ii)","(iii) and (iv)","(i) and (iii)","(i) and (iv)"],2,"5 and 0 are constant polynomials."],
-["Polynomials","Q8","Match: (A) Zero of the zero polynomial is; (B) √2 is a polynomial of degree; (C) Degree of the zero polynomial is. (P) Zero; (Q) Not defined; (R) Any real number.",["A→P, B→Q, C→R","A→R, B→P, C→Q","A→R, B→Q, C→P","A→P, B→R, C→Q"],1,"A→R, B→P, C→Q."],
-["Polynomials","Q9","If (3x − 1)⁷ = a₇x⁷ + a₆x⁶ + … + a₁x + a₀, then a₇ + a₆ + … + a₁ + a₀ is:",["0","128","1","64"],1,"Put x=1. The sum of coefficients is (3−1)⁷=128."],
-["Polynomials","Q7 – Factorisation","For factorisation of 2x² − x − 45, the steps are random: (i) 2x(x−5)+9(x−5); (ii) 2x²−(10−9)x−45; (iii) (x−5)(2x+9); (iv) 2x²−10x+9x−45. Choose the correct order.",["(ii)→(i)→(iii)→(iv)","(i)→(iv)→(ii)→(iii)","(ii)→(iv)→(i)→(iii)","(i)→(ii)→(iv)→(iii)"],2,"Rewrite the middle term, split it, group the terms, then factor."],
-["Polynomials","Q8 – Assertion & Reason","Assertion: If a≠0 and ax²+bx+a is exactly divisible by (x−a), then a²+b+1=0. Reason: If (x−a) is a factor of f(x), then f(a)=0.",["Both are true and Reason correctly explains Assertion.","Both are true but Reason does not explain Assertion.","Assertion is true but Reason is false.","Assertion is false but Reason is true."],0,"By the Factor Theorem, f(a)=a(a²+b+1)=0; since a≠0, a²+b+1=0."],
-["Polynomials","Q9 – Factors","If (x+1) and (x−1) are factors of P(x)=ax³+bx²+cx+d, then:",["a+d=0","b+d=0","b+c=0","a+b=0"],1,"P(1)=0 and P(−1)=0. Adding gives 2b+2d=0, so b+d=0."],
+// Inline SVG Diagrams for Geometry Questions
+const PARALLELOGRAM_SVG = `
+<div class="diagram-box">
+  <svg width="320" height="175" viewBox="0 0 320 175" role="img" aria-label="Parallelogram ABCD with altitude DL perpendicular to AB and BM perpendicular to AD">
+    <polygon points="75,35 275,35 235,135 35,135" fill="#eff6ff" stroke="#17365d" stroke-width="2.2"/>
+    <line x1="75" y1="35" x2="75" y2="135" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="5,4"/>
+    <polyline points="75,123 87,123 87,135" fill="none" stroke="#c0392b" stroke-width="1.6"/>
+    <line x1="235" y1="135" x2="52" y2="92" stroke="#16834a" stroke-width="1.8" stroke-dasharray="5,4"/>
+    <polyline points="63,95 60,106 49,103" fill="none" stroke="#16834a" stroke-width="1.6"/>
+    <text x="20" y="148" font-size="14" font-weight="bold" fill="#17365d">A</text>
+    <text x="238" y="148" font-size="14" font-weight="bold" fill="#17365d">B</text>
+    <text x="280" y="34" font-size="14" font-weight="bold" fill="#17365d">C</text>
+    <text x="65" y="26" font-size="14" font-weight="bold" fill="#17365d">D</text>
+    <text x="71" y="151" font-size="13" font-weight="bold" fill="#c0392b">L</text>
+    <text x="35" y="92" font-size="13" font-weight="bold" fill="#16834a">M</text>
+  </svg>
+  <div class="diagram-caption">Fig. 9.13: Parallelogram ABCD with DL &perp; AB and BM &perp; AD</div>
+</div>`;
 
-["Linear Equations in Two Variables","Q7","Each of the points (−2,2), (0,0), (3,−3) satisfies the linear equation:",["x−y=0","x+y=0","−x+2y=0","x−3y=0"],1,"For all three ordered pairs, x+y=0."],
-["Linear Equations in Two Variables","Q8 – Statements","Statement P: If (2,0) is a solution of 2x+3y=k, then k=4. Statement Q: If (3,4) is a solution of 3y=ax+7, then a=½. Choose the correct option.",["Both P and Q are true.","Both P and Q are false.","P is true but Q is false.","P is false but Q is true."],2,"P gives k=4. Q gives 12=3a+7, so a=5/3, not 1/2."],
-["Linear Equations in Two Variables","Q9","Consider 2x−3y=12. (i) It has infinitely many solutions. (ii) (5,7) is a solution. (iii) (6,0) is not a solution. (iv) (9,2) is a solution. Choose the correct option.",["(i) and (iv)","(ii) and (iv)","(iii) and (iv)","(i) and (iii)"],0,"A linear equation in two variables has infinitely many solutions; (9,2) satisfies it."],
+const MIDPOINT_TRIANGLE_SVG = `
+<div class="diagram-box">
+  <svg width="280" height="165" viewBox="0 0 280 165" role="img" aria-label="Triangle ABC with midpoints D on AB and E on AC">
+    <polygon points="140,22 45,140 235,140" fill="#eff6ff" stroke="#17365d" stroke-width="2.2"/>
+    <line x1="92.5" y1="81" x2="187.5" y2="81" stroke="#245b9e" stroke-width="2.2"/>
+    <circle cx="92.5" cy="81" r="3.5" fill="#c0392b"/>
+    <circle cx="187.5" cy="81" r="3.5" fill="#c0392b"/>
+    <text x="135" y="16" font-size="14" font-weight="bold" fill="#17365d">A</text>
+    <text x="30" y="148" font-size="14" font-weight="bold" fill="#17365d">B</text>
+    <text x="240" y="148" font-size="14" font-weight="bold" fill="#17365d">C</text>
+    <text x="76" y="83" font-size="13" font-weight="bold" fill="#c0392b">D</text>
+    <text x="195" y="83" font-size="13" font-weight="bold" fill="#c0392b">E</text>
+  </svg>
+  <div class="diagram-caption">D and E are mid-points of sides AB and AC respectively</div>
+</div>`;
 
-["Understanding Quadrilaterals","Q8 – Assertion & Reason","Assertion: Opposite angles of a parallelogram are equal. Reason: If one pair of opposite sides of a quadrilateral are equal and parallel, then it is a parallelogram.",["Both are true and Reason correctly explains Assertion.","Both are true, but Reason does not explain Assertion.","Assertion is true, but Reason is false.","Assertion is false, but Reason is true."],1,"Both statements are true, but the reason is a parallelogram test, not the explanation for equal opposite angles."],
-["Understanding Quadrilaterals","Q9","The diagonals of a parallelogram:",["Do not bisect each other.","Are equal.","Bisect each other.","Are perpendicular to each other."],2,"The diagonals of a parallelogram bisect each other."],
-["Understanding Quadrilaterals","Q10","Consider: (i) A square is a parallelogram. (ii) A square is a rhombus. Choose the correct option.",["Only (i) is true.","Only (ii) is true.","Both (i) and (ii) are true.","Both (i) and (ii) are false."],2,"A square is both a parallelogram and a rhombus."],
-["Understanding Quadrilaterals","Q11 – Match","Match: 1 Rectangle; 2 Parallelogram; 3 Square; 4 Rhombus. Properties: (i) Opposite sides equal and parallel; (ii) Diagonals equal; (iii) Diagonals bisect at right angles; (iv) All sides equal and each angle is 90°.",["1→(ii), 2→(i), 3→(iv), 4→(iii)","1→(ii), 2→(iv), 3→(i), 4→(iii)","1→(ii), 2→(iii), 3→(iv), 4→(i)","1→(i), 2→(ii), 3→(iii), 4→(iv)"],0,"Rectangle→equal diagonals; parallelogram→opposite sides equal and parallel; square→all sides equal and right angles; rhombus→diagonals perpendicular."],
-["Understanding Quadrilaterals","Q12","A parallelogram is also a rhombus if: (i) All sides are equal. (ii) Opposite angles are equal. (iii) Diagonals bisect each other at right angles. (iv) All angles are 90°.",["(i) and (iii) are correct.","(i) and (ii) are correct.","(iii) and (iv) are correct.","Only (iv) is correct."],0,"A parallelogram is a rhombus when all sides are equal; equivalently, its diagonals bisect at right angles."],
-["Understanding Quadrilaterals","Q13","(i) In a parallelogram, diagonals are always equal. (ii) A trapezium is also a parallelogram. Choose the correct option.",["Only (i) is true.","Only (ii) is true.","Both (i) and (ii) are false.","Both (i) and (ii) are true."],2,"A general parallelogram does not necessarily have equal diagonals, and a trapezium is not generally a parallelogram."],
-["Understanding Quadrilaterals","Q14","The diagonals of a rhombus intersect at 90°, and each diagonal bisects:",["One angle only.","All angles.","Two opposite angles.","No angle."],2,"Each diagonal of a rhombus bisects a pair of opposite angles."],
-["Understanding Quadrilaterals","Q15","Which property is true for both rhombus and rectangle?",["All sides are equal.","All angles are equal.","Diagonals bisect each other.","Diagonals are perpendicular to each other."],2,"The diagonals of both a rhombus and a rectangle bisect each other."],
-["Understanding Quadrilaterals","Q8 – Mid-point Theorem","If DE joins the mid-points of sides AB and AC of triangle ABC, then quadrilateral DECB is a:",["Rectangle","Parallelogram","Trapezium","Rhombus"],2,"DE is parallel to BC, giving one pair of opposite sides parallel."],
-["Understanding Quadrilaterals","Q9 – Mid-point Theorem","The mid-points of AB, BC and AC are P, Q and R respectively in triangle ABC. Then quadrilateral APQR is a:",["Trapezium","Parallelogram","Rectangle","Square"],1,"AP is parallel to QR, and PQ is parallel to AR; hence APQR is a parallelogram."],
-["Understanding Quadrilaterals","Q10 – Mid-point Theorem","(i) The segment joining the mid-points of two sides of a triangle is always one third of the third side. (ii) The line joining the mid-points of two sides of a triangle is parallel to the third side.",["(i) is true, but (ii) is false.","(i) is false, but (ii) is true.","Both (i) and (ii) are true.","Both (i) and (ii) are false."],1,"The mid-point theorem says the segment is half the third side and parallel to it."],
+// All 40 Questions arranged cleanly in textbook chapter & question order
+// Schema:
+// [0] chapter, [1] qRef, [2] stem, [3] optionsArray, [4] correctIndex,
+// [5] explanation, [6] extraHtml (table/statements/diagram),
+// [7] matchMeta (optional object for interactive dropdown matching + grid rendering)
+const Q = [
+  // ==========================================
+  // CHAPTER 1: POLYNOMIALS (8 Questions)
+  // ==========================================
+  [
+    "Polynomials",
+    "Q5 (p. 57)",
+    "Which of the following are the zeroes of the polynomial x² − x − 6? Choose the correct alternative:",
+    ["(i) and (ii)", "(ii) and (iii)", "(i) and (iv)", "(iii) and (iv)"],
+    2,
+    "Factorising x² − x − 6 gives (x − 3)(x + 2) = 0, so the zeroes are x = 3 (i) and x = −2 (iv).",
+    `<div class="sub-items-box"><div><b>(i)</b> 3</div><div><b>(ii)</b> −3</div><div><b>(iii)</b> 2</div><div><b>(iv)</b> −2</div></div>`
+  ],
+  [
+    "Polynomials",
+    "Q6",
+    "Two statements are given below. Choose the correct option:",
+    [
+      "Statement 1 and statement 2 both are true",
+      "Statement 1 and statement 2 both are false",
+      "Statement 1 is true but statement 2 is false.",
+      "Statement 1 is false but statement 2 is true."
+    ],
+    0,
+    "The zero polynomial 0 has no defined degree, whereas any non-zero constant c = c·x⁰ has degree 0. Both statements are true.",
+    `<div class="statement-block"><p><b>Statement-1:</b> The degree of the zero polynomial is not defined.</p><p><b>Statement-2:</b> The degree of the non-zero constant polynomial is zero.</p></div>`
+  ],
+  [
+    "Polynomials",
+    "Q7",
+    "Which of the following are constant polynomials? Choose the correct option:",
+    ["(i) and (ii)", "(iii) and (iv)", "(i) and (iii)", "(i) and (iv)"],
+    2,
+    "5 and 0 contain no variable term with positive exponent, so both (i) and (iii) are constant polynomials.",
+    `<div class="sub-items-box"><div><b>(i)</b> 5</div><div><b>(ii)</b> x</div><div><b>(iii)</b> 0</div><div><b>(iv)</b> 5x</div></div>`
+  ],
+  [
+    "Polynomials",
+    "Q8 – Match (p. 57)",
+    "Match Column-I with Column-II and choose the correct alternative:",
+    [
+      "A → P, B → Q, C → R",
+      "A → R, B → P, C → Q",
+      "A → R, B → Q, C → P",
+      "A → P, B → R, C → Q"
+    ],
+    1,
+    "Every real number is a zero of the zero polynomial (A → R); √2 is a non-zero constant polynomial of degree 0 (B → P); degree of the zero polynomial is not defined (C → Q).",
+    `<div class="match-table-wrap"><table class="match-table"><thead><tr><th>Column-I</th><th>Column-II</th></tr></thead><tbody><tr><td><b>(A)</b> Zero of the zero polynomial is</td><td><b>(P)</b> Zero</td></tr><tr><td><b>(B)</b> &radic;2 is a polynomial of degree</td><td><b>(Q)</b> not defined</td></tr><tr><td><b>(C)</b> Degree of the zero polynomial is</td><td><b>(R)</b> any real number</td></tr></tbody></table></div>`,
+    {
+      leftKeys: ["A", "B", "C"],
+      rightChoices: [
+        { val: "P", label: "P (Zero)" },
+        { val: "Q", label: "Q (not defined)" },
+        { val: "R", label: "R (any real number)" }
+      ],
+      optionMaps: [
+        { A: "P", B: "Q", C: "R" },
+        { A: "R", B: "P", C: "Q" },
+        { A: "R", B: "Q", C: "P" },
+        { A: "P", B: "R", C: "Q" }
+      ]
+    }
+  ],
+  [
+    "Polynomials",
+    "Q9 (p. 57)",
+    "If (3x − 1)⁷ = a₇x⁷ + a₆x⁶ + a₅x⁵ + a₄x⁴ + a₃x³ + a₂x² + a₁x + a₀, then a₇ + a₆ + a₅ + a₄ + a₃ + a₂ + a₁ + a₀ is:",
+    ["0", "128", "1", "64"],
+    1,
+    "The sum of coefficients of p(x) is obtained by putting x = 1: p(1) = (3(1) − 1)⁷ = 2⁷ = 128."
+  ],
+  [
+    "Polynomials",
+    "Q7 – Factorisation (p. 67)",
+    "For factorisation of 2x² − x − 45, the steps of factorisation are given below randomly. Choose the correct order of the steps:",
+    [
+      "(ii) → (i) → (iii) → (iv)",
+      "(i) → (iv) → (ii) → (iii)",
+      "(ii) → (iv) → (i) → (iii)",
+      "(i) → (ii) → (iv) → (iii)"
+    ],
+    2,
+    "First split the middle term (ii), expand brackets (iv), group common factors (i), and finally factor out (x − 5) (iii).",
+    `<div class="sub-items-box"><div><b>(i)</b> 2x(x − 5) + 9(x − 5)</div><div><b>(ii)</b> 2x² − (10 − 9)x − 45</div><div><b>(iii)</b> (x − 5)(2x + 9)</div><div><b>(iv)</b> 2x² − 10x + 9x − 45</div></div>`
+  ],
+  [
+    "Polynomials",
+    "Q8 – Assertion & Reason (p. 67)",
+    "The following question contains Assertion (A) and Reason (R). Choose the correct choice:",
+    [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true but Reason (R) is false.",
+      "Assertion (A) is false but Reason (R) is true."
+    ],
+    0,
+    "By the Factor Theorem, f(a) = a³ + ab + a = a(a² + b + 1) = 0. Since a ≠ 0, a² + b + 1 = 0.",
+    `<div class="statement-block"><p><b>Assertion (A):</b> If a &ne; 0 and ax&sup2; + bx + a is exactly divisible by (x &minus; a), then a&sup2; + b + 1 = 0.</p><p><b>Reason (R):</b> If (x &minus; a) is a factor of a polynomial f(x), then f(a) = 0.</p></div>`
+  ],
+  [
+    "Polynomials",
+    "Q9 – Factors (p. 67)",
+    "If (x + 1) and (x − 1) are the factors of P(x) = ax³ + bx² + cx + d, then:",
+    ["a + d = 0", "b + d = 0", "b + c = 0", "a + b = 0"],
+    1,
+    "P(1) = a + b + c + d = 0 and P(−1) = −a + b − c + d = 0. Adding both equations gives 2b + 2d = 0 ⇒ b + d = 0."
+  ],
 
-["Areas of Parallelograms","Q5","ABCD is a parallelogram in which DL ⟂ AB. If AB=10 cm and DL=4 cm, then its area is:",["40 cm²","80 cm²","20 cm²","196 cm²"],0,"Area = base × corresponding height = 10 × 4 = 40 cm²."],
-["Areas of Parallelograms","Q6 – Teacher Review","The area of parallelogram ABCD (Fig. 9.13) is:",["AB × BM","BC × BN","DC × DL","AD × DL"],null,"The photographed figure and listed options do not clearly show a matching base–perpendicular-height pair. Discuss this item with the teacher; it is not scored."],
+  // ==========================================
+  // CHAPTER 2: LINEAR EQUATIONS IN TWO VARIABLES (3 Questions)
+  // ==========================================
+  [
+    "Linear Equations in Two Variables",
+    "Q7 – Ex. 4.2",
+    "Each of the points (−2, 2), (0, 0), (3, −3) satisfies the linear equation:",
+    ["x − y = 0", "x + y = 0", "−x + 2y = 0", "x − 3y = 0"],
+    1,
+    "For every point: −2 + 2 = 0, 0 + 0 = 0, and 3 + (−3) = 0. Thus x + y = 0."
+  ],
+  [
+    "Linear Equations in Two Variables",
+    "Q8 – Statements (p. 97)",
+    "Read Statement P and Statement Q carefully and choose the correct option:",
+    [
+      "Both the statements P and Q are true",
+      "Both the statements P and Q are false",
+      "Statement P is true but Q is false",
+      "Statement P is false but Q is true"
+    ],
+    2,
+    "For P: 2(2) + 3(0) = 4 ⇒ k = 4 (True). For Q: 3(4) = 3a + 7 ⇒ 3a = 5 ⇒ a = 5/3 ≠ ½ (False).",
+    `<div class="statement-block"><p><b>Statement P:</b> If (2, 0) is a solution of the linear equation 2x + 3y = k, then the value of k is 4.</p><p><b>Statement Q:</b> If (3, 4) is a solution of the linear equation 3y = ax + 7, then the value of a is &frac12;.</p></div>`
+  ],
+  [
+    "Linear Equations in Two Variables",
+    "Q9 (p. 97)",
+    "Consider the linear equation 2x − 3y = 12. Choose the correct option:",
+    ["(i) and (iv)", "(ii) and (iv)", "(iii) and (iv)", "(i) and (iii)"],
+    0,
+    "A linear equation in two variables has infinitely many solutions (i), and 2(9) − 3(2) = 18 − 6 = 12, so (9, 2) is a solution (iv).",
+    `<div class="sub-items-box single-col"><div><b>(i)</b> It has infinite number of solutions.</div><div><b>(ii)</b> (5, 7) is one of the solutions.</div><div><b>(iii)</b> (6, 0) is not a solution.</div><div><b>(iv)</b> (9, 2) is one of the solutions.</div></div>`
+  ],
 
-["Circles","Q3 – Exercise 10.1","What is the name of the continuous piece between two points of a circle?",["Segment","Diameter","Arc","Chord"],2,"An arc is a continuous part of the circumference between two points."],
-["Circles","Q4 – Exercise 10.1","In how many parts does a circle divide a plane?",["4","3","2","1"],1,"A circle divides the plane into three parts: interior, the circle itself, and exterior."],
-["Circles","Example 1","P) Equal chords of a circle subtend equal angles at the centre. Q) Diameter of a circle is equal to two times the radius.",["P is true, Q is false.","P is false, Q is true.","Both P and Q are true.","Both P and Q are false."],2,"Both statements are true."],
-["Circles","Example 2 – Assertion & Reason","Assertion: If angles subtended by chords at the centre are equal, then the chords are equal in length. Reason: Equal chords of a circle subtend equal angles at the centre.",["A is true, R is true and R correctly explains A.","A is true, R is true, but R does not explain A.","A is true, R is false.","A is false, R is true."],0,"The textbook image prints Answer: A."],
-["Circles","Q3 – Exercise 10.2","P) A circle has only finite number of equal chords. Q) Equal chords of a circle subtend equal angles at the centre.",["P is true, Q is false.","P is false, Q is true.","Both P and Q are true.","Both P and Q are false."],1,"P is false; Q is true."],
-["Circles","Q4 – Exercise 10.3 – Match","Match: P) Number of circles through three given non-collinear points; Q) Centre of the circle through the vertices of a triangle; R) Line through the centre that bisects a chord is ___ to the chord; S) Number of circles through two given points. Column-II: 1 Perpendicular; 2 Infinite; 3 One; 4 Circumcentre.",["P→4, Q→3, R→2, S→1","P→3, Q→4, R→1, S→2","P→2, Q→1, R→4, S→3","P→1, Q→2, R→3, S→4"],1,"Three non-collinear points determine one circle; the triangle's circumcentre is its centre; the line is perpendicular to the chord; two points lie on infinitely many circles."],
-["Circles","Q7 – Assertion & Reason","Assertion: Two chords PQ and RS are each 5 cm from the centre, so PQ=RS. Reason: Chords equidistant from the centre of a circle are equal in length.",["A and R are true and R correctly explains A.","A and R are true but R does not explain A.","A is true, R is false.","A is false, R is true."],0,"The reason directly explains the assertion."],
-["Circles","Q8 – Statements","Which statements are correct? (i) Chords equidistant from the centre are equal. (ii) Equal chords of congruent circles subtend equal angles at their centres. (iii) Infinitely many circles pass through three given points. (iv) Circles with different centres and equal radii are concentric.",["(i), (iii)","(i), (ii), (iii)","(i), (ii)","(ii), (iii), (iv)"],2,"(i) and (ii) are true. Three non-collinear points determine one circle; concentric circles have the same centre."],
+  // ==========================================
+  // CHAPTER 3: UNDERSTANDING QUADRILATERALS (11 Questions)
+  // ==========================================
+  [
+    "Understanding Quadrilaterals",
+    "Q8 – Assertion & Reason (p. 167)",
+    "In the following question, there is a statement of Assertion (A) followed by a statement of Reason (R). Choose the correct option:",
+    [
+      "Both A and R are true and R is the correct explanation of A.",
+      "Both A and R are true, but R is not correct explanation of A.",
+      "A is true, but R is false.",
+      "A is false, but R is true."
+    ],
+    1,
+    "Both statements are true properties/theorems, but R is a sufficient condition for a parallelogram rather than the proof of equal opposite angles.",
+    `<div class="statement-block"><p><b>Assertion (A):</b> Opposite angles of a parallelogram are equal.</p><p><b>Reason (R):</b> If one pair of opposite sides of a quadrilateral are equal and parallel, then it is a parallelogram.</p></div>`
+  ],
+  [
+    "Understanding Quadrilaterals",
+    "Q9 (p. 167)",
+    "The diagonals of a parallelogram:",
+    ["do not bisect each other.", "are equal.", "bisect each other.", "are perpendicular to each other."],
+    2,
+    "The diagonals of any parallelogram always bisect each other."
+  ],
+  [
+    "Understanding Quadrilaterals",
+    "Q10 (p. 167)",
+    "Consider the following two statements and then choose the correct option from the given alternatives:",
+    ["only (i) is true.", "only (ii) is true.", "Both (i) and (ii) are true", "Both (i) and (ii) are false."],
+    2,
+    "A square has parallel opposite sides (parallelogram) and all four sides equal (rhombus).",
+    `<div class="sub-items-box single-col"><div><b>(i)</b> A square is a parallelogram.</div><div><b>(ii)</b> A square is a rhombus.</div></div>`
+  ],
+  [
+    "Understanding Quadrilaterals",
+    "Q11 – Match (p. 167)",
+    "Match the quadrilateral in Column-A with its property in Column-B, then choose the correct option:",
+    [
+      "1 → (ii), 2 → (i), 3 → (iv), 4 → (iii)",
+      "1 → (ii), 2 → (iv), 3 → (i), 4 → (iii)",
+      "1 → (ii), 2 → (iii), 3 → (iv), 4 → (i)",
+      "1 → (i), 2 → (ii), 3 → (iii), 4 → (iv)"
+    ],
+    0,
+    "Rectangle has equal diagonals (ii); Parallelogram has equal & parallel opposite sides (i); Square has equal sides & 90° angles (iv); Rhombus has diagonals bisecting at right angles (iii).",
+    `<div class="match-table-wrap"><table class="match-table"><thead><tr><th>Column-A</th><th>Column-B</th></tr></thead><tbody><tr><td><b>1.</b> Rectangle</td><td><b>(i)</b> Opposite sides are equal and parallel.</td></tr><tr><td><b>2.</b> Parallelogram</td><td><b>(ii)</b> Diagonals are equal</td></tr><tr><td><b>3.</b> Square</td><td><b>(iii)</b> Diagonals bisect at right angles</td></tr><tr><td><b>4.</b> Rhombus</td><td><b>(iv)</b> All sides are equal and each angle is 90&deg;</td></tr></tbody></table></div>`,
+    {
+      leftKeys: ["1", "2", "3", "4"],
+      rightChoices: [
+        { val: "(i)", label: "(i) Opp. sides equal & parallel" },
+        { val: "(ii)", label: "(ii) Diagonals are equal" },
+        { val: "(iii)", label: "(iii) Diagonals bisect at 90°" },
+        { val: "(iv)", label: "(iv) All sides equal & angle 90°" }
+      ],
+      optionMaps: [
+        { "1": "(ii)", "2": "(i)", "3": "(iv)", "4": "(iii)" },
+        { "1": "(ii)", "2": "(iv)", "3": "(i)", "4": "(iii)" },
+        { "1": "(ii)", "2": "(iii)", "3": "(iv)", "4": "(i)" },
+        { "1": "(i)", "2": "(ii)", "3": "(iii)", "4": "(iv)" }
+      ]
+    }
+  ],
+  [
+    "Understanding Quadrilaterals",
+    "Q12 (p. 168)",
+    "Choose the correct option from the following alternatives. A parallelogram is also a rhombus if:",
+    ["(i) and (iii) are correct", "(i) and (ii) are correct", "(iii) and (iv) are correct", "only (iv) is correct"],
+    0,
+    "A parallelogram becomes a rhombus when all sides are equal (i) or equivalently when its diagonals intersect at 90° (iii).",
+    `<div class="sub-items-box"><div><b>(i)</b> All sides are equal</div><div><b>(ii)</b> Opposite angles are equal</div><div><b>(iii)</b> Diagonals bisect each other at right angles</div><div><b>(iv)</b> All angles are 90&deg;</div></div>`
+  ],
+  [
+    "Understanding Quadrilaterals",
+    "Q13 (p. 168)",
+    "Read the following statements, then choose the correct option:",
+    ["Only (i) is true", "Only (ii) is true", "Both (i) and (ii) are false", "Both (i) and (ii) are true."],
+    2,
+    "Diagonals are equal only in special parallelograms (rectangles/squares), and a trapezium has only one pair of parallel sides.",
+    `<div class="sub-items-box single-col"><div><b>(i)</b> In a parallelogram, diagonals are always equal</div><div><b>(ii)</b> A trapezium is also a parallelogram</div></div>`
+  ],
+  [
+    "Understanding Quadrilaterals",
+    "Q14 (p. 168)",
+    "The diagonals of a rhombus intersect at 90°, and each diagonal bisects:",
+    ["One angle only", "All angles", "Two opposite angles", "No angle"],
+    2,
+    "Each diagonal of a rhombus bisects the pair of opposite vertex angles it connects."
+  ],
+  [
+    "Understanding Quadrilaterals",
+    "Q15 (p. 168)",
+    "Which property is true for both rhombus and rectangle?",
+    ["All sides are equal", "All angles are equal", "Diagonals bisect each other", "Diagonals are perpendicular to each other"],
+    2,
+    "Since both a rhombus and a rectangle are parallelograms, their diagonals bisect each other."
+  ],
+  [
+    "Understanding Quadrilaterals",
+    "Q8 – Mid-point Theorem",
+    "If DE joins the mid-points of sides AB and AC of triangle ABC, then quadrilateral DECB is a:",
+    ["Rectangle", "Parallelogram", "Trapezium", "Rhombus"],
+    2,
+    "By the Mid-point Theorem, DE ∥ BC while DB and EC are non-parallel, making DECB a trapezium.",
+    MIDPOINT_TRIANGLE_SVG
+  ],
+  [
+    "Understanding Quadrilaterals",
+    "Q9 – Mid-point Theorem",
+    "The mid-points of AB, BC and AC are P, Q and R respectively in triangle ABC. Then quadrilateral APQR is a:",
+    ["Trapezium", "Parallelogram", "Rectangle", "Square"],
+    1,
+    "RQ ∥ AB (so RQ ∥ AP) and PQ ∥ AC (so PQ ∥ AR). Since both pairs of opposite sides are parallel, APQR is a parallelogram."
+  ],
+  [
+    "Understanding Quadrilaterals",
+    "Q10 – Mid-point Theorem",
+    "Consider the two statements below and choose the correct option:",
+    ["(i) is true, but (ii) is false.", "(i) is false, but (ii) is true.", "Both (i) and (ii) are true.", "Both (i) and (ii) are false."],
+    1,
+    "The Mid-point Theorem states that the segment is parallel to the third side (ii is true) and equal to half—not one-third—of it (i is false).",
+    `<div class="sub-items-box single-col"><div><b>(i)</b> The segment joining the mid-points of two sides of a triangle is always one-third of the third side.</div><div><b>(ii)</b> The line joining the mid-points of two sides of a triangle is parallel to the third side.</div></div>`
+  ],
 
-["Surface Areas and Volumes","Q9 – Cone – Assertion & Reason","Assertion: Curved surface area of a cone is 330 cm² and diameter is 14 cm; its slant height is 15 cm. Reason: Curved surface area of a right circular cone is πrl.",["A and R are true and R correctly explains A.","A and R are true but R does not explain A.","A is true, R is false.","A is false, R is true."],0,"r=7 cm and l=330/(π×7)=15 cm using π=22/7."],
-["Surface Areas and Volumes","Q10 – Cone","The total surface area of a cone of radius r/2 and slant height 2l is:",["2πrl","2πr(l+r)","πr(l+r/4)","πr(l+r)"],2,"TSA = π(r/2)(2l)+π(r/2)² = πr(l+r/4)."],
-["Surface Areas and Volumes","Q10 – Sphere / Hemisphere","Statement 1: Surface area of a sphere is πr² if its radius is r/2. Statement 2: If the radius is r/2, total surface area of a hemisphere is 3πr²/4. Choose the visible alternative.",["Both statements are true.","Both statements are false."],0,"Both are true. Only two answer options were visible in the photograph."],
-["Surface Areas and Volumes","Q10 – Cone Volume","If the height of a cone is doubled, then its volume is increased by:",["200%","50%","100%","10%"],2,"With the same base radius, volume is directly proportional to height. Doubling it increases volume by 100%."],
-["Surface Areas and Volumes","Q11 – Match","Match: (A) Total surface area of a cone; (B) Slant height with radius r and height h; (C) Curved surface area; (D) Volume. (P) πrl; (Q) ⅓πr²h; (R) √(r²+h²); (S) πrl+πr².",["A→S, B→P, C→R, D→Q","A→S, B→R, C→P, D→Q","A→R, B→S, C→P, D→Q","A→P, B→S, C→R, D→Q"],1,"TSA→S; slant height→R; curved surface area→P; volume→Q."],
-["Surface Areas and Volumes","Q12 – Cone","If h, s and v denote the height, curved surface area and volume of a right circular cone, then 6πvh³ − 2s²h² + 18v² is:",["8π","16π²h","0","2πr²h"],2,"Using s=πrl, v=⅓πr²h and l²=r²+h², the expression simplifies to zero."],
-["Surface Areas and Volumes","Q13 – Cone – Statements","Statement 1: If volumes of two cones are in ratio 1:4 and base radii in ratio 4:5, their heights are in ratio 25:64. Statement 2: Volume of a right circular cone is ⅓ × (area of base) × height.",["Both statements are true.","Both statements are false.","Statement 1 is true but Statement 2 is false.","Statement 1 is false but Statement 2 is true."],0,"From V∝r²h, h₁:h₂=(1/4)×(25/16)=25:64. The volume formula is also true."],
-["Surface Areas and Volumes","Q11 – Sphere – Statements","Statement 1: The surface area of the largest sphere inside an empty cube of side a cm is πa² cm². Statement 2: The volume of a sphere of radius r is ¾πr³.",["Both statements are true.","Both statements are false.","Statement 1 is true but Statement 2 is false.","Statement 1 is false but Statement 2 is true."],2,"The inscribed sphere has radius a/2, so its area is πa². The sphere volume is 4/3πr³, not 3/4πr³."]
+  // ==========================================
+  // CHAPTER 4: AREAS OF PARALLELOGRAMS (2 Questions)
+  // ==========================================
+  [
+    "Areas of Parallelograms",
+    "Q5",
+    "ABCD is a parallelogram in which DL ⊥ AB. If AB = 10 cm and DL = 4 cm, then its area is:",
+    ["40 cm²", "80 cm²", "20 cm²", "196 cm²"],
+    0,
+    "Area of parallelogram = Base × Corresponding Altitude = AB × DL = 10 cm × 4 cm = 40 cm²."
+  ],
+  [
+    "Areas of Parallelograms",
+    "Q6 – Fig. 9.13",
+    "Based on the given parallelogram ABCD (Fig. 9.13), which expression gives the area of parallelogram ABCD?",
+    ["AB × BM", "BC × DL", "DC × DL", "AD × DL"],
+    2,
+    "Area of a parallelogram = Base × Corresponding Altitude. Since DC = AB and DL ⊥ AB (and DL ⊥ DC), Area = DC × DL (= AB × DL).",
+    PARALLELOGRAM_SVG
+  ],
+
+  // ==========================================
+  // CHAPTER 5: CIRCLES (8 Questions)
+  // ==========================================
+  [
+    "Circles",
+    "Q3 – Exercise 10.1",
+    "What is the name of the continuous piece of a circle between two points on it?",
+    ["Segment", "Diameter", "Arc", "Chord"],
+    2,
+    "A continuous part of the circumference of a circle between two points is called an arc."
+  ],
+  [
+    "Circles",
+    "Q4 – Exercise 10.1",
+    "In how many parts does a circle divide the plane on which it lies?",
+    ["4", "3", "2", "1"],
+    1,
+    "A circle divides a plane into 3 distinct parts: the interior of the circle, the circle itself, and the exterior."
+  ],
+  [
+    "Circles",
+    "Example 1",
+    "Read statements P and Q and choose the correct option:",
+    ["P is true, Q is false.", "P is false, Q is true.", "Both P and Q are true.", "Both P and Q are false."],
+    2,
+    "Theorem 10.1 confirms P is true, and d = 2r confirms Q is true.",
+    `<div class="statement-block"><p><b>P)</b> Equal chords of a circle subtend equal angles at the centre.</p><p><b>Q)</b> Diameter of a circle is equal to two times the radius.</p></div>`
+  ],
+  [
+    "Circles",
+    "Example 2 – Assertion & Reason",
+    "Read Assertion (A) and Reason (R) and choose the correct option:",
+    [
+      "A is true, R is true and R correctly explains A.",
+      "A is true, R is true, but R does not explain A.",
+      "A is true, R is false.",
+      "A is false, R is true."
+    ],
+    0,
+    "Both Theorem 10.2 (A) and its converse Theorem 10.1 (R) are true; textbook key marks A.",
+    `<div class="statement-block"><p><b>Assertion (A):</b> If angles subtended by chords at the centre are equal, then the chords are equal in length.</p><p><b>Reason (R):</b> Equal chords of a circle subtend equal angles at the centre.</p></div>`
+  ],
+  [
+    "Circles",
+    "Q3 – Exercise 10.2",
+    "Read statements P and Q and choose the correct option:",
+    ["P is true, Q is false.", "P is false, Q is true.", "Both P and Q are true.", "Both P and Q are false."],
+    1,
+    "A circle has infinitely many equal chords of a given length (P is false), while Q is a true theorem.",
+    `<div class="statement-block"><p><b>P)</b> A circle has only a finite number of equal chords.</p><p><b>Q)</b> Equal chords of a circle subtend equal angles at the centre.</p></div>`
+  ],
+  [
+    "Circles",
+    "Q4 – Exercise 10.3 – Match",
+    "Match the Columns and choose the correct option:",
+    [
+      "P → 4, Q → 3, R → 2, S → 1",
+      "P → 3, Q → 4, R → 1, S → 2",
+      "P → 2, Q → 1, R → 4, S → 3",
+      "P → 1, Q → 2, R → 3, S → 4"
+    ],
+    1,
+    "P → 3 (One unique circle through 3 non-collinear points), Q → 4 (Circumcentre), R → 1 (Perpendicular to the chord), S → 2 (Infinite circles through 2 points).",
+    `<div class="match-table-wrap"><table class="match-table"><thead><tr><th>Column-I</th><th>Column-II</th></tr></thead><tbody><tr><td><b>P)</b> No. of circles passing through three given non-collinear points is ______.</td><td><b>1.</b> Perpendicular</td></tr><tr><td><b>Q)</b> The centre of the circle that passes through the vertices of a triangle is ______.</td><td><b>2.</b> Infinite</td></tr><tr><td><b>R)</b> The line drawn through the centre of a circle to bisect a chord is ______ to the chord.</td><td><b>3.</b> One</td></tr><tr><td><b>S)</b> No. of circles that can be drawn through two given points is ______.</td><td><b>4.</b> Circumcentre</td></tr></tbody></table></div>`,
+    {
+      isMatrixGrid: true,
+      leftKeys: ["P", "Q", "R", "S"],
+      rightChoices: [
+        { val: "1", label: "1. Perpendicular" },
+        { val: "2", label: "2. Infinite" },
+        { val: "3", label: "3. One" },
+        { val: "4", label: "4. Circumcentre" }
+      ],
+      optionMaps: [
+        { P: "4", Q: "3", R: "2", S: "1" },
+        { P: "3", Q: "4", R: "1", S: "2" },
+        { P: "2", Q: "1", R: "4", S: "3" },
+        { P: "1", Q: "2", R: "3", S: "4" }
+      ]
+    }
+  ],
+  [
+    "Circles",
+    "Q7 – Assertion & Reason",
+    "Read Assertion (A) and Reason (R) and choose the correct option:",
+    [
+      "A and R are true and R correctly explains A.",
+      "A and R are true but R does not explain A.",
+      "A is true, R is false.",
+      "A is false, R is true."
+    ],
+    0,
+    "By Theorem 10.6, chords equidistant from the centre are equal in length, directly explaining why PQ = RS.",
+    `<div class="statement-block"><p><b>Assertion (A):</b> Two chords PQ and RS of a circle are each 5 cm from the centre, so PQ = RS.</p><p><b>Reason (R):</b> Chords equidistant from the centre of a circle are equal in length.</p></div>`
+  ],
+  [
+    "Circles",
+    "Q8 – Statements",
+    "Which statements are correct? Choose the appropriate option:",
+    ["(i), (iii)", "(i), (ii), (iii)", "(i), (ii)", "(ii), (iii), (iv)"],
+    2,
+    "(i) and (ii) are true. Only 1 circle passes through 3 non-collinear points, and concentric circles share the same centre.",
+    `<div class="sub-items-box single-col"><div><b>(i)</b> Chords equidistant from the centre are equal.</div><div><b>(ii)</b> Equal chords of congruent circles subtend equal angles at their centres.</div><div><b>(iii)</b> Infinitely many circles pass through three non-collinear points.</div><div><b>(iv)</b> Circles with different centres and equal radii are concentric.</div></div>`
+  ],
+
+  // ==========================================
+  // CHAPTER 6: SURFACE AREAS AND VOLUMES (8 Questions)
+  // ==========================================
+  [
+    "Surface Areas and Volumes",
+    "Q9 – Cone – Assertion & Reason",
+    "Read Assertion (A) and Reason (R) and choose the correct option:",
+    [
+      "A and R are true and R correctly explains A.",
+      "A and R are true but R does not explain A.",
+      "A is true, R is false.",
+      "A is false, R is true."
+    ],
+    0,
+    "Radius r = 14/2 = 7 cm. Using CSA = πrl: 330 = (22/7) × 7 × l ⇒ l = 330 / 22 = 15 cm.",
+    `<div class="statement-block"><p><b>Assertion (A):</b> Curved surface area of a cone is 330 cm&sup2; and its diameter is 14 cm; then its slant height is 15 cm.</p><p><b>Reason (R):</b> Curved surface area of a right circular cone is &pi;rl.</p></div>`
+  ],
+  [
+    "Surface Areas and Volumes",
+    "Q10 – Cone",
+    "The total surface area of a cone of radius r/2 and slant height 2l is:",
+    ["2πrl", "2πr(l + r)", "πr(l + r/4)", "πr(l + r)"],
+    2,
+    "TSA = πR(L + R) = π(r/2)(2l + r/2) = πrl + πr²/4 = πr(l + r/4)."
+  ],
+  [
+    "Surface Areas and Volumes",
+    "Q10 – Sphere / Hemisphere",
+    "Consider Statement 1 and Statement 2 and choose the correct alternative:",
+    [
+      "Both statements are true.",
+      "Both statements are false.",
+      "Statement 1 is true, Statement 2 is false.",
+      "Statement 1 is false, Statement 2 is true."
+    ],
+    0,
+    "Sphere SA = 4π(r/2)² = πr² (True). Hemisphere TSA = 3π(r/2)² = 3πr²/4 (True).",
+    `<div class="statement-block"><p><b>Statement 1:</b> Surface area of a sphere is &pi;r&sup2; if its radius is r/2.</p><p><b>Statement 2:</b> If the radius is r/2, total surface area of a hemisphere is 3&pi;r&sup2;/4.</p></div>`
+  ],
+  [
+    "Surface Areas and Volumes",
+    "Q10 – Cone Volume",
+    "If the height of a cone is doubled while keeping its base radius fixed, then its volume is increased by:",
+    ["200%", "50%", "100%", "10%"],
+    2,
+    "V = ⅓πr²h. Doubling h gives V' = 2V, which is an increase of (2V − V)/V × 100% = 100%."
+  ],
+  [
+    "Surface Areas and Volumes",
+    "Q11 – Match",
+    "Match Column-I with Column-II and choose the correct option:",
+    [
+      "A → S, B → P, C → R, D → Q",
+      "A → S, B → R, C → P, D → Q",
+      "A → R, B → S, C → P, D → Q",
+      "A → P, B → S, C → R, D → Q"
+    ],
+    1,
+    "TSA = πrl + πr² (S); slant height l = √(r² + h²) (R); CSA = πrl (P); Volume = ⅓πr²h (Q).",
+    `<div class="match-table-wrap"><table class="match-table"><thead><tr><th>Column-I</th><th>Column-II</th></tr></thead><tbody><tr><td><b>(A)</b> Total surface area of a cone</td><td><b>(P)</b> &pi;rl</td></tr><tr><td><b>(B)</b> Slant height with radius r and height h</td><td><b>(Q)</b> &frac13;&pi;r&sup2;h</td></tr><tr><td><b>(C)</b> Curved surface area of a cone</td><td><b>(R)</b> &radic;(r&sup2; + h&sup2;)</td></tr><tr><td><b>(D)</b> Volume of a cone</td><td><b>(S)</b> &pi;rl + &pi;r&sup2;</td></tr></tbody></table></div>`,
+    {
+      leftKeys: ["A", "B", "C", "D"],
+      rightChoices: [
+        { val: "P", label: "P (πrl)" },
+        { val: "Q", label: "Q (⅓πr²h)" },
+        { val: "R", label: "R (√(r² + h²))" },
+        { val: "S", label: "S (πrl + πr²)" }
+      ],
+      optionMaps: [
+        { A: "S", B: "P", C: "R", D: "Q" },
+        { A: "S", B: "R", C: "P", D: "Q" },
+        { A: "R", B: "S", C: "P", D: "Q" },
+        { A: "P", B: "S", C: "R", D: "Q" }
+      ]
+    }
+  ],
+  [
+    "Surface Areas and Volumes",
+    "Q12 – Cone",
+    "If h, s and v denote the height, curved surface area and volume of a right circular cone respectively, then 6πvh³ − 2s²h² + 18v² equals:",
+    ["8π", "16π²h", "0", "2πr²h"],
+    2,
+    "Substitute s = πrl, v = ⅓πr²h, and l² = r² + h²: 2π²r²h⁴ − 2π²r²(r² + h²)h² + 2π²r⁴h² = 0."
+  ],
+  [
+    "Surface Areas and Volumes",
+    "Q13 – Cone – Statements",
+    "Read Statement 1 and Statement 2 carefully and choose the correct option:",
+    [
+      "Both statements are true.",
+      "Both statements are false.",
+      "Statement 1 is true but Statement 2 is false.",
+      "Statement 1 is false but Statement 2 is true."
+    ],
+    0,
+    "V₁/V₂ = (r₁/r₂)²(h₁/h₂) ⇒ 1/4 = (16/25)(h₁/h₂) ⇒ h₁/h₂ = 25/64. Both statements are true.",
+    `<div class="statement-block"><p><b>Statement 1:</b> If volumes of two cones are in the ratio 1 : 4 and their base radii are in the ratio 4 : 5, their heights are in the ratio 25 : 64.</p><p><b>Statement 2:</b> Volume of a right circular cone is &frac13; &times; (area of base) &times; height.</p></div>`
+  ],
+  [
+    "Surface Areas and Volumes",
+    "Q11 – Sphere – Statements",
+    "Read Statement 1 and Statement 2 carefully and choose the correct option:",
+    [
+      "Both statements are true.",
+      "Both statements are false.",
+      "Statement 1 is true but Statement 2 is false.",
+      "Statement 1 is false but Statement 2 is true."
+    ],
+    2,
+    "Largest sphere has diameter a ⇒ radius a/2 ⇒ SA = 4π(a/2)² = πa² (True). Sphere volume is 4/3πr³, not 3/4πr³ (False).",
+    `<div class="statement-block"><p><b>Statement 1:</b> The surface area of the largest sphere inside an empty cube of side a cm is &pi;a&sup2; cm&sup2;.</p><p><b>Statement 2:</b> The volume of a sphere of radius r is &frac34;&pi;r&sup3;.</p></div>`
+  ]
 ];
 
-const root=document.getElementById("questions"), filter=document.getElementById("chapter");
-let shown=[],locked=false;
-function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function render(){
- locked=false;document.getElementById("result").style.display="none";
- shown=filter.value==="all"?Q.slice():Q.filter(x=>x[0]===filter.value);
- document.getElementById("count").textContent=shown.length+" questions";
- root.innerHTML=shown.map((x,i)=>'<section class="question-card" data-i="'+i+'"><div class="meta">'+safe(x[0])+' • '+safe(x[1])+' • Question '+(i+1)+'</div><h3>'+safe(x[2])+'</h3><div>'+x[3].map((o,j)=>'<label class="option" data-o="'+j+'"><input type="radio" name="q'+i+'" value="'+j+'"><span><b>'+String.fromCharCode(65+j)+'.</b> '+safe(o)+'</span></label>').join("")+'</div><div class="feedback" id="f'+i+'"></div></section>').join("");
- root.querySelectorAll("input").forEach(el=>el.addEventListener("change",answer));
- updateProgress();
+const STORAGE_KEY = "arunodoi_class8_maths_quiz_v4";
+const root = document.getElementById("questions");
+const filter = document.getElementById("chapter");
+const paletteGrid = document.getElementById("paletteGrid");
+const shuffleQCheckbox = document.getElementById("shuffleQuestions");
+const shuffleOCheckbox = document.getElementById("shuffleOptions");
+
+let shown = []; // Array of { item, idx, optionOrder: [0,1,2,3], correctDisplayIdx }
+let answers = {}; // keyed by original question index in Q (stores original option index 0..3)
+let mode = "practice"; // "practice" or "exam"
+let locked = false;
+let qFilter = "all";
+let secondsCounter = 0;
+let timerInterval = null;
+const EXAM_SECONDS_PER_Q = 90; // 1.5 minutes per question in Timed Exam Mode
+
+function safe(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
 }
-function answer(e){
- if(locked)return;
- const card=e.target.closest(".question-card"),i=+card.dataset.i,q=shown[i],n=+e.target.value,fb=document.getElementById("f"+i);
- card.querySelectorAll(".option").forEach((el,j)=>{el.classList.toggle("selected",j===n);el.classList.remove("correct","wrong");});
- fb.className="feedback show";
- if(q[4]===null){fb.classList.add("info");fb.textContent="Teacher discussion item — not scored. "+q[5];}
- else if(n===q[4]){fb.classList.add("good");fb.textContent="Correct! "+q[5];card.querySelectorAll(".option")[n].classList.add("correct");}
- else{fb.classList.add("bad");fb.textContent="Not quite. Correct answer: "+String.fromCharCode(65+q[4])+". "+q[3][q[4]]+". "+q[5];card.querySelectorAll(".option")[n].classList.add("wrong");card.querySelectorAll(".option")[q[4]].classList.add("correct");}
- updateProgress();
+
+function shuffledIndices(len) {
+  const arr = Array.from({ length: len }, (_, i) => i);
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
 }
-function updateProgress(){
- const n=shown.filter((q,i)=>document.querySelector('input[name="q'+i+'"]:checked')).length;
- document.getElementById("progressText").textContent=n+" of "+shown.length+" answered";
- document.getElementById("bar").style.width=(shown.length?n/shown.length*100:0)+"%";
+
+function showToast(msg, isInfo = false) {
+  const t = document.getElementById("toast");
+  document.getElementById("toastMsg").textContent = msg;
+  t.className = "toast show" + (isInfo ? " info" : "");
 }
-function submitQuiz(){
- if(locked)return;
- const name=document.getElementById("studentName").value.trim();
- if(!name){alert("Please enter the student's name before submitting.");document.getElementById("studentName").focus();return;}
- locked=true;let c=0,w=0,u=0,skip=0,rows=[];
- shown.forEach((q,i)=>{
-  const sel=document.querySelector('input[name="q'+i+'"]:checked'),v=sel?+sel.value:null;
-  let status,correctAnswer;
-  if(q[4]===null){skip++;status="Not scored";correctAnswer="Teacher discussion";}
-  else if(v===null){u++;status="Unanswered";correctAnswer=String.fromCharCode(65+q[4])+". "+q[3][q[4]];}
-  else if(v===q[4]){c++;status="Correct";correctAnswer=String.fromCharCode(65+q[4])+". "+q[3][q[4]];}
-  else{w++;status="Incorrect";correctAnswer=String.fromCharCode(65+q[4])+". "+q[3][q[4]];}
-  rows.push('<div class="review-row"><b>'+safe(q[0])+' — '+safe(q[1])+': '+status+'</b><br><span class="small">Correct answer: '+safe(correctAnswer)+'<br>'+safe(q[5])+'</span></div>');
-  root.querySelectorAll('[data-i="'+i+'"] input').forEach(el=>el.disabled=true);
- });
- const total=shown.filter(q=>q[4]!==null).length;
- document.getElementById("studentResult").textContent="Student: "+name;
- document.getElementById("score").textContent=c+" / "+total;
- document.getElementById("correct").textContent=c;document.getElementById("wrong").textContent=w;document.getElementById("unanswered").textContent=u;
- document.getElementById("message").textContent="Score: "+(total?Math.round(c/total*100):0)+"%"+(skip?" • "+skip+" question not scored because the source options need teacher review.":"");
- document.getElementById("review").innerHTML="<h3>Answer Review</h3>"+rows.join("");
- const r=document.getElementById("result");r.style.display="block";r.scrollIntoView({behavior:"smooth"});
+
+function hideToast() {
+  document.getElementById("toast").className = "toast";
 }
-document.getElementById("submit").addEventListener("click",submitQuiz);
-document.getElementById("reset").addEventListener("click",()=>{filter.value="all";document.getElementById("studentName").value="";render();window.scrollTo({top:0,behavior:"smooth"});});
-document.getElementById("again").addEventListener("click",()=>{render();window.scrollTo({top:0,behavior:"smooth"});});
-filter.addEventListener("change",render);render();
+
+function formatTime(sec) {
+  const sSafe = Math.max(0, sec);
+  const m = String(Math.floor(sSafe / 60)).padStart(2, "0");
+  const s = String(sSafe % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function startTimer(resetClock = false) {
+  clearInterval(timerInterval);
+  if (resetClock) {
+    secondsCounter = (mode === "exam") ? (shown.length * EXAM_SECONDS_PER_Q) : 0;
+  }
+  document.getElementById("timer").textContent = formatTime(secondsCounter);
+
+  timerInterval = setInterval(() => {
+    if (locked) return;
+    if (mode === "exam") {
+      secondsCounter--;
+      document.getElementById("timer").textContent = formatTime(secondsCounter);
+      if (secondsCounter <= 0) {
+        clearInterval(timerInterval);
+        if (!document.getElementById("studentName").value.trim()) {
+          document.getElementById("studentName").value = "Student (Auto-Submitted)";
+        }
+        showToast("Time is up! Your exam has been automatically submitted.", true);
+        submitQuiz(true);
+      }
+    } else {
+      secondsCounter++;
+      document.getElementById("timer").textContent = formatTime(secondsCounter);
+      if (secondsCounter % 10 === 0) saveState();
+    }
+  }, 1000);
+}
+
+function saveState() {
+  try {
+    const payload = {
+      studentName: document.getElementById("studentName").value,
+      chapter: filter.value,
+      mode,
+      answers,
+      secondsCounter,
+      shuffleQ: shuffleQCheckbox.checked,
+      shuffleO: shuffleOCheckbox.checked,
+      scratchpad: document.getElementById("scratchpad").value
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+  } catch (e) {
+    // Ignore storage quota errors
+  }
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    if (data.studentName) document.getElementById("studentName").value = data.studentName;
+    if (data.chapter) filter.value = data.chapter;
+    if (data.mode) mode = data.mode;
+    if (data.answers && typeof data.answers === "object") answers = data.answers;
+    if (typeof data.secondsCounter === "number") secondsCounter = data.secondsCounter;
+    if (typeof data.shuffleQ === "boolean") shuffleQCheckbox.checked = data.shuffleQ;
+    if (typeof data.shuffleO === "boolean") shuffleOCheckbox.checked = data.shuffleO;
+    if (data.scratchpad) document.getElementById("scratchpad").value = data.scratchpad;
+  } catch (e) {
+    // Ignore malformed storage
+  }
+}
+
+function setMode(newMode) {
+  if (locked) return;
+  mode = newMode;
+  document.getElementById("modePractice").classList.toggle("active", mode === "practice");
+  document.getElementById("modeExam").classList.toggle("active", mode === "exam");
+  document.getElementById("modeHint").textContent = mode === "practice"
+    ? "Practice Mode: Instant feedback & solutions after each click."
+    : "Timed Exam Mode: 1.5 mins per question; solutions shown after submission.";
+  render();
+  startTimer(true);
+  saveState();
+}
+
+function buildMatchHelperHtml(matchMeta, idx, savedOrigChoice) {
+  if (!matchMeta) return "";
+  const prefillMap = savedOrigChoice !== undefined ? matchMeta.optionMaps[savedOrigChoice] : {};
+  const selectsHtml = matchMeta.leftKeys.map(lk => {
+    const opts = matchMeta.rightChoices.map(rc => {
+      const sel = prefillMap[lk] === rc.val ? "selected" : "";
+      return `<option value="${safe(rc.val)}" ${sel}>${safe(rc.label)}</option>`;
+    }).join("");
+    return `
+      <div class="match-pair-box">
+        <span>${safe(lk)} &rarr;</span>
+        <select class="match-dd" data-idx="${idx}" data-key="${safe(lk)}" aria-label="Match for ${safe(lk)}">
+          <option value="">-- Select --</option>
+          ${opts}
+        </select>
+      </div>`;
+  }).join("");
+
+  return `
+    <div class="match-interactive-bar">
+      <div class="match-interactive-title">Interactive Match Helper (Select pairs to auto-pick the matching MCQ option):</div>
+      <div class="match-select-grid">${selectsHtml}</div>
+    </div>`;
+}
+
+function render() {
+  locked = false;
+  qFilter = "all";
+  document.querySelectorAll(".filter-pill").forEach(p => p.classList.toggle("active", p.dataset.qfilter === "all"));
+  document.getElementById("wrongFilterPill").style.display = "none";
+  document.getElementById("result").style.display = "none";
+  document.getElementById("submit").disabled = false;
+
+  let filtered = Q.map((item, idx) => ({ item, idx }))
+    .filter(entry => {
+      if (filter.value === "all") return true;
+      if (filter.value === "match_only") return Boolean(entry.item[7]);
+      return entry.item[0] === filter.value;
+    });
+
+  if (shuffleQCheckbox.checked) {
+    const order = shuffledIndices(filtered.length);
+    filtered = order.map(i => filtered[i]);
+  }
+
+  shown = filtered.map(entry => {
+    const len = entry.item[3].length;
+    const optionOrder = shuffleOCheckbox.checked ? shuffledIndices(len) : Array.from({ length: len }, (_, i) => i);
+    const correctDisplayIdx = optionOrder.indexOf(entry.item[4]);
+    return { ...entry, optionOrder, correctDisplayIdx };
+  });
+
+  document.getElementById("count").textContent = `${shown.length} Question${shown.length === 1 ? "" : "s"}`;
+  document.getElementById("timer").textContent = formatTime(secondsCounter);
+
+  root.innerHTML = shown.map(({ item, idx, optionOrder, correctDisplayIdx }, i) => {
+    const savedOrigChoice = answers[idx];
+    const savedDisplayChoice = savedOrigChoice !== undefined ? optionOrder.indexOf(savedOrigChoice) : undefined;
+    const matchMeta = item[7];
+
+    // If this is a matrix grid match question (like Circles Ex. 10.3 Q4), render the textbook P Q R S header row
+    let gridHeaderHtml = "";
+    if (matchMeta && matchMeta.isMatrixGrid) {
+      gridHeaderHtml = `
+        <div class="option-grid-header" aria-hidden="true">
+          <span>Opt</span>
+          ${matchMeta.leftKeys.map(k => `<span>${safe(k)}</span>`).join("")}
+        </div>`;
+    }
+
+    const optionsHtml = optionOrder.map((origOptIdx, dispIdx) => {
+      const optText = item[3][origOptIdx];
+      const checked = savedDisplayChoice === dispIdx ? "checked" : "";
+      let extraClass = "";
+      if (savedDisplayChoice === dispIdx) {
+        extraClass = " selected";
+        if (mode === "practice") {
+          extraClass += (dispIdx === correctDisplayIdx ? " correct" : " wrong");
+        }
+      } else if (savedDisplayChoice !== undefined && mode === "practice" && dispIdx === correctDisplayIdx) {
+        extraClass = " correct";
+      }
+
+      let innerOptionContent = `<span><b>${String.fromCharCode(65 + dispIdx)}.</b> ${safe(optText)}</span>`;
+      if (matchMeta && matchMeta.isMatrixGrid) {
+        const mapObj = matchMeta.optionMaps[origOptIdx];
+        innerOptionContent = `
+          <b style="min-width:22px">${String.fromCharCode(65 + dispIdx)})</b>
+          <div class="option-grid-cells">
+            ${matchMeta.leftKeys.map(k => `<span>${safe(mapObj[k])}</span>`).join("")}
+          </div>`;
+      }
+
+      return `
+        <label class="option${extraClass}" data-disp="${dispIdx}" data-orig="${origOptIdx}">
+          <input type="radio" name="q_${idx}" value="${origOptIdx}" ${checked}>
+          ${innerOptionContent}
+        </label>`;
+    }).join("");
+
+    let fbClass = "feedback";
+    let fbText = "";
+    if (savedDisplayChoice !== undefined && mode === "practice") {
+      fbClass += " show " + (savedDisplayChoice === correctDisplayIdx ? "good" : "bad");
+      const corrLetter = String.fromCharCode(65 + correctDisplayIdx);
+      const corrText = item[3][item[4]];
+      fbText = savedDisplayChoice === correctDisplayIdx
+        ? `Correct! ${item[5]}`
+        : `Not quite. Correct answer: ${corrLetter}. ${corrText}. ${item[5]}`;
+    }
+
+    const badgeMatch = matchMeta ? ` &bull; Match Columns` : "";
+    const matchHelperHtml = buildMatchHelperHtml(matchMeta, idx, savedOrigChoice);
+
+    return `
+      <section class="question-card" id="qcard_${i}" data-i="${i}" data-idx="${idx}">
+        <div class="q-top">
+          <span class="meta">${safe(item[0])} &bull; ${safe(item[1])}${badgeMatch} &bull; Q${i + 1}</span>
+          <span class="q-marks">1 Mark</span>
+        </div>
+        <h3>${safe(item[2])}</h3>
+        ${item[6] || ""}
+        ${matchHelperHtml}
+        ${gridHeaderHtml}
+        <div>${optionsHtml}</div>
+        <div class="${fbClass}" id="f_${i}">${safe(fbText)}</div>
+      </section>`;
+  }).join("");
+
+  root.querySelectorAll("input[type='radio']").forEach(el => {
+    el.addEventListener("change", handleAnswer);
+  });
+
+  root.querySelectorAll(".match-dd").forEach(sel => {
+    sel.addEventListener("change", handleMatchDropdownChange);
+  });
+
+  renderPalette();
+  updateProgress();
+}
+
+function handleMatchDropdownChange(e) {
+  if (locked) return;
+  const card = e.target.closest(".question-card");
+  const i = +card.dataset.i;
+  const entry = shown[i];
+  const matchMeta = entry.item[7];
+  if (!matchMeta) return;
+
+  const currentMap = {};
+  let allFilled = true;
+  card.querySelectorAll(".match-dd").forEach(dd => {
+    currentMap[dd.dataset.key] = dd.value;
+    if (!dd.value) allFilled = false;
+  });
+
+  if (!allFilled) return;
+
+  // Check if the chosen combination matches one of the 4 MCQ options
+  const matchedOrigOptIdx = matchMeta.optionMaps.findIndex(optMap =>
+    matchMeta.leftKeys.every(k => optMap[k] === currentMap[k])
+  );
+
+  if (matchedOrigOptIdx !== -1) {
+    const radio = card.querySelector(`input[type="radio"][value="${matchedOrigOptIdx}"]`);
+    if (radio) {
+      radio.checked = true;
+      radio.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+  } else if (mode === "practice") {
+    const fb = document.getElementById(`f_${i}`);
+    fb.className = "feedback show info";
+    fb.textContent = "That combination is not among the 4 given MCQ alternatives. Please re-check your pairs.";
+  }
+}
+
+function syncMatchDropdowns(card, matchMeta, origOptIdx) {
+  if (!matchMeta) return;
+  const mapObj = matchMeta.optionMaps[origOptIdx];
+  if (!mapObj) return;
+  card.querySelectorAll(".match-dd").forEach(dd => {
+    dd.value = mapObj[dd.dataset.key] || "";
+  });
+}
+
+function handleAnswer(e) {
+  if (locked) return;
+  const card = e.target.closest(".question-card");
+  const i = +card.dataset.i;
+  const entry = shown[i];
+  const q = entry.item;
+  const chosenOrig = +e.target.value;
+  const chosenDisp = entry.optionOrder.indexOf(chosenOrig);
+
+  answers[entry.idx] = chosenOrig;
+  syncMatchDropdowns(card, q[7], chosenOrig);
+  saveState();
+
+  const optionLabels = card.querySelectorAll(".option");
+  optionLabels.forEach((el, dispIdx) => {
+    el.classList.toggle("selected", dispIdx === chosenDisp);
+    el.classList.remove("correct", "wrong");
+  });
+
+  const fb = document.getElementById(`f_${i}`);
+  if (mode === "practice") {
+    fb.className = "feedback show";
+    const corrLetter = String.fromCharCode(65 + entry.correctDisplayIdx);
+    const corrText = q[3][q[4]];
+    if (chosenOrig === q[4]) {
+      fb.classList.add("good");
+      fb.textContent = `Correct! ${q[5]}`;
+      optionLabels[chosenDisp].classList.add("correct");
+    } else {
+      fb.classList.add("bad");
+      fb.textContent = `Not quite. Correct answer: ${corrLetter}. ${corrText}. ${q[5]}`;
+      optionLabels[chosenDisp].classList.add("wrong");
+      optionLabels[entry.correctDisplayIdx].classList.add("correct");
+    }
+  } else {
+    fb.className = "feedback";
+    fb.textContent = "";
+  }
+
+  renderPalette();
+  updateProgress();
+  applyQuestionFilter();
+}
+
+function renderPalette() {
+  paletteGrid.innerHTML = shown.map(({ item, idx }, i) => {
+    const ans = answers[idx];
+    let cls = "pal-btn";
+    if (ans !== undefined) {
+      if (locked || mode === "practice") {
+        cls += (ans === item[4] ? " correct" : " wrong");
+      } else {
+        cls += " answered";
+      }
+    }
+    return `<button type="button" class="${cls}" data-jump="${i}" title="Jump to Question ${i + 1}">${i + 1}</button>`;
+  }).join("");
+
+  paletteGrid.querySelectorAll(".pal-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = document.getElementById(`qcard_${btn.dataset.jump}`);
+      if (target) {
+        target.classList.remove("hidden-by-filter");
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
+}
+
+function applyQuestionFilter() {
+  shown.forEach(({ item, idx }, i) => {
+    const card = document.getElementById(`qcard_${i}`);
+    if (!card) return;
+    const ans = answers[idx];
+    let show = true;
+    if (qFilter === "unanswered") {
+      show = (ans === undefined);
+    } else if (qFilter === "wrong") {
+      show = (ans !== undefined && ans !== item[4]);
+    }
+    card.classList.toggle("hidden-by-filter", !show);
+  });
+}
+
+function updateProgress() {
+  const answeredCount = shown.filter(({ idx }) => answers[idx] !== undefined).length;
+  document.getElementById("progressText").textContent = `${answeredCount} of ${shown.length} answered`;
+  const pct = shown.length ? (answeredCount / shown.length) * 100 : 0;
+  document.getElementById("bar").style.width = `${pct}%`;
+}
+
+function submitQuiz(autoFromTimer = false) {
+  if (locked) return;
+  const name = document.getElementById("studentName").value.trim();
+  if (!name) {
+    showToast("Please enter the student's name before submitting the quiz.");
+    document.getElementById("studentName").focus();
+    return;
+  }
+
+  if (!autoFromTimer) hideToast();
+  locked = true;
+  clearInterval(timerInterval);
+  document.getElementById("submit").disabled = true;
+  document.getElementById("wrongFilterPill").style.display = "inline-block";
+
+  let c = 0, w = 0, u = 0;
+  const rows = [];
+  const chapStats = {};
+
+  shown.forEach((entry, i) => {
+    const { item, idx, optionOrder, correctDisplayIdx } = entry;
+    const chap = item[0];
+    if (!chapStats[chap]) chapStats[chap] = { correct: 0, total: 0 };
+    chapStats[chap].total++;
+
+    const vOrig = answers[idx];
+    const vDisp = vOrig !== undefined ? optionOrder.indexOf(vOrig) : undefined;
+    const card = document.getElementById(`qcard_${i}`);
+    const optionLabels = card.querySelectorAll(".option");
+    const fb = document.getElementById(`f_${i}`);
+
+    optionLabels.forEach((el, dispIdx) => {
+      el.classList.remove("selected", "correct", "wrong");
+      if (dispIdx === correctDisplayIdx) el.classList.add("correct");
+      else if (vDisp === dispIdx) el.classList.add("wrong");
+    });
+
+    card.querySelectorAll("input, select").forEach(el => el.disabled = true);
+
+    const corrLetter = String.fromCharCode(65 + correctDisplayIdx);
+    const correctAnswer = `${corrLetter}. ${item[3][item[4]]}`;
+    let statusHtml;
+
+    if (vOrig === undefined) {
+      u++;
+      statusHtml = `<span class="tag-un">Unanswered</span>`;
+      fb.className = "feedback show bad";
+      fb.textContent = `Unanswered. Correct answer: ${correctAnswer}. ${item[5]}`;
+    } else if (vOrig === item[4]) {
+      c++;
+      chapStats[chap].correct++;
+      statusHtml = `<span class="tag-ok">Correct (+1)</span>`;
+      fb.className = "feedback show good";
+      fb.textContent = `Correct! ${item[5]}`;
+    } else {
+      w++;
+      statusHtml = `<span class="tag-no">Incorrect (0)</span>`;
+      fb.className = "feedback show bad";
+      fb.textContent = `You chose ${String.fromCharCode(65 + vDisp)}. Correct answer: ${correctAnswer}. ${item[5]}`;
+    }
+
+    rows.push(`
+      <div class="review-row">
+        <div><strong>Q${i + 1} (${safe(item[0])} &bull; ${safe(item[1])}):</strong> ${statusHtml}</div>
+        <div class="small" style="margin-top:3px">
+          <strong>Correct Answer:</strong> ${safe(correctAnswer)}<br>
+          <strong>Explanation:</strong> ${safe(item[5])}
+        </div>
+      </div>`);
+  });
+
+  renderPalette();
+
+  const total = shown.length;
+  const pct = total ? Math.round((c / total) * 100) : 0;
+  let remark = "Keep practising! Review the explanations below.";
+  if (pct >= 90) remark = "Outstanding Mastery! Excellent work.";
+  else if (pct >= 75) remark = "Great Job! Strong understanding of concepts.";
+  else if (pct >= 50) remark = "Good Effort! Focus on the highlighted chapters below.";
+
+  const elapsed = mode === "exam"
+    ? Math.max(0, (shown.length * EXAM_SECONDS_PER_Q) - secondsCounter)
+    : secondsCounter;
+
+  document.getElementById("studentResult").textContent = `Student: ${name}  |  Scope: ${filter.options[filter.selectedIndex].text}`;
+  document.getElementById("score").textContent = `${c} / ${total} (${pct}%)`;
+  document.getElementById("correct").textContent = c;
+  document.getElementById("wrong").textContent = w;
+  document.getElementById("unanswered").textContent = u;
+  document.getElementById("timeTaken").textContent = formatTime(elapsed);
+  document.getElementById("message").textContent = remark;
+
+  const chapHtml = Object.entries(chapStats).map(([chapName, st]) => {
+    const cp = Math.round((st.correct / st.total) * 100);
+    return `
+      <div class="chap-row">
+        <div class="chap-meta">
+          <span>${safe(chapName)}</span>
+          <span>${st.correct} / ${st.total} (${cp}%)</span>
+        </div>
+        <div class="chap-bar"><div class="chap-fill" style="width:${cp}%"></div></div>
+      </div>`;
+  }).join("");
+  document.getElementById("chapterBreakdown").innerHTML = `<h3>Chapter-wise Accuracy Breakdown</h3>${chapHtml}`;
+
+  document.getElementById("review").innerHTML = `<h3>Detailed Answer Review</h3>${rows.join("")}`;
+
+  const res = document.getElementById("result");
+  res.style.display = "block";
+  res.scrollIntoView({ behavior: "smooth" });
+}
+
+// Event Listeners
+document.getElementById("modePractice").addEventListener("click", () => setMode("practice"));
+document.getElementById("modeExam").addEventListener("click", () => setMode("exam"));
+shuffleQCheckbox.addEventListener("change", () => { render(); saveState(); });
+shuffleOCheckbox.addEventListener("change", () => { render(); saveState(); });
+
+document.getElementById("studentName").addEventListener("input", saveState);
+document.getElementById("scratchpad").addEventListener("input", saveState);
+
+document.getElementById("toggleScratchpad").addEventListener("click", () => {
+  document.getElementById("scratchpadBox").classList.toggle("open");
+});
+
+document.querySelectorAll("[data-qfilter]").forEach(btn => {
+  btn.classList.add("filter-pill");
+  btn.addEventListener("click", () => {
+    qFilter = btn.dataset.qfilter;
+    document.querySelectorAll(".filter-pill").forEach(p => p.classList.toggle("active", p === btn));
+    applyQuestionFilter();
+  });
+});
+
+filter.addEventListener("change", () => {
+  render();
+  if (mode === "exam") startTimer(true);
+  saveState();
+});
+
+document.getElementById("submit").addEventListener("click", () => submitQuiz(false));
+
+document.getElementById("reset").addEventListener("click", () => {
+  answers = {};
+  render();
+  startTimer(true);
+  saveState();
+  showToast("Quiz answers and timer have been reset.", true);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+document.getElementById("clearStorage").addEventListener("click", () => {
+  localStorage.removeItem(STORAGE_KEY);
+  answers = {};
+  secondsCounter = 0;
+  filter.value = "all";
+  shuffleQCheckbox.checked = false;
+  shuffleOCheckbox.checked = false;
+  document.getElementById("studentName").value = "";
+  document.getElementById("scratchpad").value = "";
+  setMode("practice");
+  showToast("All saved browser progress has been cleared.", true);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+document.getElementById("again").addEventListener("click", () => {
+  answers = {};
+  render();
+  startTimer(true);
+  saveState();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+// Initialize on load
+loadState();
+document.getElementById("modePractice").classList.toggle("active", mode === "practice");
+document.getElementById("modeExam").classList.toggle("active", mode === "exam");
+document.getElementById("modeHint").textContent = mode === "practice"
+  ? "Practice Mode: Instant feedback & solutions after each click."
+  : "Timed Exam Mode: 1.5 mins per question; solutions shown after submission.";
+render();
+startTimer(secondsCounter === 0 && mode === "exam");
 </script>
 </body>
 </html>
