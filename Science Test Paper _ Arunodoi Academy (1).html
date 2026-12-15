@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Science Test Paper | Arunodoi Academy</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+  .blank-input {
+    border: none;
+    border-bottom: 2px solid #94a3b8;
+    background: #f8fafc;
+    padding: 2px 8px;
+    margin: 2px 4px;
+    border-radius: 4px 4px 0 0;
+    font-weight: 600;
+    color: #0f172a;
+    min-width: 130px;
+    max-width: 210px;
+    transition: all 0.15s ease;
+  }
+  .blank-input:focus {
+    outline: none;
+    border-bottom-color: #1d4ed8;
+    background: #eff6ff;
+  }
+  .blank-input.is-correct {
+    border-bottom-color: #16a34a;
+    background: #f0fdf4;
+    color: #166534;
+  }
+  .blank-input.is-wrong {
+    border-bottom-color: #dc2626;
+    background: #fef2f2;
+    color: #991b1b;
+  }
+  @media print {
+    .no-print { display: none !important; }
+    body { background: white !important; }
+  }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-800 text-white shadow-md">
+    <div class="max-w-4xl mx-auto px-4 py-7 sm:py-8">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-blue-100 text-xs font-semibold tracking-wide uppercase mb-2">
+            <span>Science Online Test Paper</span>
+            <span>•</span>
+            <span>48 Marks</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">ARUNODOI ACADEMY</h1>
+          <p class="text-blue-100 text-sm mt-1">Chapters: Sound • Reproduction in Animals • Coal &amp; Petroleum</p>
+        </div>
+        <div class="no-print flex items-center gap-3 self-start sm:self-center">
+          <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl px-4 py-2 text-center">
+            <div class="text-[11px] uppercase tracking-wider text-blue-200 font-semibold">Timer</div>
+            <div id="timerDisplay" class="text-lg font-bold font-mono tabular-nums">00:00</div>
+          </div>
+          <button id="timerToggleBtn" type="button" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold transition cursor-pointer">
+            Pause
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl w-full mx-auto px-4 py-6 pb-28 flex-1 space-y-5">
+
+    <!-- Student Details -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div>
+          <label for="studentName" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Student's Name</label>
+          <input id="studentName" type="text" placeholder="Enter your name" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+        </div>
+        <div>
+          <label for="studentClass" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Class</label>
+          <input id="studentClass" type="text" placeholder="e.g. Class 8" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+        </div>
+        <div>
+          <label for="roll" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Roll Number</label>
+          <input id="roll" type="text" placeholder="Enter roll number" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+        </div>
+      </div>
+    </section>
+
+    <!-- Instructions & Streak -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+        <div>
+          <h2 class="text-base font-bold text-blue-900 mb-2">Instructions</h2>
+          <ul class="text-sm text-slate-600 space-y-1 list-disc list-inside">
+            <li>Answer all <strong>48 questions</strong> (1 mark each).</li>
+            <li>For MCQs and True/False, select an option and click <strong>Check Answer</strong>.</li>
+            <li>For Fill in the Blanks, type directly in the blanks (press <kbd class="px-1.5 py-0.5 text-xs bg-slate-100 border border-slate-300 rounded">Enter</kbd> or click <strong>Check Answer</strong>).</li>
+          </ul>
+        </div>
+        <div class="no-print flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0 bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5">
+          <span class="text-xs font-semibold text-amber-800 uppercase tracking-wide">Answer Streak</span>
+          <span id="streakBadge" class="text-xl font-extrabold text-amber-600">0 🔥</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter Filter Tabs -->
+    <nav class="no-print flex flex-wrap gap-2" aria-label="Chapter filter">
+      <button type="button" data-filter="all" class="filter-tab px-4 py-2 rounded-xl text-sm font-semibold bg-blue-800 text-white shadow-sm transition cursor-pointer">
+        All Chapters <span class="ml-1 opacity-80 text-xs" id="tab-count-all">(0/48)</span>
+      </button>
+      <button type="button" data-filter="0" class="filter-tab px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+        1. Sound <span class="ml-1 text-slate-400 text-xs" id="tab-count-0">(0/16)</span>
+      </button>
+      <button type="button" data-filter="1" class="filter-tab px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+        2. Reproduction <span class="ml-1 text-slate-400 text-xs" id="tab-count-1">(0/16)</span>
+      </button>
+      <button type="button" data-filter="2" class="filter-tab px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+        3. Coal &amp; Petroleum <span class="ml-1 text-slate-400 text-xs" id="tab-count-2">(0/16)</span>
+      </button>
+    </nav>
+
+    <!-- Quiz Container -->
+    <div id="quiz" class="space-y-6"></div>
+
+    <!-- Summary / Result Section -->
+    <section id="summary" class="hidden bg-white rounded-2xl border-2 border-blue-200 shadow-md p-6"></section>
+
+  </main>
+
+  <!-- Sticky Bottom Score Bar -->
+  <div class="no-print fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-lg z-30">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex-1">
+        <div class="flex items-center justify-between sm:justify-start gap-4">
+          <span class="text-base sm:text-lg font-extrabold text-blue-900">Score: <span id="score">0</span> / 48</span>
+          <span id="progress" class="text-xs sm:text-sm font-medium text-slate-500">0 of 48 checked</span>
+        </div>
+        <div class="w-full sm:max-w-xs h-2 bg-slate-200 rounded-full overflow-hidden mt-1.5">
+          <div id="progressBar" class="h-full bg-blue-600 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="nextUncheckedBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+          Next Unanswered
+        </button>
+        <button id="viewResultBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-800 hover:bg-blue-900 text-white shadow-sm transition cursor-pointer">
+          View Result
+        </button>
+        <button id="resetBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 transition cursor-pointer">
+          Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="resetModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200">
+      <h3 class="text-lg font-bold text-slate-900">Reset the entire test?</h3>
+      <p class="text-sm text-slate-600 mt-2">This will clear all your selected answers, score, and timer. This action cannot be undone.</p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="cancelResetBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Cancel</button>
+        <button id="confirmResetBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-red-600 hover:bg-red-700 text-white cursor-pointer">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="text-center text-slate-400 text-xs py-6 mb-16">
+    Arunodoi Academy • Learn • Explore • Grow
+  </footer>
+
+<script>
+const chapters = [
+  {
+    title: "Chapter 1: Sound",
+    badge: "Physics",
+    mcq: [
+      ["Which quantity has the SI unit of Hz?", ["Amplitude", "Intensity", "Frequency", "Wavelength"], 2, "Frequency is measured in Hertz (Hz); 1 Hz equals 1 oscillation per second."],
+      ["Which of the following gives correct order of speed of sound in different mediums?", ["Solid = Liquid = Gas", "Solid > Liquid = Gas", "Solid > Liquid > Gas", "Solid < Liquid < Gas"], 2, "Particles are packed closest in solids, so sound vibrations travel fastest in solids and slowest in gases."],
+      ["Which of the following quantities is the reciprocal of frequency of a sound wave?", ["Wavelength", "Amplitude", "Time period", "Energy"], 2, "Time period (T) = 1 / Frequency (f)."],
+      ["Which part of the ear collects sound waves?", ["Cochlea", "Ear pinna", "Eardrum", "Auditory nerve"], 1, "The outer funnel-shaped ear pinna collects sound waves and directs them into the ear canal."],
+      ["What is the frequency of a sound wave with 20 oscillations per second?", ["20 Hz", "30 Hz", "40 Hz", "50 Hz"], 0, "Frequency is the number of oscillations per second, so 20 oscillations/sec = 20 Hz."],
+      ["What is the range of frequencies that can be heard by humans?", ["0 Hz to 100,000 Hz", "1 Hz to 1,000 Hz", "20 Hz to 20,000 Hz", "10 Hz to 50,000 Hz"], 2, "The normal human audible range is 20 Hz to 20,000 Hz (20 kHz)."]
+    ],
+    blanks: [
+      ["A vibrating body produces ________.", [["sound"]], "Every sound originates from a vibrating object."],
+      ["The speed of sound is maximum in ________ and minimum in ________.", [["solids", "solid"], ["gases", "gas"]], "Sound travels fastest in solids and slowest in gases."],
+      ["________ is the organ of hearing in the human ear.", [["cochlea"]], "The spiral-shaped cochlea converts vibrations into nerve signals."],
+      ["The roaring of lion is an example of ________ pitch sound.", [["low", "low-pitched", "low pitch"]], "A lion's roar has a low frequency, giving it a low pitch."],
+      ["________ is the presence of loud and harsh sounds in the environment that cause disturbances.", [["noise pollution", "noise"]], "Excessive, unwanted, or unpleasant sound in the environment is noise pollution."]
+    ],
+    tf: [
+      ["The frequency of voice is higher in women than in men.", true, "Women typically have shorter, thinner vocal cords that vibrate faster, producing higher frequency."],
+      ["Loudness of the sound is measured in metres.", false, "Loudness is measured in decibels (dB), not metres."],
+      ["As a sound wave propagates, the particles of the medium vibrate about their mean position.", true, "Sound waves transfer energy by particles oscillating back and forth around their mean positions."],
+      ["Frequency of a wave is directly proportional to the loudness of sound.", false, "Frequency determines pitch; loudness depends on the amplitude of vibration."],
+      ["Sound travels faster in air as compared to water.", false, "Sound travels about 4 times faster in water (~1,480 m/s) than in air (~343 m/s)."]
+    ]
+  },
+  {
+    title: "Chapter 2: Reproduction in Animals",
+    badge: "Biology",
+    mcq: [
+      ["What is the process by which animals produce new individuals of their kind?", ["Reproduction", "Germination", "Metamorphosis", "Vegetative"], 0, "Reproduction ensures the continuation of a species."],
+      ["How many parents are involved in sexual reproduction?", ["One", "Two", "Three", "Four"], 1, "Sexual reproduction involves two parents contributing male and female gametes."],
+      ["Which of the following modes of reproduction is shown by Hydra?", ["Fragmentation", "Binary fission", "Budding", "Spore formation"], 2, "Hydra reproduces asexually by forming small outgrowths called buds."],
+      ["What are the female reproductive cells called?", ["Ovum", "Embryos", "Sperms", "Zygotes"], 0, "The female gamete (reproductive cell) is called an ovum (egg)."],
+      ["Which of the following terms is used for animals which lay eggs?", ["Viviparous", "Oviparous", "Ovoviviparous", "Aplacental"], 1, "Egg-laying animals such as hens, frogs, and lizards are called oviparous."],
+      ["Which of the following is the stage in an embryo where most of the body parts can be identified?", ["Zygote", "Gamete", "Bud", "Foetus"], 3, "Once body parts like hands, legs, and head become identifiable, the embryo is called a foetus."]
+    ],
+    blanks: [
+      ["The process by which living organisms produce new individuals of their kind is called ________.", [["reproduction"]], "Reproduction is essential for the survival of a species."],
+      ["In budding, a small outgrowth called ________ develops on the body of the parent organism.", [["bud"]], "The bud grows and eventually detaches to form a new individual."],
+      ["Male produces the male gamete called ________, whereas female produces the female gamete called ________.", [["sperm"], ["ovum", "egg"]], "Sperm is the male gamete and ovum (egg) is the female gamete."],
+      ["A sperm consists of a ________, ________ and a long ________.", [["head"], ["middle piece", "middle-piece"], ["tail"]], "The three main parts of a sperm cell are the head, middle piece, and tail."],
+      ["The process of fusion of male and female gametes is called ________.", [["fertilisation", "fertilization"]], "Fertilisation forms a single-celled zygote."]
+    ],
+    tf: [
+      ["In asexual reproduction, single parent is involved.", true, "Asexual reproduction requires only one parent and involves no gamete fusion."],
+      ["Amoeba develops through budding.", false, "Amoeba reproduces by binary fission, dividing into two daughter cells."],
+      ["Frog, lizard and hen are viviparous animals.", false, "Frogs, lizards, and hens lay eggs, so they are oviparous animals."],
+      ["The female reproductive organ consists of a pair of ovaries, oviduct, uterus and vagina.", true, "These organs together make up the female reproductive system."],
+      ["After fertilisation, the zygote divides repeatedly and develops into an embryo.", true, "Repeated cell division transforms the zygote into a multicellular embryo."]
+    ]
+  },
+  {
+    title: "Chapter 3: Coal and Petroleum / Natural Resources",
+    badge: "Chemistry",
+    mcq: [
+      ["Which of the following is correct about natural resources?", ["Man-made products", "Artificially created substances", "Materials obtained from nature", "Materials synthesised in laboratories"], 2, "Natural resources are materials obtained directly from nature (air, water, soil, minerals)."],
+      ["Which of the following stages of coal formation has the highest carbon content?", ["Peat", "Lignite", "Bituminous", "Anthracite"], 3, "Anthracite is the highest-grade coal with ~90%+ carbon content."],
+      ["What is the process of heating coal to produce coke, coal tar and coal gas called?", ["Fractional distillation", "Destructive distillation", "Carbonisation", "Hydrolysis"], 1, "Heating coal strongly in the absence of air is called destructive distillation."],
+      ["Which process is used to separate various constituents of petroleum?", ["Filtration", "Crystallisation", "Sedimentation", "Fractional distillation"], 3, "Fractional distillation separates crude oil into fractions based on boiling points."],
+      ["What does natural gas contain?", ["Methane", "Butane", "Carbon monoxide and hydrogen", "Carbon monoxide and nitrogen"], 0, "Natural gas consists primarily of methane (CH₄)."],
+      ["Which of the following processes is used for the extraction of valuable minerals from earth?", ["Drilling", "Mining", "Distillation", "Refining"], 1, "Solid minerals and coal are extracted from the earth by mining."]
+    ],
+    blanks: [
+      ["The materials which are obtained from nature are known as ________.", [["natural resources"]], "Air, water, soil, and fossil fuels are examples of natural resources."],
+      ["________ are naturally occurring carbon-containing materials that produce heat energy when burned in air.", [["fossil fuels"]], "Coal, petroleum, and natural gas are fossil fuels."],
+      ["Coal is a complex mixture of ________, ________ and ________ compounds.", [["carbon"], ["hydrogen"], ["oxygen"]], "Coal mainly contains carbon along with hydrogen and oxygen compounds."],
+      ["________ is the highest grade of coal.", [["anthracite"]], "Anthracite burns cleanly with very high heat output."],
+      ["Petroleum is ________ in water.", [["insoluble"]], "Petroleum does not dissolve in water and floats on top because it is lighter."]
+    ],
+    tf: [
+      ["The resources which can be depleted due to human consumption are called inexhaustible resources.", false, "Resources that can be depleted by human use are called exhaustible resources."],
+      ["The process of heating coal to produce coke, coal tar and coal gas is called destructive distillation of coal.", true, "Destructive distillation breaks down coal in the absence of air into useful products."],
+      ["Fossil fuels are renewable resources of energy.", false, "Fossil fuels take millions of years to form and are non-renewable."],
+      ["Peat is the first stage of coal formation.", true, "Coal forms in stages: Peat → Lignite → Bituminous → Anthracite."],
+      ["Petroleum is extracted by drilling oil wells.", true, "Deep oil wells are drilled into rock formations to pump out petroleum."]
+    ]
+  }
+];
+
+const TOTAL_QUESTIONS = 48;
+const checked = {};
+const answers = {};
+const questionMeta = []; // stores { id, chIndex, el }
+let streak = 0;
+let activeFilter = "all";
+let secondsElapsed = 0;
+let timerRunning = true;
+let timerInterval = null;
+let confettiFired = false;
+
+const quizEl = document.getElementById("quiz");
+
+function norm(s) {
+  return s.toLowerCase().trim().replace(/[.,!?]/g, "").replace(/\s+/g, " ");
+}
+
+function escapeHtml(str) {
+  const div = document.createElement("div");
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function startTimer() {
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (!timerRunning) return;
+    secondsElapsed++;
+    const mins = String(Math.floor(secondsElapsed / 60)).padStart(2, "0");
+    const secs = String(secondsElapsed % 60).padStart(2, "0");
+    document.getElementById("timerDisplay").textContent = `${mins}:${secs}`;
+  }, 1000);
+}
+
+document.getElementById("timerToggleBtn").addEventListener("click", (e) => {
+  timerRunning = !timerRunning;
+  e.target.textContent = timerRunning ? "Pause" : "Resume";
+});
+
+let questionCount = 0;
+
+function addQuestion(id, chIndex, text, type, data) {
+  questionCount++;
+  const card = document.createElement("div");
+  card.className = "py-5 border-t border-slate-100 first:border-t-0";
+  card.id = "q-" + id;
+  questionMeta.push({ id, chIndex, el: card });
+
+  const qTextEl = document.createElement("div");
+  qTextEl.className = "font-semibold text-slate-900 mb-3 leading-relaxed";
+
+  if (type === "blank") {
+    const parts = text.split("________");
+    qTextEl.appendChild(document.createTextNode(questionCount + ". "));
+    parts.forEach((part, idx) => {
+      qTextEl.appendChild(document.createTextNode(part));
+      if (idx < parts.length - 1) {
+        const inp = document.createElement("input");
+        inp.type = "text";
+        inp.className = "blank-input";
+        inp.placeholder = "Type answer...";
+        inp.setAttribute("aria-label", `Question ${questionCount} blank ${idx + 1}`);
+        inp.id = `${id}-${idx}`;
+        inp.addEventListener("keydown", (ev) => {
+          if (ev.key === "Enter") {
+            ev.preventDefault();
+            check(id, type, data);
+          }
+        });
+        qTextEl.appendChild(inp);
+      }
+    });
+    card.appendChild(qTextEl);
+  } else {
+    qTextEl.textContent = `${questionCount}. ${text}`;
+    card.appendChild(qTextEl);
+
+    const opts = document.createElement("div");
+    opts.className = type === "mcq"
+      ? "grid grid-cols-1 sm:grid-cols-2 gap-2.5"
+      : "grid grid-cols-2 gap-2.5 max-w-sm";
+
+    const list = type === "mcq" ? data.options : ["True", "False"];
+    list.forEach((op, i) => {
+      const lab = document.createElement("label");
+      lab.className = "option-label flex items-start gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-blue-50/60 hover:border-blue-300 cursor-pointer transition text-sm";
+      const inp = document.createElement("input");
+      inp.type = "radio";
+      inp.name = id;
+      inp.value = type === "mcq" ? i : (i === 0);
+      inp.className = "mt-0.5 accent-blue-700";
+
+      const span = document.createElement("span");
+      span.textContent = type === "mcq" ? `(${String.fromCharCode(97 + i)}) ${op}` : op;
+
+      lab.append(inp, span);
+      opts.appendChild(lab);
+    });
+    card.appendChild(opts);
+  }
+
+  const actionRow = document.createElement("div");
+  actionRow.className = "mt-3.5 flex flex-wrap items-center gap-3";
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "check-btn px-4 py-2 rounded-xl bg-blue-800 hover:bg-blue-900 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold transition cursor-pointer";
+  btn.textContent = "Check Answer";
+  btn.addEventListener("click", () => check(id, type, data));
+
+  const fb = document.createElement("div");
+  fb.className = "feedback text-sm font-medium";
+  fb.id = "fb-" + id;
+
+  actionRow.append(btn, fb);
+  card.appendChild(actionRow);
+
+  const expl = document.createElement("div");
+  expl.className = "expl hidden mt-2.5 text-xs sm:text-sm text-slate-600 bg-slate-100 border-l-4 border-blue-500 px-3 py-2 rounded-r-lg";
+  expl.id = "expl-" + id;
+  card.appendChild(expl);
+
+  return card;
+}
+
+function renderQuiz() {
+  chapters.forEach((ch, ci) => {
+    const section = document.createElement("section");
+    section.className = "chapter-section bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden";
+    section.dataset.chapter = ci;
+
+    const header = document.createElement("div");
+    header.className = "bg-gradient-to-r from-blue-50 to-indigo-50 border-b border-slate-200 px-5 py-4 flex items-center justify-between gap-2";
+    header.innerHTML = `
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700">${ch.badge}</span>
+        <h2 class="text-lg font-extrabold text-blue-950">${ch.title}</h2>
+      </div>
+      <span id="ch-score-${ci}" class="text-xs font-bold px-3 py-1 rounded-full bg-white border border-blue-200 text-blue-800">0 / 16</span>
+    `;
+    section.appendChild(header);
+
+    const body = document.createElement("div");
+    body.className = "p-5 space-y-6";
+
+    const makeSubheading = (title) => {
+      const h = document.createElement("h3");
+      h.className = "text-sm font-bold uppercase tracking-wider text-blue-800 bg-blue-50/70 px-3 py-2 rounded-lg";
+      h.textContent = title;
+      return h;
+    };
+
+    const partA = document.createElement("div");
+    partA.appendChild(makeSubheading("A. Choose the correct answer (MCQs)"));
+    ch.mcq.forEach((q, i) => partA.appendChild(addQuestion(`c${ci}m${i}`, ci, q[0], "mcq", { options: q[1], answer: q[2], explanation: q[3] })));
+    body.appendChild(partA);
+
+    const partB = document.createElement("div");
+    partB.appendChild(makeSubheading("B. Fill in the blanks"));
+    ch.blanks.forEach((q, i) => partB.appendChild(addQuestion(`c${ci}b${i}`, ci, q[0], "blank", { answers: q[1], explanation: q[2] })));
+    body.appendChild(partB);
+
+    const partC = document.createElement("div");
+    partC.appendChild(makeSubheading("C. Write True or False"));
+    ch.tf.forEach((q, i) => partC.appendChild(addQuestion(`c${ci}t${i}`, ci, q[0], "tf", { answer: q[1], explanation: q[2] })));
+    body.appendChild(partC);
+
+    section.appendChild(body);
+    quizEl.appendChild(section);
+  });
+}
+
+function showInlineWarning(id, msg) {
+  const fb = document.getElementById("fb-" + id);
+  fb.textContent = msg;
+  fb.className = "feedback text-sm font-semibold text-amber-600";
+}
+
+function check(id, type, data) {
+  if (checked[id]) return;
+
+  let ok = false;
+  let detail = "";
+
+  if (type === "mcq") {
+    const sel = document.querySelector(`input[name="${id}"]:checked`);
+    if (!sel) { showInlineWarning(id, "Please select an option first."); return; }
+    const chosenIdx = Number(sel.value);
+    ok = chosenIdx === data.answer;
+    detail = ok ? "Correct!" : `Incorrect. Correct answer: (${String.fromCharCode(97 + data.answer)}) ${data.options[data.answer]}`;
+
+    const labels = document.querySelectorAll(`#q-${id} .option-label`);
+    labels.forEach((lab, idx) => {
+      if (idx === data.answer) {
+        lab.classList.remove("bg-slate-50/60", "border-slate-200");
+        lab.classList.add("bg-green-50", "border-green-500", "text-green-900", "font-semibold");
+      } else if (idx === chosenIdx && !ok) {
+        lab.classList.remove("bg-slate-50/60", "border-slate-200");
+        lab.classList.add("bg-red-50", "border-red-400", "text-red-900");
+      }
+    });
+  } else if (type === "tf") {
+    const sel = document.querySelector(`input[name="${id}"]:checked`);
+    if (!sel) { showInlineWarning(id, "Please select True or False first."); return; }
+    const chosenVal = sel.value === "true";
+    ok = chosenVal === data.answer;
+    detail = ok ? "Correct!" : `Incorrect. Correct answer: ${data.answer ? "True" : "False"}`;
+
+    const labels = document.querySelectorAll(`#q-${id} .option-label`);
+    labels.forEach((lab, idx) => {
+      const isTrueOption = idx === 0;
+      if (isTrueOption === data.answer) {
+        lab.classList.remove("bg-slate-50/60", "border-slate-200");
+        lab.classList.add("bg-green-50", "border-green-500", "text-green-900", "font-semibold");
+      } else if (isTrueOption === chosenVal && !ok) {
+        lab.classList.remove("bg-slate-50/60", "border-slate-200");
+        lab.classList.add("bg-red-50", "border-red-400", "text-red-900");
+      }
+    });
+  } else {
+    const inputs = data.answers.map((_, i) => document.getElementById(`${id}-${i}`));
+    const vals = inputs.map(inp => norm(inp.value));
+    if (vals.some(v => !v)) { showInlineWarning(id, "Please fill in all blanks first."); return; }
+
+    let allCorrect = true;
+    vals.forEach((v, i) => {
+      const match = data.answers[i].some(a => norm(a) === v);
+      inputs[i].classList.add(match ? "is-correct" : "is-wrong");
+      if (!match) allCorrect = false;
+    });
+    ok = allCorrect;
+    detail = ok ? "Correct!" : "Incorrect. Expected: " + data.answers.map(a => a[0]).join(", ");
+  }
+
+  checked[id] = true;
+  answers[id] = ok;
+  streak = ok ? streak + 1 : 0;
+
+  const fb = document.getElementById("fb-" + id);
+  fb.textContent = ok ? `✓ ${detail}` : `✗ ${detail}`;
+  fb.className = `feedback text-sm font-bold ${ok ? "text-green-600" : "text-red-600"}`;
+
+  if (data.explanation) {
+    const expl = document.getElementById("expl-" + id);
+    expl.textContent = data.explanation;
+    expl.classList.remove("hidden");
+  }
+
+  document.querySelectorAll(`#q-${id} input`).forEach(x => { x.disabled = true; });
+  document.querySelector(`#q-${id} .check-btn`).disabled = true;
+
+  updateScore();
+}
+
+function updateScore() {
+  const done = Object.keys(checked).length;
+  const score = Object.values(answers).filter(Boolean).length;
+
+  document.getElementById("score").textContent = score;
+  document.getElementById("progress").textContent = `${done} of ${TOTAL_QUESTIONS} checked`;
+  document.getElementById("progressBar").style.width = `${Math.round((done / TOTAL_QUESTIONS) * 100)}%`;
+  document.getElementById("streakBadge").textContent = `${streak} 🔥`;
+  document.getElementById("tab-count-all").textContent = `(${done}/${TOTAL_QUESTIONS})`;
+
+  chapters.forEach((_, ci) => {
+    const chIds = questionMeta.filter(q => q.chIndex === ci).map(q => q.id);
+    const chDone = chIds.filter(id => checked[id]).length;
+    const chScore = chIds.filter(id => answers[id]).length;
+    document.getElementById(`tab-count-${ci}`).textContent = `(${chDone}/16)`;
+    document.getElementById(`ch-score-${ci}`).textContent = `${chScore} / 16`;
+  });
+
+  if (done === TOTAL_QUESTIONS && !confettiFired) {
+    confettiFired = true;
+    if (score >= 30 && typeof confetti === "function") {
+      confetti({ particleCount: 90, spread: 70, origin: { y: 0.7 } });
+    }
+    showSummary();
+  }
+}
+
+function showSummary() {
+  const done = Object.keys(checked).length;
+  const score = Object.values(answers).filter(Boolean).length;
+  const pct = Math.round((score / TOTAL_QUESTIONS) * 100);
+  const name = escapeHtml(document.getElementById("studentName").value.trim() || "Student");
+  const cls = escapeHtml(document.getElementById("studentClass").value.trim() || "—");
+  const roll = escapeHtml(document.getElementById("roll").value.trim() || "—");
+
+  let remark = "Keep practicing — you've got this!";
+  if (pct >= 90) remark = "Outstanding performance! 🌟";
+  else if (pct >= 75) remark = "Great job! Strong grasp of the chapters.";
+  else if (pct >= 50) remark = "Good effort! Review the explanations to boost your score.";
+
+  const chRows = chapters.map((ch, ci) => {
+    const chIds = questionMeta.filter(q => q.chIndex === ci).map(q => q.id);
+    const chScore = chIds.filter(id => answers[id]).length;
+    const chDone = chIds.filter(id => checked[id]).length;
+    return `
+      <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
+        <span class="text-sm font-semibold text-slate-800">${escapeHtml(ch.title)}</span>
+        <span class="text-sm font-bold text-blue-800">${chScore} / 16 <span class="text-xs font-normal text-slate-500">(${chDone} checked)</span></span>
+      </div>
+    `;
+  }).join("");
+
+  const box = document.getElementById("summary");
+  box.classList.remove("hidden");
+  box.innerHTML = `
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-4">
+      <div>
+        <h2 class="text-xl font-extrabold text-blue-950">Test Result Card</h2>
+        <p class="text-sm text-slate-500">Name: <strong class="text-slate-800">${name}</strong> • Class: <strong class="text-slate-800">${cls}</strong> • Roll: <strong class="text-slate-800">${roll}</strong></p>
+      </div>
+      <div class="text-left sm:text-right">
+        <div class="text-3xl font-extrabold text-blue-800">${score} / ${TOTAL_QUESTIONS}</div>
+        <div class="text-xs font-semibold text-slate-500">${pct}% • Time: ${document.getElementById("timerDisplay").textContent}</div>
+      </div>
+    </div>
+    <p class="text-sm font-semibold text-slate-700 mb-4">${remark} ${done < TOTAL_QUESTIONS ? `(${TOTAL_QUESTIONS - done} questions remaining)` : ""}</p>
+    <div class="space-y-2 mb-5">${chRows}</div>
+    <div class="no-print flex flex-wrap gap-2">
+      <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold cursor-pointer">Print Result</button>
+    </div>
+  `;
+  box.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+// Chapter filtering
+document.querySelectorAll(".filter-tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    activeFilter = tab.dataset.filter;
+    document.querySelectorAll(".filter-tab").forEach(t => {
+      const active = t.dataset.filter === activeFilter;
+      t.className = active
+        ? "filter-tab px-4 py-2 rounded-xl text-sm font-semibold bg-blue-800 text-white shadow-sm transition cursor-pointer"
+        : "filter-tab px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer";
+    });
+    document.querySelectorAll(".chapter-section").forEach(sec => {
+      sec.style.display = (activeFilter === "all" || sec.dataset.chapter === activeFilter) ? "" : "none";
+    });
+  });
+});
+
+// Next unanswered jump
+document.getElementById("nextUncheckedBtn").addEventListener("click", () => {
+  const next = questionMeta.find(q => !checked[q.id]);
+  if (!next) {
+    showSummary();
+    return;
+  }
+  if (activeFilter !== "all" && String(next.chIndex) !== activeFilter) {
+    document.querySelector('.filter-tab[data-filter="all"]').click();
+  }
+  next.el.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+document.getElementById("viewResultBtn").addEventListener("click", showSummary);
+
+// Reset modal
+const resetModal = document.getElementById("resetModal");
+document.getElementById("resetBtn").addEventListener("click", () => resetModal.classList.remove("hidden"));
+document.getElementById("cancelResetBtn").addEventListener("click", () => resetModal.classList.add("hidden"));
+document.getElementById("confirmResetBtn").addEventListener("click", () => {
+  resetModal.classList.add("hidden");
+  Object.keys(checked).forEach(k => delete checked[k]);
+  Object.keys(answers).forEach(k => delete answers[k]);
+  streak = 0;
+  confettiFired = false;
+  secondsElapsed = 0;
+  timerRunning = true;
+  document.getElementById("timerDisplay").textContent = "00:00";
+  document.getElementById("timerToggleBtn").textContent = "Pause";
+
+  document.querySelectorAll("#quiz input").forEach(x => {
+    x.disabled = false;
+    if (x.type === "radio") x.checked = false;
+    else {
+      x.value = "";
+      x.classList.remove("is-correct", "is-wrong");
+    }
+  });
+  document.querySelectorAll("#quiz .option-label").forEach(lab => {
+    lab.className = "option-label flex items-start gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-blue-50/60 hover:border-blue-300 cursor-pointer transition text-sm";
+  });
+  document.querySelectorAll("#quiz .check-btn").forEach(b => { b.disabled = false; });
+  document.querySelectorAll("#quiz .feedback").forEach(fb => { fb.textContent = ""; fb.className = "feedback text-sm font-medium"; });
+  document.querySelectorAll("#quiz .expl").forEach(ex => { ex.textContent = ""; ex.classList.add("hidden"); });
+
+  document.getElementById("summary").classList.add("hidden");
+  updateScore();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+renderQuiz();
+updateScore();
+startTimer();
+</script>
+</body>
+</html>
