@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class VIII Science MCQ Test | Arunodoi Academy</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+  @media print {
+    .no-print { display: none !important; }
+    body { background: white !important; }
+  }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-800 text-white shadow-md">
+    <div class="max-w-4xl mx-auto px-4 py-7 sm:py-8">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-blue-100 text-xs font-semibold tracking-wide uppercase mb-2">
+            <span>Class – VIII • Tuition Test</span>
+            <span>•</span>
+            <span>Full Marks: 20</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">ARUNODOI ACADEMY</h1>
+          <p class="text-blue-100 text-sm mt-1">Science MCQ Test Paper • Coal &amp; Petroleum • Reproduction • Sound</p>
+        </div>
+        <div class="no-print flex items-center gap-3 self-start sm:self-center">
+          <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl px-4 py-2 text-center">
+            <div class="text-[11px] uppercase tracking-wider text-blue-200 font-semibold">Timer</div>
+            <div id="timerDisplay" class="text-lg font-bold font-mono tabular-nums">00:00</div>
+          </div>
+          <button id="timerToggleBtn" type="button" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold transition cursor-pointer">
+            Pause
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl w-full mx-auto px-4 py-6 pb-28 flex-1 space-y-5">
+
+    <!-- Student Details -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div>
+          <label for="studentName" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Student's Name</label>
+          <input id="studentName" type="text" placeholder="Enter your name" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+        </div>
+        <div>
+          <label for="studentClass" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Class</label>
+          <input id="studentClass" type="text" value="Class VIII" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+        </div>
+        <div>
+          <label for="roll" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Roll Number</label>
+          <input id="roll" type="text" placeholder="Enter roll number" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+        </div>
+      </div>
+    </section>
+
+    <!-- Instructions & Streak -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+        <div>
+          <h2 class="text-base font-bold text-blue-900 mb-2">Instructions</h2>
+          <ul class="text-sm text-slate-600 space-y-1 list-disc list-inside">
+            <li>Answer all <strong>20 multiple-choice questions</strong> (1 mark each).</li>
+            <li>Select one option for each question and click <strong>Check Answer</strong> for instant feedback and explanation.</li>
+            <li>Use <strong>Check All Answered</strong> anytime or <strong>View Result</strong> when finished.</li>
+          </ul>
+        </div>
+        <div class="no-print flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0 bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5">
+          <span class="text-xs font-semibold text-amber-800 uppercase tracking-wide">Answer Streak</span>
+          <span id="streakBadge" class="text-xl font-extrabold text-amber-600">0 🔥</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Topic Filter Tabs -->
+    <nav class="no-print flex flex-wrap gap-2" aria-label="Topic filter">
+      <button type="button" data-filter="all" class="filter-tab px-4 py-2 rounded-xl text-sm font-semibold bg-blue-800 text-white shadow-sm transition cursor-pointer">
+        All Questions <span class="ml-1 opacity-80 text-xs" id="tab-count-all">(0/20)</span>
+      </button>
+      <button type="button" data-filter="0" class="filter-tab px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+        Coal &amp; Petroleum <span class="ml-1 text-slate-400 text-xs" id="tab-count-0">(0/7)</span>
+      </button>
+      <button type="button" data-filter="1" class="filter-tab px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+        Reproduction <span class="ml-1 text-slate-400 text-xs" id="tab-count-1">(0/7)</span>
+      </button>
+      <button type="button" data-filter="2" class="filter-tab px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer">
+        Sound <span class="ml-1 text-slate-400 text-xs" id="tab-count-2">(0/6)</span>
+      </button>
+    </nav>
+
+    <!-- Quiz Container -->
+    <div id="quiz" class="space-y-6"></div>
+
+    <!-- Summary / Result Section -->
+    <section id="summary" class="hidden bg-white rounded-2xl border-2 border-blue-200 shadow-md p-6"></section>
+
+  </main>
+
+  <!-- Sticky Bottom Score Bar -->
+  <div class="no-print fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-lg z-30">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex-1">
+        <div class="flex items-center justify-between sm:justify-start gap-4">
+          <span class="text-base sm:text-lg font-extrabold text-blue-900">Score: <span id="score">0</span> / 20</span>
+          <span id="progress" class="text-xs sm:text-sm font-medium text-slate-500">0 of 20 checked</span>
+        </div>
+        <div class="w-full sm:max-w-xs h-2 bg-slate-200 rounded-full overflow-hidden mt-1.5">
+          <div id="progressBar" class="h-full bg-blue-600 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <button id="checkAllBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer">
+          Check All Answered
+        </button>
+        <button id="viewResultBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-blue-800 hover:bg-blue-900 text-white shadow-sm transition cursor-pointer">
+          View Result
+        </button>
+        <button id="resetBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 transition cursor-pointer">
+          Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="resetModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200">
+      <h3 class="text-lg font-bold text-slate-900">Reset the entire test?</h3>
+      <p class="text-sm text-slate-600 mt-2">This will clear all selected answers, your score, and the timer.</p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="cancelResetBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">Cancel</button>
+        <button id="confirmResetBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-red-600 hover:bg-red-700 text-white cursor-pointer">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="text-center text-slate-400 text-xs py-6 mb-16">
+    Arunodoi Academy • Class VIII Tuition Test • Full Marks: 20
+  </footer>
+
+<script>
+const sections = [
+  {
+    title: "Part 1: Coal & Petroleum",
+    badge: "Chemistry • Q1–Q7",
+    questions: [
+      ["Which of the following is a fossil fuel?", ["Wood", "Coal", "Sunlight", "Wind"], 1, "Coal is a fossil fuel formed from dead vegetation over millions of years."],
+      ["The process of formation of coal from dead vegetation is called:", ["Carbonisation", "Refining", "Distillation", "Combustion"], 0, "Slow conversion of dead vegetation into coal under high pressure and temperature is called carbonisation."],
+      ["Which of the following is known as black gold?", ["Coal", "Petroleum", "Charcoal", "Coke"], 1, "Petroleum is called black gold because of its great commercial value."],
+      ["Which of the following is a product obtained from petroleum?", ["Kerosene", "Coal gas", "Coke", "Wood charcoal"], 0, "Kerosene is obtained by fractional distillation of petroleum; coal gas and coke come from coal."],
+      ["The main constituent of natural gas is:", ["Oxygen", "Nitrogen", "Methane", "Hydrogen"], 2, "Natural gas consists mainly of methane (CH₄)."],
+      ["Which of the following is used as a fuel in automobiles?", ["Bitumen", "Petrol", "Paraffin wax", "Coal tar"], 1, "Petrol is widely used as a motor fuel in cars, scooters, and motorcycles."],
+      ["The process of separating different constituents of petroleum is called:", ["Carbonisation", "Filtration", "Refining", "Sedimentation"], 2, "Petroleum refining separates crude oil into useful fractions like petrol, diesel, and kerosene."]
+    ]
+  },
+  {
+    title: "Part 2: Reproduction in Animals",
+    badge: "Biology • Q8–Q14",
+    questions: [
+      ["The fusion of male and female gametes is called:", ["Budding", "Fertilisation", "Fragmentation", "Cloning"], 1, "Fertilisation is the fusion of a male gamete (sperm) and a female gamete (ovum) to form a zygote."],
+      ["Which of the following animals reproduces by budding?", ["Hydra", "Frog", "Cow", "Dog"], 0, "Hydra reproduces asexually by developing small outgrowths called buds."],
+      ["The female reproductive cell is called:", ["Sperm", "Zygote", "Ovum", "Embryo"], 2, "The female gamete (reproductive cell) is called an ovum (egg)."],
+      ["Fertilisation in humans normally takes place in the:", ["Uterus", "Ovary", "Oviduct", "Vagina"], 2, "In humans, fertilisation normally occurs in the oviduct (fallopian tube)."],
+      ["The single cell formed after fertilisation is called:", ["Embryo", "Zygote", "Foetus", "Ovum"], 1, "A fertilised egg forms a single-celled zygote."],
+      ["Which of the following animals shows external fertilisation?", ["Human", "Cow", "Frog", "Dog"], 2, "Frogs release eggs and sperms into water, where external fertilisation takes place."],
+      ["The development of an embryo into a young one takes place in the:", ["Ovary", "Uterus", "Oviduct", "Kidney"], 1, "The embryo embeds in the wall of the uterus and develops into a baby."]
+    ]
+  },
+  {
+    title: "Part 3: Sound",
+    badge: "Physics • Q15–Q20",
+    questions: [
+      ["Sound is produced by:", ["Reflection", "Vibration", "Refraction", "Radiation"], 1, "Sound is always produced by a vibrating body."],
+      ["The SI unit of frequency is:", ["Decibel", "Metre", "Hertz", "Second"], 2, "Frequency is measured in Hertz (Hz), equal to one oscillation per second."],
+      ["The loudness of sound depends mainly on its:", ["Amplitude", "Frequency", "Speed", "Wavelength"], 0, "Greater amplitude produces a louder sound (loudness is proportional to the square of amplitude)."],
+      ["Which part of the human ear vibrates when sound waves strike it?", ["Cochlea", "Eardrum", "Auditory nerve", "Pinna"], 1, "Sound waves travel through the ear canal and make the stretched eardrum vibrate."],
+      ["The range of audible frequencies for a normal human ear is:", ["2 Hz to 200 Hz", "20 Hz to 20,000 Hz", "200 Hz to 2,000 Hz", "20,000 Hz to 40,000 Hz"], 1, "Humans can normally hear sounds between 20 Hz and 20,000 Hz."],
+      ["Which of the following is an example of noise pollution?", ["Soft instrumental music", "Sound of birds chirping", "Loud sound of vehicle horns", "Gentle sound of flowing water"], 2, "Excessive or unwanted loud sounds like vehicle horns cause noise pollution."]
+    ]
+  }
+];
+
+const TOTAL_QUESTIONS = 20;
+const checked = {};
+const answers = {};
+const questionMeta = [];
+let streak = 0;
+let activeFilter = "all";
+let secondsElapsed = 0;
+let timerRunning = true;
+let timerInterval = null;
+let confettiFired = false;
+
+const quizEl = document.getElementById("quiz");
+
+function escapeHtml(str) {
+  const div = document.createElement("div");
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function startTimer() {
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (!timerRunning) return;
+    secondsElapsed++;
+    const mins = String(Math.floor(secondsElapsed / 60)).padStart(2, "0");
+    const secs = String(secondsElapsed % 60).padStart(2, "0");
+    document.getElementById("timerDisplay").textContent = `${mins}:${secs}`;
+  }, 1000);
+}
+
+document.getElementById("timerToggleBtn").addEventListener("click", (e) => {
+  timerRunning = !timerRunning;
+  e.target.textContent = timerRunning ? "Pause" : "Resume";
+});
+
+let qNum = 0;
+
+function renderQuiz() {
+  sections.forEach((sec, si) => {
+    const sectionEl = document.createElement("section");
+    sectionEl.className = "topic-section bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden";
+    sectionEl.dataset.section = si;
+
+    const header = document.createElement("div");
+    header.className = "bg-gradient-to-r from-blue-50 to-indigo-50 border-b border-slate-200 px-5 py-4 flex items-center justify-between gap-2";
+    header.innerHTML = `
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700">${sec.badge}</span>
+        <h2 class="text-lg font-extrabold text-blue-950">${sec.title}</h2>
+      </div>
+      <span id="sec-score-${si}" class="text-xs font-bold px-3 py-1 rounded-full bg-white border border-blue-200 text-blue-800">0 / ${sec.questions.length}</span>
+    `;
+    sectionEl.appendChild(header);
+
+    const body = document.createElement("div");
+    body.className = "p-5 divide-y divide-slate-100";
+
+    sec.questions.forEach((q, qi) => {
+      qNum++;
+      const id = `s${si}q${qi}`;
+      const [text, options, answerIdx, explanation] = q;
+
+      const card = document.createElement("div");
+      card.className = "py-5 first:pt-1 last:pb-1";
+      card.id = "q-" + id;
+      questionMeta.push({ id, secIndex: si, answerIdx, options, explanation, el: card });
+
+      const qText = document.createElement("div");
+      qText.className = "font-semibold text-slate-900 mb-3 leading-relaxed";
+      qText.textContent = `${qNum}. ${text}`;
+      card.appendChild(qText);
+
+      const opts = document.createElement("div");
+      opts.className = "grid grid-cols-1 sm:grid-cols-2 gap-2.5";
+
+      options.forEach((op, i) => {
+        const lab = document.createElement("label");
+        lab.className = "option-label flex items-start gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-blue-50/60 hover:border-blue-300 cursor-pointer transition text-sm";
+        const inp = document.createElement("input");
+        inp.type = "radio";
+        inp.name = id;
+        inp.value = i;
+        inp.className = "mt-0.5 accent-blue-700";
+
+        const span = document.createElement("span");
+        span.textContent = `${String.fromCharCode(65 + i)}. ${op}`;
+
+        lab.append(inp, span);
+        opts.appendChild(lab);
+      });
+      card.appendChild(opts);
+
+      const actionRow = document.createElement("div");
+      actionRow.className = "mt-3.5 flex flex-wrap items-center gap-3";
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "check-btn px-4 py-2 rounded-xl bg-blue-800 hover:bg-blue-900 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-semibold transition cursor-pointer";
+      btn.textContent = "Check Answer";
+      btn.addEventListener("click", () => checkQuestion(id));
+
+      const fb = document.createElement("div");
+      fb.className = "feedback text-sm font-medium";
+      fb.id = "fb-" + id;
+
+      actionRow.append(btn, fb);
+      card.appendChild(actionRow);
+
+      const expl = document.createElement("div");
+      expl.className = "expl hidden mt-2.5 text-xs sm:text-sm text-slate-600 bg-slate-100 border-l-4 border-blue-500 px-3 py-2 rounded-r-lg";
+      expl.id = "expl-" + id;
+      card.appendChild(expl);
+
+      body.appendChild(card);
+    });
+
+    sectionEl.appendChild(body);
+    quizEl.appendChild(sectionEl);
+  });
+}
+
+function checkQuestion(id, silentIfEmpty = false) {
+  if (checked[id]) return false;
+  const meta = questionMeta.find(q => q.id === id);
+  const sel = document.querySelector(`input[name="${id}"]:checked`);
+
+  if (!sel) {
+    if (!silentIfEmpty) {
+      const fb = document.getElementById("fb-" + id);
+      fb.textContent = "Please select an option first.";
+      fb.className = "feedback text-sm font-semibold text-amber-600";
+    }
+    return false;
+  }
+
+  const chosenIdx = Number(sel.value);
+  const ok = chosenIdx === meta.answerIdx;
+  const correctLetter = String.fromCharCode(65 + meta.answerIdx);
+  const detail = ok ? "Correct!" : `Incorrect. Correct answer: ${correctLetter}. ${meta.options[meta.answerIdx]}`;
+
+  const labels = document.querySelectorAll(`#q-${id} .option-label`);
+  labels.forEach((lab, idx) => {
+    if (idx === meta.answerIdx) {
+      lab.classList.remove("bg-slate-50/60", "border-slate-200");
+      lab.classList.add("bg-green-50", "border-green-500", "text-green-900", "font-semibold");
+    } else if (idx === chosenIdx && !ok) {
+      lab.classList.remove("bg-slate-50/60", "border-slate-200");
+      lab.classList.add("bg-red-50", "border-red-400", "text-red-900");
+    }
+  });
+
+  checked[id] = true;
+  answers[id] = ok;
+  streak = ok ? streak + 1 : 0;
+
+  const fb = document.getElementById("fb-" + id);
+  fb.textContent = ok ? `✓ ${detail}` : `✗ ${detail}`;
+  fb.className = `feedback text-sm font-bold ${ok ? "text-green-600" : "text-red-600"}`;
+
+  const expl = document.getElementById("expl-" + id);
+  expl.textContent = meta.explanation;
+  expl.classList.remove("hidden");
+
+  document.querySelectorAll(`#q-${id} input`).forEach(x => { x.disabled = true; });
+  document.querySelector(`#q-${id} .check-btn`).disabled = true;
+
+  updateScore();
+  return true;
+}
+
+function updateScore() {
+  const done = Object.keys(checked).length;
+  const score = Object.values(answers).filter(Boolean).length;
+
+  document.getElementById("score").textContent = score;
+  document.getElementById("progress").textContent = `${done} of ${TOTAL_QUESTIONS} checked`;
+  document.getElementById("progressBar").style.width = `${Math.round((done / TOTAL_QUESTIONS) * 100)}%`;
+  document.getElementById("streakBadge").textContent = `${streak} 🔥`;
+  document.getElementById("tab-count-all").textContent = `(${done}/${TOTAL_QUESTIONS})`;
+
+  sections.forEach((sec, si) => {
+    const secIds = questionMeta.filter(q => q.secIndex === si).map(q => q.id);
+    const secDone = secIds.filter(id => checked[id]).length;
+    const secScore = secIds.filter(id => answers[id]).length;
+    document.getElementById(`tab-count-${si}`).textContent = `(${secDone}/${sec.questions.length})`;
+    document.getElementById(`sec-score-${si}`).textContent = `${secScore} / ${sec.questions.length}`;
+  });
+
+  if (done === TOTAL_QUESTIONS && !confettiFired) {
+    confettiFired = true;
+    if (score >= 14 && typeof confetti === "function") {
+      confetti({ particleCount: 90, spread: 70, origin: { y: 0.7 } });
+    }
+    showSummary();
+  }
+}
+
+function showSummary() {
+  const done = Object.keys(checked).length;
+  const score = Object.values(answers).filter(Boolean).length;
+  const pct = Math.round((score / TOTAL_QUESTIONS) * 100);
+  const name = escapeHtml(document.getElementById("studentName").value.trim() || "Student");
+  const cls = escapeHtml(document.getElementById("studentClass").value.trim() || "Class VIII");
+  const roll = escapeHtml(document.getElementById("roll").value.trim() || "—");
+
+  let remark = "Keep practicing — review the explanations above!";
+  if (pct >= 90) remark = "Outstanding performance! 🌟";
+  else if (pct >= 75) remark = "Great job! Strong grasp of the topics.";
+  else if (pct >= 50) remark = "Good effort! A quick revision will boost your score.";
+
+  const secRows = sections.map((sec, si) => {
+    const secIds = questionMeta.filter(q => q.secIndex === si).map(q => q.id);
+    const secScore = secIds.filter(id => answers[id]).length;
+    const secDone = secIds.filter(id => checked[id]).length;
+    return `
+      <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
+        <span class="text-sm font-semibold text-slate-800">${escapeHtml(sec.title)}</span>
+        <span class="text-sm font-bold text-blue-800">${secScore} / ${sec.questions.length} <span class="text-xs font-normal text-slate-500">(${secDone} checked)</span></span>
+      </div>
+    `;
+  }).join("");
+
+  const box = document.getElementById("summary");
+  box.classList.remove("hidden");
+  box.innerHTML = `
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-4">
+      <div>
+        <h2 class="text-xl font-extrabold text-blue-950">Test Result Card</h2>
+        <p class="text-sm text-slate-500">Name: <strong class="text-slate-800">${name}</strong> • Class: <strong class="text-slate-800">${cls}</strong> • Roll: <strong class="text-slate-800">${roll}</strong></p>
+      </div>
+      <div class="text-left sm:text-right">
+        <div class="text-3xl font-extrabold text-blue-800">${score} / ${TOTAL_QUESTIONS}</div>
+        <div class="text-xs font-semibold text-slate-500">${pct}% • Time: ${document.getElementById("timerDisplay").textContent}</div>
+      </div>
+    </div>
+    <p class="text-sm font-semibold text-slate-700 mb-4">${remark} ${done < TOTAL_QUESTIONS ? `(${TOTAL_QUESTIONS - done} questions remaining)` : ""}</p>
+    <div class="space-y-2 mb-5">${secRows}</div>
+    <div class="no-print flex flex-wrap gap-2">
+      <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold cursor-pointer">Print Result</button>
+    </div>
+  `;
+  box.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+// Topic filtering
+document.querySelectorAll(".filter-tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    activeFilter = tab.dataset.filter;
+    document.querySelectorAll(".filter-tab").forEach(t => {
+      const active = t.dataset.filter === activeFilter;
+      t.className = active
+        ? "filter-tab px-4 py-2 rounded-xl text-sm font-semibold bg-blue-800 text-white shadow-sm transition cursor-pointer"
+        : "filter-tab px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition cursor-pointer";
+    });
+    document.querySelectorAll(".topic-section").forEach(sec => {
+      sec.style.display = (activeFilter === "all" || sec.dataset.section === activeFilter) ? "" : "none";
+    });
+  });
+});
+
+// Check all answered questions at once
+document.getElementById("checkAllBtn").addEventListener("click", () => {
+  let count = 0;
+  questionMeta.forEach(q => {
+    if (checkQuestion(q.id, true)) count++;
+  });
+  if (count === 0 && Object.keys(checked).length < TOTAL_QUESTIONS) {
+    const next = questionMeta.find(q => !checked[q.id]);
+    if (next) next.el.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+});
+
+document.getElementById("viewResultBtn").addEventListener("click", showSummary);
+
+// Reset modal
+const resetModal = document.getElementById("resetModal");
+document.getElementById("resetBtn").addEventListener("click", () => resetModal.classList.remove("hidden"));
+document.getElementById("cancelResetBtn").addEventListener("click", () => resetModal.classList.add("hidden"));
+document.getElementById("confirmResetBtn").addEventListener("click", () => {
+  resetModal.classList.add("hidden");
+  Object.keys(checked).forEach(k => delete checked[k]);
+  Object.keys(answers).forEach(k => delete answers[k]);
+  streak = 0;
+  confettiFired = false;
+  secondsElapsed = 0;
+  timerRunning = true;
+  document.getElementById("timerDisplay").textContent = "00:00";
+  document.getElementById("timerToggleBtn").textContent = "Pause";
+
+  document.querySelectorAll("#quiz input").forEach(x => {
+    x.disabled = false;
+    x.checked = false;
+  });
+  document.querySelectorAll("#quiz .option-label").forEach(lab => {
+    lab.className = "option-label flex items-start gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-blue-50/60 hover:border-blue-300 cursor-pointer transition text-sm";
+  });
+  document.querySelectorAll("#quiz .check-btn").forEach(b => { b.disabled = false; });
+  document.querySelectorAll("#quiz .feedback").forEach(fb => { fb.textContent = ""; fb.className = "feedback text-sm font-medium"; });
+  document.querySelectorAll("#quiz .expl").forEach(ex => { ex.textContent = ""; ex.classList.add("hidden"); });
+
+  document.getElementById("summary").classList.add("hidden");
+  updateScore();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+renderQuiz();
+updateScore();
+startTimer();
+</script>
+</body>
+</html>
