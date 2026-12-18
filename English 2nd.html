@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Grammar – Tenses Quiz</title>
+<style>
+:root {
+  --primary: #2457a7;
+  --primary-dark: #173b78;
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --good: #15803d;
+  --good-bg: #dcfce7;
+  --bad: #b91c1c;
+  --bad-bg: #fee2e2;
+  --accent: #f59e0b;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+}
+header {
+  background: linear-gradient(135deg, var(--primary-dark), #3675c9);
+  color: white;
+  padding: 28px 16px 24px;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(23, 59, 120, 0.2);
+}
+header h1 { margin: 0 0 6px; font-size: clamp(24px, 4vw, 34px); letter-spacing: -0.3px; }
+header p { margin: 0; opacity: 0.92; font-size: 15px; }
+
+main { max-width: 920px; margin: 20px auto 40px; padding: 0 14px; }
+
+/* Stats & Progress Bar */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.stat-box {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 12px 14px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+.stat-box .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 700; }
+.stat-box .val { font-size: 20px; font-weight: 800; color: var(--primary-dark); margin-top: 2px; }
+.stat-box.streak .val { color: #d97706; }
+.stat-box.score .val { color: var(--good); }
+
+.progress-wrap {
+  background: #e2e8f0;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #3675c9, #16a34a);
+  transition: width 0.3s ease;
+}
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card);
+  padding: 14px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  margin-bottom: 18px;
+}
+.toolbar-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+select, button {
+  font-size: 14px;
+  padding: 9px 13px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: white;
+  font-family: inherit;
+}
+button {
+  background: var(--primary);
+  color: white;
+  border: 0;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+button:hover { background: var(--primary-dark); }
+button:active { transform: scale(0.98); }
+button.secondary { background: #e2e8f0; color: #1e293b; }
+button.secondary:hover { background: #cbd5e1; }
+button.ghost { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
+button.ghost:hover { background: #eff6ff; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+  user-select: none;
+}
+.toggle-label input { accent-color: var(--primary); width: 16px; height: 16px; margin: 0; }
+
+/* Question Cards */
+.section {
+  font-size: 16px;
+  color: var(--primary-dark);
+  font-weight: 800;
+  margin: 22px 0 10px;
+  padding-left: 10px;
+  border-left: 4px solid var(--primary);
+}
+.q {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 18px;
+  margin: 12px 0;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+  border: 2px solid transparent;
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+.q.answered-correct { border-color: #86efac; }
+.q.answered-wrong { border-color: #fca5a5; }
+.q-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.badge {
+  background: #eff6ff;
+  color: var(--primary);
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+}
+.q p { margin: 0 0 14px; font-weight: 600; line-height: 1.55; font-size: 16px; }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 9px; }
+label.opt {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 11px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  font-size: 14.5px;
+  background: #fff;
+}
+label.opt:hover { background: #f8fafc; border-color: #94a3b8; }
+label.opt input { margin-top: 3px; accent-color: var(--primary); }
+label.opt.selected { border-color: var(--primary); background: #eff6ff; }
+label.opt.is-correct { border-color: var(--good); background: var(--good-bg); color: #14532d; font-weight: 700; }
+label.opt.is-wrong { border-color: var(--bad); background: var(--bad-bg); color: #7f1d1d; }
+
+.feedback {
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  display: none;
+}
+.feedback.correct { display: block; color: var(--good); background: var(--good-bg); }
+.feedback.wrong { display: block; color: var(--bad); background: var(--bad-bg); }
+.feedback.info { display: block; color: #475569; background: #f1f5f9; }
+
+/* Card Mode Nav */
+.card-nav {
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  margin: 14px 0;
+  gap: 10px;
+}
+.card-nav.active { display: flex; }
+
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0; }
+#result {
+  display: none;
+  background: var(--card);
+  padding: 22px;
+  border-radius: 14px;
+  margin: 18px 0;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+#result h2 { margin: 0 0 8px; color: var(--primary-dark); }
+#result p { margin: 4px 0; color: var(--muted); font-size: 16px; }
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+}
+footer { text-align: center; color: var(--muted); font-size: 13px; padding: 18px; }
+
+@media (max-width: 600px) {
+  .toolbar { align-items: stretch; }
+  .toolbar-group { width: 100%; }
+  .toolbar-group > select, .toolbar-group > button { flex: 1; }
+  .opts { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+
+<header>
+  <h1>English Grammar – Tenses Quiz</h1>
+  <p>Practice the exercises from your grammar workbook with instant feedback</p>
+</header>
+
+<main>
+  <div class="stats-bar">
+    <div class="stat-box">
+      <div class="label">Progress</div>
+      <div class="val" id="stat-progress">0 / 0</div>
+    </div>
+    <div class="stat-box score">
+      <div class="label">Score</div>
+      <div class="val" id="stat-score">0</div>
+    </div>
+    <div class="stat-box streak">
+      <div class="label">Streak</div>
+      <div class="val" id="stat-streak">0</div>
+    </div>
+    <div class="stat-box">
+      <div class="label">Time</div>
+      <div class="val" id="stat-time">00:00</div>
+    </div>
+  </div>
+
+  <div class="progress-wrap"><div class="progress-fill" id="progress-fill"></div></div>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <select id="topic"><option value="all">All topics</option></select>
+      <button class="ghost" id="modeBtn">Switch to Card view</button>
+    </div>
+    <div class="toolbar-group">
+      <label class="toggle-label"><input type="checkbox" id="instantToggle" checked> Instant feedback</label>
+      <button class="secondary" id="shuffleBtn">Shuffle options</button>
+      <button class="secondary" id="reset">Reset quiz</button>
+    </div>
+  </div>
+
+  <div id="questions"></div>
+
+  <div class="card-nav" id="cardNav">
+    <button class="secondary" id="prevBtn">← Previous</button>
+    <span id="cardCounter" style="font-weight:700;color:var(--muted)">1 / 1</span>
+    <button id="nextBtn">Next →</button>
+  </div>
+
+  <div class="actions">
+    <button id="check">Submit all answers</button>
+    <button class="secondary" id="showAll">Show all answers</button>
+  </div>
+
+  <div id="result"></div>
+</main>
+
+<footer>Read each sentence carefully and choose the correct answer.</footer>
+
+<script>
+const quiz = [
+["Simple Present","My cousin _____ stories about the environment. (write)","writes","write","writing","wrote"],
+["Simple Present","No one in my family _____ loud music. (like)","likes","like","liking","liked"],
+["Simple Present","He is very lazy. He _____ hard. (not work)","does not work","do not work","not works","does not works"],
+["Simple Present","He never _____ to school without his sketchbook. (go)","goes","go","going","gone"],
+["Simple Present","The earth _____ round the sun. (revolve)","revolves","revolve","revolving","revolved"],
+["Simple Present","His office is nearby. He _____ to go by car. (not need)","does not need","do not need","not needs","does not needs"],
+["Simple Present – Questions","_____ your father do at weekends?","What does","What do","What is","What did"],
+["Simple Present – Questions","Why _____ you always stand near the window?","do","does","are","did"],
+["Simple Present – Questions","How long _____ it take to get to school?","does","do","is","did"],
+["Simple Present – Questions","Where _____ your mother work?","does","do","is","did"],
+["Simple Present – Questions","Where _____ your brother go for his morning run?","does","do","is","did"],
+["Simple Present – Questions","When _____ you go to bed?","do","does","are","did"],
+
+["Present Continuous","The farmer _____ the field. (plough)","is ploughing","are ploughing","ploughs","ploughed"],
+["Present Continuous","They _____ their bags and _____ back home. (carry, walk)","are carrying; are walking","is carrying; is walking","carry; walk","carried; walked"],
+["Present Continuous","They _____ a traditional dance. (perform)","are performing","is performing","perform","performed"],
+["Present Continuous","He _____ the car and _____ to music. (drive, listen)","is driving; listening","is driving; is listening","drives; listens","are driving; are listening"],
+["Present Continuous","Tony _____ on his bed, and his mother _____ him a story. (lie, read)","is lying; is reading","is lieing; is reading","lies; reads","are lying; are reading"],
+
+["Simple Past","I _____ my notebook at home. (forget)","forgot","forget","forgotten","forgetted"],
+["Simple Past","Ranjit _____ his birthday last Tuesday. (celebrate)","celebrated","celebrate","celebrating","celebrates"],
+["Simple Past","We _____ a lot of work yesterday. (do)","did","do","done","does"],
+["Simple Past","She never _____ me the secret of her success. (tell)","told","tell","telled","tells"],
+["Simple Past","Yesterday, I _____ the ball so hard that it got lost. (hit)","hit","hitted","hits","hitting"],
+["Simple Past","They _____ their way in the forest. (lose)","lost","lose","loosed","loses"],
+
+["Past Continuous – Choose the correct forms","While we _____ dinner, the power _____.","were eating; went out","ate; was going out","were eating; was going out","ate; went out"],
+["Past Continuous – Choose the correct forms","What _____ when your sister _____ the desk?","were you doing; was cleaning","did you do; cleaned","were you doing; cleaned","did you doing; was cleaning"],
+["Past Continuous – Choose the correct forms","While they _____ basketball, I _____ their photos.","were playing; was taking","played; took","were playing; took","played; was taking"],
+["Past Continuous – Choose the correct forms","I _____ to the store when my phone _____.","was walking; rang","walked; was ringing","was walking; was ringing","walked; rang"],
+["Past Continuous – Choose the correct forms","While we _____ cricket, our ball _____ the windscreen of a car and _____ it.","were playing; hit; smashed","played; was hitting; was smashing","were playing; was hitting; smashed","played; hit; was smashing"],
+["Past Tenses","This Holi, we _____ a water balloon fight. (have)","had","were having","have","has"],
+["Past Tenses","I _____ so hard when my dog _____ to catch its tail. (laugh, try)","laughed; was trying","was laughing; tried","laughed; tried","was laughing; was trying"],
+["Past Tenses","Sarah _____ to music while she _____ the picture. (listen, paint)","was listening; was painting","listened; painted","was listening; painted","listened; was painting"],
+["Past Tenses","Last night, we _____ a lot of guests. (have)","had","were having","have","has"],
+["Past Tenses","I _____ gardening, while my sister _____ playing outside. (like, enjoy)","liked; enjoyed","was liking; was enjoying","liked; was enjoying","was liking; enjoyed"],
+["Past Tenses","We _____ to return home after it _____ dark. (decide, become)","decided; became","were deciding; was becoming","decided; was becoming","decide; becomes"],
+["Past Tenses","Last night, a dog _____ barking and it _____ barking until this morning. (start, not stop)","started; did not stop","was starting; was not stopping","started; was not stopping","starts; does not stop"],
+["Past Tenses","She _____ to return my book soon. (promise)","promised","was promising","promise","promises"],
+
+["Present Perfect","Maya _____ a cake for the school fair. (bake)","has baked","have baked","baked","is baking"],
+["Present Perfect","My friend _____ my basketball yet. (not return)","has not returned","have not returned","did not returned","is not returning"],
+["Present Perfect","I _____ any film for one month. (not see)","have not seen","has not seen","did not see","am not seeing"],
+["Present Perfect","My father _____ a gift for my sister. (buy)","has bought","have bought","bought","buys"],
+["Present Perfect","How long _____ you _____ in this school? (teach)","have; taught","has; taught","did; teach","are; teaching"],
+["Present Perfect","She _____ never _____ on a ship before. (travel)","has; travelled","have; travelled","is; travelling","did; travelled"],
+["Present Perfect","Look! We _____ just _____ a paper doll. (make)","have; made","has; made","are; making","did; made"],
+["Present Perfect","Someone _____ a backpack on the park bench. (leave)","has left","have left","left","is leaving"],
+["Present Perfect","My uncle _____ to settle in Kochi. (decide)","has decided","have decided","decided","decides"],
+["Present Perfect","The cat _____ the sofa again! (scratch)","has scratched","have scratched","scratched","is scratching"],
+["Present Perfect – Choose the correct form","I _____ the city library many times.","have visited","visit","visited","am visiting"],
+["Present Perfect – Choose the correct form","I _____ the city library every weekend.","visit","have visited","visited","am visiting"],
+["Present Perfect – Choose the correct form","How long _____ for him?","have you waited","are you waiting","did you waited","has you waited"],
+["Present Perfect – Choose the correct form","Someone _____ the vase yesterday.","broke","has broken","break","have broke"],
+["Present Perfect – Choose the correct form","The school bell _____ five minutes ago.","rang","has rung","ring","has rang"],
+["Present Perfect – Choose the correct form","I _____ a poem yesterday.","wrote","have written","write","written"],
+["Present Perfect – Choose the correct form","I _____ to ride a bicycle last week.","learned","have learned","learning","has learned"],
+["Present Perfect – Choose the correct form","I like travelling. I _____ to many countries.","have travelled","am travelling","travel","has travelled"],
+["Present Perfect – Choose the correct form","I _____ music since I was four years old.","have learnt","learnt","am learning","has learnt"],
+["Present Perfect – Choose the correct form","She _____ the painting last week.","saw","has seen","see","have seen"],
+["Present Perfect – Questions","_____ in a tent? (you / ever / sleep)","Have you ever slept","Did you ever slept","Has you ever slept","Are you ever sleeping"],
+["Present Perfect – Questions","_____ a ghost? (you / ever / see)","Have you ever seen","Did you ever saw","Have you ever saw","Are you ever seeing"],
+["Present Perfect – Questions","_____ the Taj Mahal? (you / ever / visit)","Have you ever visited","Did you ever visited","Have you ever visit","Are you ever visiting"],
+["Present Perfect – Questions","_____ a tree? (you / ever / climb)","Have you ever climbed","Did you ever climbed","Have you ever climb","Are you ever climbing"],
+["Present Perfect – Questions","_____ cook dinner? (you / ever / help)","Have you ever helped","Did you ever helped","Have you ever help","Are you ever helping"],
+["Present Perfect – Questions","_____ in a play? (you / ever / act)","Have you ever acted","Did you ever acted","Have you ever act","Are you ever acting"],
+
+["Future – Will","I _____ some snacks for the picnic. (pack)","will pack","will packs","am pack","packed"],
+["Future – Will","I _____ badminton with you tomorrow. (play)","will play","will plays","played","am playing"],
+["Future – Will","That cloud looks like a dragon! I _____ it in my sketchbook. (draw)","will draw","will drew","draws","am draw"],
+["Future – Will","I have forgotten to greet my aunt. Today is her birthday. I _____ her right now. (call)","will call","will called","calls","am call"],
+["Future – Will","It is very hot. I think I _____ for a swim. (go)","will go","will went","goes","am go"],
+["Future – Will","My little sister can't tie her shoelaces. I _____ her. (help)","will help","will helps","helped","am help"],
+["Future – Will","Marie has not brought her lunch. I _____ my food with Marie. (share)","will share","will shared","shares","am share"],
+["Future – Will","These plants look dry. I _____ them right away. (water)","will water","will watered","waters","am water"],
+["Future – Will","Grandma _____ payasam when we visit her. (make)","will make","will makes","made","is making"],
+["Future – Will","We _____ Father to clean the car this evening. (help)","will help","will helps","helped","are help"],
+["Future – Will","Don't worry—I _____ the fish. (not forget)","will not forget","will not forgot","do not forgot","am not forget"],
+["Future – Will","It is cloudy. I think it _____ this afternoon. (rain)","will rain","will rains","rained","is rain"],
+["Future – Will","I know that Mother _____ home late from work. (come)","will come","will comes","came","is come"],
+
+["Future Continuous","My class _____ the school play this week. (rehearse)","will be rehearsing","will rehearse","will be rehearse","is rehearsing"],
+["Future Continuous","My younger sister _____ to Mumbai next month. (go)","will be going","will going","will goings","is go"],
+["Future Continuous","The train _____ for Kolkata shortly. (leave)","will be leaving","will leaving","will leaves","is leave"],
+["Future Continuous","My friends _____ us in Agra. (join)","will be joining","will joining","will joined","are join"],
+["Future Continuous","A lot of tourists _____ the Republic Day parade. (watch)","will be watching","will watching","will watched","are watch"],
+["Future Continuous","The Art Club _____ a picture on the school wall. (paint)","will be painting","will painting","will paints","is paint"],
+["Future Continuous","Tomorrow, the principal _____ parents for their children's admission to our school. (interview)","will be interviewing","will interviewing","will interviewed","is interview"],
+["Future Continuous","My cousins and I _____ in the hills during summer break. (camp)","will be camping","will camping","will camped","are camp"],
+["Future Continuous – Mixed forms","We _____ the classroom tomorrow. (decorate)","will be decorating","will decorating","will decorateing","are decorate"],
+["Future Continuous – Mixed forms","My father _____ dinner at 7 p.m. (cook)","will be cooking","will cooking","will cookings","is cook"],
+["Future Continuous – Mixed forms","My friends _____ at the pool when I arrive. (swim)","will be swimming","will swimming","will swiming","are swim"],
+["Future – Mixed forms","We _____ a picnic in the park tomorrow. (have)","will have","will be have","will has","had"],
+["Future – Mixed forms","They _____ the Science Museum tomorrow. (visit)","will visit","will be visit","will visited","visits"],
+["Future – Mixed forms","The doctor _____ on the patient next week. (operate)","will operate","will be operate","will operated","operates"]
+];
+
+const topics = [...new Set(quiz.map(q => q[0]))];
+const topicSel = document.getElementById('topic');
+const root = document.getElementById('questions');
+const instantToggle = document.getElementById('instantToggle');
+const modeBtn = document.getElementById('modeBtn');
+const cardNav = document.getElementById('cardNav');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const cardCounter = document.getElementById('cardCounter');
+
+topics.forEach(t => {
+  const o = document.createElement('option');
+  o.value = t; o.textContent = t; topicSel.appendChild(o);
+});
+
+let cardMode = false;
+let currentCard = 0;
+let answers = {}; // index -> chosen string
+let streak = 0;
+let optionOrders = {}; // index -> shuffled array
+let seconds = 0;
+let timerId = null;
+
+function shuffle(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function initShuffles() {
+  quiz.forEach((q, i) => { optionOrders[i] = shuffle(q.slice(2)); });
+}
+initShuffles();
+
+function startTimer() {
+  if (timerId) return;
+  timerId = setInterval(() => {
+    seconds++;
+    const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+    const s = String(seconds % 60).padStart(2, '0');
+    document.getElementById('stat-time').textContent = `${m}:${s}`;
+  }, 1000);
+}
+
+function getVisibleItems() {
+  const selected = topicSel.value;
+  return quiz.map((q, i) => ({ topic: q[0], text: q[1], correct: q[2], index: i }))
+             .filter(item => selected === 'all' || item.topic === selected);
+}
+
+function render() {
+  root.innerHTML = '';
+  const items = getVisibleItems();
+  if (currentCard >= items.length) currentCard = 0;
+
+  if (cardMode) {
+    cardNav.classList.add('active');
+    if (items.length) {
+      root.appendChild(buildCard(items[currentCard], currentCard + 1, items.length));
+      cardCounter.textContent = `${currentCard + 1} / ${items.length}`;
+      prevBtn.disabled = currentCard === 0;
+      nextBtn.disabled = currentCard === items.length - 1;
+    }
+  } else {
+    cardNav.classList.remove('active');
+    let lastTopic = null;
+    items.forEach((item, pos) => {
+      if (item.topic !== lastTopic) {
+        const h = document.createElement('div');
+        h.className = 'section';
+        h.textContent = item.topic;
+        root.appendChild(h);
+        lastTopic = item.topic;
+      }
+      root.appendChild(buildCard(item, pos + 1, items.length));
+    });
+  }
+  updateStats();
+}
+
+function buildCard(item, displayNum, total) {
+  const card = document.createElement('div');
+  card.className = 'q';
+  card.id = 'q' + item.index;
+
+  const meta = document.createElement('div');
+  meta.className = 'q-meta';
+  meta.innerHTML = `<span>Question ${displayNum} of ${total}</span><span class="badge">${item.topic}</span>`;
+  card.appendChild(meta);
+
+  const p = document.createElement('p');
+  p.textContent = item.text;
+  card.appendChild(p);
+
+  const opts = document.createElement('div');
+  opts.className = 'opts';
+  const chosen = answers[item.index];
+
+  optionOrders[item.index].forEach(val => {
+    const lab = document.createElement('label');
+    lab.className = 'opt';
+    const inp = document.createElement('input');
+    inp.type = 'radio';
+    inp.name = 'q' + item.index;
+    inp.value = val;
+    if (chosen === val) {
+      inp.checked = true;
+      lab.classList.add('selected');
+    }
+    inp.addEventListener('change', () => onAnswer(item.index, val));
+    lab.append(inp, document.createTextNode(val));
+    opts.appendChild(lab);
+  });
+
+  card.appendChild(opts);
+
+  const fb = document.createElement('div');
+  fb.className = 'feedback';
+  fb.id = 'fb' + item.index;
+  card.appendChild(fb);
+
+  if (chosen && instantToggle.checked) {
+    applyCardFeedback(card, fb, item.index, chosen, false);
+  }
+  return card;
+}
+
+function onAnswer(index, val) {
+  startTimer();
+  const prev = answers[index];
+  answers[index] = val;
+
+  if (instantToggle.checked) {
+    if (prev !== val) {
+      if (val === quiz[index][2]) streak++;
+      else streak = 0;
+    }
+    const card = document.getElementById('q' + index);
+    const fb = document.getElementById('fb' + index);
+    if (card && fb) applyCardFeedback(card, fb, index, val, false);
+  } else {
+    const card = document.getElementById('q' + index);
+    if (card) {
+      card.querySelectorAll('label.opt').forEach(l => {
+        l.classList.toggle('selected', l.querySelector('input').value === val);
+      });
+    }
+  }
+  updateStats();
+}
+
+function applyCardFeedback(card, fb, index, chosen, showAll) {
+  const correct = quiz[index][2];
+  card.classList.remove('answered-correct', 'answered-wrong');
+  card.querySelectorAll('label.opt').forEach(l => {
+    const v = l.querySelector('input').value;
+    l.classList.remove('selected', 'is-correct', 'is-wrong');
+    if (v === correct && (chosen === correct || showAll || chosen)) {
+      if (v === chosen || showAll || instantToggle.checked) l.classList.add('is-correct');
+    }
+    if (v === chosen && chosen !== correct) l.classList.add('is-wrong');
+  });
+
+  if (chosen === correct) {
+    card.classList.add('answered-correct');
+    fb.textContent = 'Correct!';
+    fb.className = 'feedback correct';
+  } else if (chosen) {
+    card.classList.add('answered-wrong');
+    fb.textContent = 'Not quite. Correct answer: ' + correct;
+    fb.className = 'feedback wrong';
+  } else if (showAll) {
+    fb.textContent = 'Answer: ' + correct;
+    fb.className = 'feedback info';
+  }
+}
+
+function updateStats() {
+  const items = getVisibleItems();
+  let answered = 0, score = 0;
+  items.forEach(item => {
+    const a = answers[item.index];
+    if (a) {
+      answered++;
+      if (a === item.correct) score++;
+    }
+  });
+  document.getElementById('stat-progress').textContent = `${answered} / ${items.length}`;
+  document.getElementById('stat-score').textContent = instantToggle.checked ? score : '—';
+  document.getElementById('stat-streak').textContent = instantToggle.checked ? streak : '—';
+  const pct = items.length ? Math.round((answered / items.length) * 100) : 0;
+  document.getElementById('progress-fill').style.width = pct + '%';
+}
+
+function checkAll(showAll = false) {
+  const items = getVisibleItems();
+  let score = 0, answered = 0;
+  items.forEach(item => {
+    const chosen = answers[item.index];
+    if (chosen) answered++;
+    if (chosen === item.correct) score++;
+    const card = document.getElementById('q' + item.index);
+    const fb = document.getElementById('fb' + item.index);
+    if (card && fb) applyCardFeedback(card, fb, item.index, chosen, showAll);
+  });
+
+  const pct = items.length ? Math.round((score / items.length) * 100) : 0;
+  const result = document.getElementById('result');
+  result.style.display = 'block';
+  result.innerHTML = `
+    <h2>Your Score: ${score} / ${items.length} (${pct}%)</h2>
+    <p>Answered: ${answered} of ${items.length} | Time: ${document.getElementById('stat-time').textContent}</p>
+    <p style="font-weight:700;color:${pct >= 80 ? 'var(--good)' : 'var(--primary)'}">
+      ${pct >= 80 ? 'Great job!' : pct >= 50 ? 'Good effort — review the highlighted answers above.' : 'Keep practicing — try a single topic from the dropdown!'}
+    </p>`;
+  document.getElementById('stat-score').textContent = score;
+  result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  if (pct >= 80 && !showAll) launchConfetti();
+}
+
+function resetQuiz() {
+  answers = {};
+  streak = 0;
+  seconds = 0;
+  clearInterval(timerId);
+  timerId = null;
+  document.getElementById('stat-time').textContent = '00:00';
+  document.getElementById('result').style.display = 'none';
+  currentCard = 0;
+  render();
+}
+
+function launchConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const pieces = Array.from({ length: 120 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * -canvas.height,
+    r: Math.random() * 6 + 4,
+    c: ['#2457a7', '#16a34a', '#f59e0b', '#ef4444', '#8b5cf6'][Math.floor(Math.random() * 5)],
+    v: Math.random() * 4 + 2,
+    s: Math.random() * 2 - 1
+  }));
+  let frame = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      ctx.fillStyle = p.c;
+      ctx.fillRect(p.x, p.y, p.r, p.r * 0.6);
+      p.y += p.v;
+      p.x += p.s;
+    });
+    if (++frame < 160) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  draw();
+}
+
+topicSel.onchange = () => { currentCard = 0; document.getElementById('result').style.display = 'none'; render(); };
+instantToggle.onchange = () => render();
+modeBtn.onclick = () => {
+  cardMode = !cardMode;
+  modeBtn.textContent = cardMode ? 'Switch to List view' : 'Switch to Card view';
+  render();
+};
+prevBtn.onclick = () => { if (currentCard > 0) { currentCard--; render(); } };
+nextBtn.onclick = () => {
+  const items = getVisibleItems();
+  if (currentCard < items.length - 1) { currentCard++; render(); }
+};
+document.getElementById('shuffleBtn').onclick = () => { initShuffles(); render(); };
+document.getElementById('check').onclick = () => checkAll(false);
+document.getElementById('showAll').onclick = () => checkAll(true);
+document.getElementById('reset').onclick = resetQuiz;
+
+render();
+</script>
+</body>
+</html>
