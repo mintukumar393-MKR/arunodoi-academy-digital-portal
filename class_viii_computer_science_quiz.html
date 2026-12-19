@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class VIII – Computer Science Quiz</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Google Fonts: Inter -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Tone.js for subtle sound effects (no external audio URLs) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        colors: {
+          brand: {
+            50: '#eef4ff',
+            100: '#dce8ff',
+            500: '#3978e7',
+            600: '#2457c5',
+            700: '#183f96',
+            900: '#112a66'
+          }
+        }
+      }
+    }
+  }
+</script>
+<style>
+  /* Smooth view transitions & micro-animations */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes popIn {
+    0% { transform: scale(0.92); opacity: 0; }
+    70% { transform: scale(1.03); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes shakeX {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+  }
+  .animate-fade-up { animation: fadeSlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  .animate-pop { animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  .animate-shake { animation: shakeX 0.35s ease-in-out; }
+
+  /* Circular score ring */
+  .ring-progress {
+    transition: stroke-dashoffset 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Custom focus ring */
+  button:focus-visible, input:focus-visible {
+    outline: 3px solid #93b7ff;
+    outline-offset: 2px;
+  }
+
+  /* Toggle switch styling */
+  .toggle-checkbox:checked { right: 0; border-color: #2457c5; }
+  .toggle-checkbox:checked + .toggle-label { background-color: #2457c5; }
+  .toggle-checkbox:checked + .toggle-label::after { transform: translateX(1.25rem); }
+
+  /* Confetti canvas overlay */
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 50;
+  }
+</style>
+</head>
+<body class="bg-[#f3f6fc] text-[#182235] font-sans min-h-screen flex flex-col antialiased selection:bg-brand-100 selection:text-brand-700">
+
+<!-- Confetti Celebration Canvas -->
+<canvas id="confettiCanvas"></canvas>
+
+<div class="w-full max-w-3xl mx-auto px-3 sm:px-5 py-4 sm:py-8 flex-1 flex flex-col">
+
+  <!-- Header Banner -->
+  <header class="relative overflow-hidden bg-gradient-to-br from-[#183f96] via-[#2457c5] to-[#3978e7] text-white rounded-2xl p-6 sm:p-8 shadow-lg shadow-brand-600/15 mb-5 text-center">
+    <div class="absolute -top-12 -right-12 w-40 h-40 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+    <div class="absolute -bottom-14 -left-10 w-44 h-44 bg-sky-300/15 rounded-full blur-2xl pointer-events-none"></div>
+    <div class="relative z-10">
+      <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/20 text-xs font-semibold tracking-wide uppercase px-3 py-1 rounded-full mb-3">
+        <span>Interactive Quiz</span>
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
+        <span>38 Questions</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">Class VIII – Computer Science Quiz</h1>
+      <p class="mt-2 text-sm sm:text-base text-blue-100 font-medium">AI &amp; SDGs &bull; Introduction to Apps &bull; HTML Lists &amp; Tables</p>
+    </div>
+  </header>
+
+  <!-- Floating Sound Toggle & Quick Status (visible during quiz/results) -->
+  <div id="topUtilityBar" class="hidden items-center justify-between gap-2 mb-3 px-1">
+    <button id="homeBtn" type="button" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-brand-600 bg-white border border-slate-200 rounded-xl px-3 py-2 shadow-sm transition active:scale-95">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+      <span>Menu</span>
+    </button>
+    <div class="flex items-center gap-2">
+      <!-- Sound Toggle -->
+      <button id="soundToggleBtn" type="button" title="Toggle Sound Effects" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-brand-600 bg-white border border-slate-200 rounded-xl px-3 py-2 shadow-sm transition active:scale-95">
+        <span id="soundIcon">🔊</span>
+        <span id="soundLabel" class="hidden sm:inline">Sound On</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= SCREEN 1: START SCREEN ================= -->
+  <section id="startScreen" class="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-8 shadow-sm animate-fade-up">
+    <div class="text-center mb-6">
+      <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Customize Your Quiz Session</h2>
+      <p class="text-sm text-slate-500 mt-1">Select a topic, adjust your preferences, and test your knowledge.</p>
+    </div>
+
+    <!-- Chapter Filter Pills -->
+    <div class="mb-6">
+      <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Choose Topic</label>
+      <div id="chapterFilters" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button type="button" data-chapter="ALL" class="chapter-btn active text-left p-3.5 rounded-xl border-2 border-brand-600 bg-brand-50 text-brand-700 font-semibold transition flex items-center justify-between">
+          <span>All Topics</span>
+          <span class="text-xs font-bold bg-brand-600 text-white px-2 py-0.5 rounded-full">38</span>
+        </button>
+        <button type="button" data-chapter="AI and SDGs" class="chapter-btn text-left p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-brand-500/60 text-slate-700 font-semibold transition flex items-center justify-between">
+          <span>AI and SDGs</span>
+          <span class="text-xs font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">15</span>
+        </button>
+        <button type="button" data-chapter="Introduction to Apps" class="chapter-btn text-left p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-brand-500/60 text-slate-700 font-semibold transition flex items-center justify-between">
+          <span>Introduction to Apps</span>
+          <span class="text-xs font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">11</span>
+        </button>
+        <button type="button" data-chapter="HTML Lists and Tables" class="chapter-btn text-left p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-brand-500/60 text-slate-700 font-semibold transition flex items-center justify-between">
+          <span>HTML Lists and Tables</span>
+          <span class="text-xs font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">12</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Settings Toggles -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-7">
+      <!-- Shuffle Toggle -->
+      <label class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 cursor-pointer hover:bg-slate-50 transition">
+        <div class="pr-3">
+          <div class="font-semibold text-sm text-slate-800">Shuffle Questions</div>
+          <div class="text-xs text-slate-500">Randomize question order</div>
+        </div>
+        <div class="relative inline-flex items-center">
+          <input type="checkbox" id="shuffleToggle" class="sr-only toggle-checkbox" checked>
+          <div class="toggle-label w-11 h-6 bg-slate-300 rounded-full relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-transform after:shadow-sm"></div>
+        </div>
+      </label>
+
+      <!-- Timer Toggle -->
+      <label class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 cursor-pointer hover:bg-slate-50 transition">
+        <div class="pr-3">
+          <div class="font-semibold text-sm text-slate-800">Timer Mode</div>
+          <div class="text-xs text-slate-500">Track elapsed quiz time</div>
+        </div>
+        <div class="relative inline-flex items-center">
+          <input type="checkbox" id="timerToggle" class="sr-only toggle-checkbox">
+          <div class="toggle-label w-11 h-6 bg-slate-300 rounded-full relative transition-colors after:content-[''] after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-transform after:shadow-sm"></div>
+        </div>
+      </label>
+    </div>
+
+    <!-- Start Button -->
+    <button id="startQuizBtn" type="button" class="w-full py-3.5 px-6 rounded-xl bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold text-base shadow-md shadow-brand-600/25 transition flex items-center justify-center gap-2">
+      <span>Start Quiz</span>
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+    </button>
+
+    <!-- Keyboard Shortcut Tip -->
+    <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-slate-500">
+      <span><kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded font-mono text-[11px]">A</kbd>-<kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded font-mono text-[11px]">C</kbd> MCQ</span>
+      <span><kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded font-mono text-[11px]">T</kbd>/<kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded font-mono text-[11px]">F</kbd> True/False</span>
+      <span><kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded font-mono text-[11px]">Enter</kbd> Submit / Next</span>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 2: ACTIVE QUIZ ================= -->
+  <section id="quizScreen" class="hidden">
+    <!-- Top Stats Bar -->
+    <div class="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-sm mb-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
+        <div class="flex items-center gap-2.5">
+          <span id="progressText" class="font-bold text-slate-700">Question 1 of 38</span>
+          <span id="timerBadge" class="hidden inline-flex items-center gap-1 text-xs font-bold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-full font-mono">
+            ⏱ <span id="timerDisplay">00:00</span>
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <!-- Live Streak Badge -->
+          <span id="streakBadge" class="inline-flex items-center gap-1 text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full transition-transform">
+            🔥 <span id="streakCount">0</span>
+          </span>
+          <!-- Live Score Badge -->
+          <span class="inline-flex items-center gap-1 text-xs font-bold text-brand-700 bg-brand-50 border border-brand-200 px-2.5 py-1 rounded-full">
+            Score: <span id="scoreText">0</span>
+          </span>
+        </div>
+      </div>
+      <!-- Progress Bar -->
+      <div class="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden mt-3">
+        <div id="progressFill" class="h-full w-0 bg-gradient-to-r from-brand-600 to-brand-500 rounded-full transition-all duration-300 ease-out"></div>
+      </div>
+    </div>
+
+    <!-- Question Card -->
+    <div id="questionCard" class="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-7 shadow-sm animate-fade-up">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="chapterPill" class="text-[11px] font-bold uppercase tracking-wider text-brand-700 bg-brand-50 border border-brand-100 px-3 py-1 rounded-full">AI and SDGs</span>
+          <span id="typePill" class="text-[11px] font-bold uppercase tracking-wider text-slate-600 bg-slate-100 px-3 py-1 rounded-full">MCQ</span>
+        </div>
+        <span id="questionNumber" class="text-xs font-semibold text-slate-400">Q1</span>
+      </div>
+
+      <h2 id="questionText" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug mb-5"></h2>
+
+      <!-- Answer Options / Input Area -->
+      <div id="answerArea"></div>
+
+      <!-- Instant Feedback Banner -->
+      <div id="feedback" class="hidden mt-5 rounded-xl p-4 text-sm sm:text-base leading-relaxed animate-pop" aria-live="polite"></div>
+
+      <!-- Bottom Navigation -->
+      <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+        <button id="prevButton" type="button" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          <span>Previous</span>
+        </button>
+
+        <button id="nextButton" type="button" disabled class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-sm disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-1.5">
+          <span id="nextBtnLabel">Next Question</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 3: RESULTS SCREEN ================= -->
+  <section id="resultScreen" class="hidden space-y-4 animate-fade-up">
+    <div class="bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-8 shadow-sm text-center">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-1">Quiz Completed!</h2>
+      <p id="resultSubtitle" class="text-sm text-slate-500 mb-6">Here is how you performed in Class VIII Computer Science.</p>
+
+      <!-- Circular Score Ring -->
+      <div class="relative inline-flex items-center justify-center mb-5">
+        <svg class="w-40 h-40 -rotate-90" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="52" stroke="#e2e8f0" stroke-width="10" fill="none" />
+          <circle id="scoreRingCircle" class="ring-progress" cx="60" cy="60" r="52" stroke="#2457c5" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="326.73" />
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center">
+          <span id="finalPercent" class="text-3xl font-extrabold text-slate-900">0%</span>
+          <span id="finalFraction" class="text-xs font-bold text-slate-500 mt-0.5">0 / 38</span>
+        </div>
+      </div>
+
+      <p id="resultMessage" class="text-base font-medium text-slate-700 max-w-md mx-auto mb-5"></p>
+
+      <!-- Summary Stat Chips -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 mb-6">
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-full">
+          ✓ <span id="statCorrect">0</span> Correct
+        </span>
+        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 px-3 py-1.5 rounded-full">
+          ✕ <span id="statWrong">0</span> Incorrect
+        </span>
+        <span id="statTimeWrap" class="hidden inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-full">
+          ⏱ <span id="statTime">00:00</span>
+        </span>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <button id="retryWrongBtn" type="button" class="hidden w-full sm:w-auto px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-sm transition active:scale-[0.98]">
+          ↻ Retry Wrong Answers
+        </button>
+        <button id="newQuizBtn" type="button" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md shadow-brand-600/20 transition active:scale-[0.98]">
+          Start New Quiz
+        </button>
+      </div>
+    </div>
+
+    <!-- Chapter Accuracy Breakdown -->
+    <div class="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-sm">
+      <h3 class="text-base font-bold text-slate-900 mb-4">Accuracy by Chapter</h3>
+      <div id="chapterBreakdown" class="space-y-3.5"></div>
+    </div>
+
+    <!-- Filterable Answer Review -->
+    <div class="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <h3 class="text-base font-bold text-slate-900">Answer Review</h3>
+        <div id="reviewFilterBtns" class="inline-flex bg-slate-100 p-1 rounded-xl gap-1">
+          <button type="button" data-filter="all" class="rev-filter px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-brand-700 shadow-sm transition">All</button>
+          <button type="button" data-filter="wrong" class="rev-filter px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition">Incorrect</button>
+          <button type="button" data-filter="correct" class="rev-filter px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition">Correct</button>
+        </div>
+      </div>
+      <div id="reviewList" class="divide-y divide-slate-100"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center text-xs sm:text-sm text-slate-500 mt-auto pt-7 pb-2 font-medium">
+    Arunodoi Academy &bull; Keep learning, keep growing!
+  </footer>
+</div>
+
+<script>
+// Exact 38 questions preserved from the original file
+const ALL_QUESTIONS = [
+  // AI and Sustainable Development Goals — MCQs
+  {type:"mcq", chapter:"AI and SDGs", q:"How is AI useful in achieving the Sustainable Development Goal 'Good Health and Well-being'?", options:["Robots have been used in surgeries.","AI helps businesses take smart loans.","None of these"], a:0},
+  {type:"mcq", chapter:"AI and SDGs", q:"Which Sustainable Development Goal is related to reducing inequalities?", options:["SDG 8","SDG 10","SDG 15"], a:1},
+  {type:"mcq", chapter:"AI and SDGs", q:"Intelligent mentors are used in which industry?", options:["Education","Finance","Travel and tourism"], a:0},
+  {type:"mcq", chapter:"AI and SDGs", q:"Deep learning algorithms are used to detect which condition accurately?", options:["Wounds","Burn marks","Lung cancer"], a:2},
+  {type:"mcq", chapter:"AI and SDGs", q:"Which of the following is a category of AI ethics?", options:["AI bias","AI access","Both (a) and (b)"], a:2},
+
+  // Introduction to Apps — MCQs
+  {type:"mcq", chapter:"Introduction to Apps", q:"Which type of app is partly stored on a local device and partly on a remote server?", options:["Hybrid app","Web app","Native app"], a:0},
+  {type:"mcq", chapter:"Introduction to Apps", q:"Apps are developed to work on different __________.", options:["Computer systems","Operating systems","Systems"], a:1},
+  {type:"mcq", chapter:"Introduction to Apps", q:"You can download apps on Android phones by using which platform?", options:["Google Play Store","App Store","Store"], a:0},
+  {type:"mcq", chapter:"Introduction to Apps", q:"Which of the following is an example of a social networking site?", options:["Reddit","eBay","Photomath"], a:0},
+  {type:"mcq", chapter:"Introduction to Apps", q:"Which type of apps helps us to shop online?", options:["Banking","E-commerce","Educational"], a:1},
+
+  // HTML Lists and Tables — MCQs
+  {type:"mcq", chapter:"HTML Lists and Tables", q:"An __________ is a numbered list.", options:["Ordered List","Unordered List","Both (a) and (b)"], a:0},
+  {type:"mcq", chapter:"HTML Lists and Tables", q:"Which property specifies the type of list item marker in an ordered or unordered list?", options:["list-style-type","list-style-image"], a:0},
+  {type:"mcq", chapter:"HTML Lists and Tables", q:"A list within a list is known as a __________.", options:["Ordered List","Unordered List","Nested List"], a:2},
+  {type:"mcq", chapter:"HTML Lists and Tables", q:"Which HTML tag is used for a definition description?", options:["<dl>","<dt>","<dd>"], a:2},
+
+  // True / False
+  {type:"tf", chapter:"AI and SDGs", q:"Humanoid robots are examples of AI in robotics.", a:true},
+  {type:"tf", chapter:"AI and SDGs", q:"AI may function as an individual virtual teacher in the future.", a:true},
+  {type:"tf", chapter:"AI and SDGs", q:"Artificial Intelligence in agribusiness is not useful for farmers.", a:false},
+  {type:"tf", chapter:"AI and SDGs", q:"AI ethics are divided into three categories.", a:false},
+  {type:"tf", chapter:"AI and SDGs", q:"Tesla has introduced Tesla Bot, an intelligent humanoid robot.", a:true},
+  {type:"tf", chapter:"HTML Lists and Tables", q:"Lists do not make your webpage look attractive.", a:false},
+  {type:"tf", chapter:"HTML Lists and Tables", q:"The <dl>, <dt> and <dd> tags are used to create a description list.", a:true},
+  {type:"tf", chapter:"HTML Lists and Tables", q:"You cannot add a caption to a table.", a:false},
+  {type:"tf", chapter:"HTML Lists and Tables", q:"The spaces between the cells of a table are fixed.", a:false},
+  {type:"tf", chapter:"Introduction to Apps", q:"Hybrid apps are partly native apps and partly web apps.", a:true},
+
+  // Fill in the blanks
+  {type:"fill", chapter:"AI and SDGs", q:"SDGs are a collection of __________ interlinked global goals designed to achieve a better and more sustainable future for all.", answers:["17","seventeen"]},
+  {type:"fill", chapter:"AI and SDGs", q:"AI ethics are divided into __________ categories.", answers:["two","2"]},
+  {type:"fill", chapter:"AI and SDGs", q:"Artificial Intelligence has great importance in __________.", answers:["achieving the sustainable development goals (sdgs)","achieving sustainable development goals","achieving the sdgs"]},
+  {type:"fill", chapter:"AI and SDGs", q:"__________ applies AI in agribusiness for advanced machinery, crop checking and precision farming.", answers:["john deere"]},
+  {type:"fill", chapter:"AI and SDGs", q:"__________ is a set of ethical concerns related to the implementation of AI systems.", answers:["ai access"]},
+
+  {type:"fill", chapter:"Introduction to Apps", q:"App is the short form of __________.", answers:["application"]},
+  {type:"fill", chapter:"Introduction to Apps", q:"__________ is an essential skill needed to build an app.", answers:["coding"]},
+  {type:"fill", chapter:"Introduction to Apps", q:"You can download apps from __________ on an iPhone.", answers:["app store","apple app store"]},
+  {type:"fill", chapter:"Introduction to Apps", q:"Google Duo app is used for __________.", answers:["communication"]},
+  {type:"fill", chapter:"Introduction to Apps", q:"__________ are developed to run within the browser of the device.", answers:["web apps","web applications"]},
+
+  {type:"fill", chapter:"HTML Lists and Tables", q:"Each list item starts with the __________ tag.", answers:["<li>","li"]},
+  {type:"fill", chapter:"HTML Lists and Tables", q:"An __________ list is a bulleted list.", answers:["unordered"]},
+  {type:"fill", chapter:"HTML Lists and Tables", q:"To insert a table, use the __________ tag.", answers:["<table>","table"]},
+  {type:"fill", chapter:"HTML Lists and Tables", q:"A __________ tag is used to create a Definition List.", answers:["<dl>","dl"]}
+];
+
+// Quiz State
+let selectedChapter = "ALL";
+let activeQuestions = [];
+let current = 0;
+let score = 0;
+let streak = 0;
+let answered = [];
+let soundEnabled = true;
+let timerEnabled = false;
+let timerInterval = null;
+let elapsedSeconds = 0;
+let currentReviewFilter = "all";
+
+// Audio Synthesizer (Tone.js)
+let synth = null;
+function initAudio() {
+  if (!synth && typeof Tone !== "undefined") {
+    try {
+      synth = new Tone.PolySynth(Tone.Synth, {
+        oscillator: { type: "triangle" },
+        envelope: { attack: 0.01, decay: 0.12, sustain: 0.05, release: 0.25 }
+      }).toDestination();
+      synth.volume.value = -10;
+    } catch (e) {
+      synth = null;
+    }
+  }
+}
+
+function playSound(type) {
+  if (!soundEnabled || !synth) return;
+  try {
+    if (Tone.context.state !== "running") Tone.context.resume();
+    if (type === "correct") {
+      synth.triggerAttackRelease(["C5", "E5", "G5"], "16n");
+    } else if (type === "wrong") {
+      synth.triggerAttackRelease(["D3", "A2"], "8n");
+    } else if (type === "finish") {
+      const now = Tone.now();
+      synth.triggerAttackRelease("C5", "8n", now);
+      synth.triggerAttackRelease("E5", "8n", now + 0.12);
+      synth.triggerAttackRelease("G5", "8n", now + 0.24);
+      synth.triggerAttackRelease("C6", "4n", now + 0.36);
+    }
+  } catch (e) {}
+}
+
+// DOM Elements
+const startScreen = document.getElementById("startScreen");
+const quizScreen = document.getElementById("quizScreen");
+const resultScreen = document.getElementById("resultScreen");
+const topUtilityBar = document.getElementById("topUtilityBar");
+const questionCard = document.getElementById("questionCard");
+const questionText = document.getElementById("questionText");
+const answerArea = document.getElementById("answerArea");
+const feedback = document.getElementById("feedback");
+const prevButton = document.getElementById("prevButton");
+const nextButton = document.getElementById("nextButton");
+const nextBtnLabel = document.getElementById("nextBtnLabel");
+const timerBadge = document.getElementById("timerBadge");
+const timerDisplay = document.getElementById("timerDisplay");
+const streakBadge = document.getElementById("streakBadge");
+const streakCount = document.getElementById("streakCount");
+const scoreText = document.getElementById("scoreText");
+
+// Helpers
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, ch => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  }[ch]));
+}
+
+function normalize(value) {
+  return value.trim().toLowerCase().replace(/\s+/g, " ")
+    .replace(/[“”‘’]/g, "'").replace(/[.!?]+$/g, "");
+}
+
+function shuffleArray(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function formatTime(secs) {
+  const m = String(Math.floor(secs / 60)).padStart(2, "0");
+  const s = String(secs % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function startTimer() {
+  stopTimer();
+  elapsedSeconds = 0;
+  timerDisplay.textContent = "00:00";
+  if (timerEnabled) {
+    timerBadge.classList.remove("hidden");
+    timerInterval = setInterval(() => {
+      elapsedSeconds++;
+      timerDisplay.textContent = formatTime(elapsedSeconds);
+    }, 1000);
+  } else {
+    timerBadge.classList.add("hidden");
+  }
+}
+
+function stopTimer() {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+}
+
+function getHintText(answer) {
+  const clean = answer.trim();
+  if (clean.startsWith("<") && clean.endsWith(">")) {
+    return `Starts with an HTML tag "${clean.slice(0, 2)}..."`;
+  }
+  if (clean.length <= 2) {
+    return `It is ${clean.length} character${clean.length > 1 ? "s" : ""} long (starts with "${clean[0]}").`;
+  }
+  const words = clean.split(/\s+/);
+  if (words.length > 1) {
+    return `${words.length} words — starts with "${words[0][0].toUpperCase()}..."`;
+  }
+  return `Starts with "${clean[0].toUpperCase()}" and has ${clean.length} letters.`;
+}
+
+// Chapter Selection on Start Screen
+document.querySelectorAll(".chapter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    selectedChapter = btn.dataset.chapter;
+    document.querySelectorAll(".chapter-btn").forEach(b => {
+      b.classList.remove("active", "border-brand-600", "bg-brand-50", "text-brand-700");
+      b.classList.add("border-slate-200", "bg-white", "text-slate-700");
+      const badge = b.querySelector("span:last-child");
+      badge.className = "text-xs font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full";
+    });
+    btn.classList.add("active", "border-brand-600", "bg-brand-50", "text-brand-700");
+    btn.classList.remove("border-slate-200", "bg-white", "text-slate-700");
+    const activeBadge = btn.querySelector("span:last-child");
+    activeBadge.className = "text-xs font-bold bg-brand-600 text-white px-2 py-0.5 rounded-full";
+  });
+});
+
+// Sound Toggle
+document.getElementById("soundToggleBtn").addEventListener("click", () => {
+  initAudio();
+  soundEnabled = !soundEnabled;
+  document.getElementById("soundIcon").textContent = soundEnabled ? "🔊" : "🔇";
+  document.getElementById("soundLabel").textContent = soundEnabled ? "Sound On" : "Muted";
+});
+
+// Home / Menu Button
+document.getElementById("homeBtn").addEventListener("click", showStartScreen);
+document.getElementById("newQuizBtn").addEventListener("click", showStartScreen);
+
+function showStartScreen() {
+  stopTimer();
+  stopConfetti();
+  quizScreen.classList.add("hidden");
+  resultScreen.classList.add("hidden");
+  topUtilityBar.classList.add("hidden");
+  topUtilityBar.classList.remove("flex");
+  startScreen.classList.remove("hidden");
+}
+
+// Start Quiz
+document.getElementById("startQuizBtn").addEventListener("click", () => {
+  initAudio();
+  const shouldShuffle = document.getElementById("shuffleToggle").checked;
+  timerEnabled = document.getElementById("timerToggle").checked;
+  let list = selectedChapter === "ALL"
+    ? ALL_QUESTIONS.slice()
+    : ALL_QUESTIONS.filter(q => q.chapter === selectedChapter);
+  if (shouldShuffle) list = shuffleArray(list);
+  beginQuizSession(list);
+});
+
+// Retry Wrong Answers
+document.getElementById("retryWrongBtn").addEventListener("click", () => {
+  const wrongList = activeQuestions.filter((_, i) => answered[i] && !answered[i].correct);
+  if (wrongList.length > 0) {
+    stopConfetti();
+    beginQuizSession(shuffleArray(wrongList));
+  }
+});
+
+function beginQuizSession(questionList) {
+  activeQuestions = questionList;
+  current = 0;
+  score = 0;
+  streak = 0;
+  answered = Array(activeQuestions.length).fill(null);
+
+  startScreen.classList.add("hidden");
+  resultScreen.classList.add("hidden");
+  quizScreen.classList.remove("hidden");
+  topUtilityBar.classList.remove("hidden");
+  topUtilityBar.classList.add("flex");
+
+  startTimer();
+  updateBadges();
+  renderQuestion();
+}
+
+function updateBadges() {
+  scoreText.textContent = score;
+  streakCount.textContent = streak;
+  if (streak >= 3) {
+    streakBadge.classList.add("scale-110", "bg-amber-100", "border-amber-300");
+    setTimeout(() => streakBadge.classList.remove("scale-110"), 220);
+  } else {
+    streakBadge.classList.remove("bg-amber-100", "border-amber-300");
+  }
+}
+
+function renderQuestion() {
+  const item = activeQuestions[current];
+  const record = answered[current];
+
+  // Re-trigger smooth fade animation
+  questionCard.classList.remove("animate-fade-up");
+  void questionCard.offsetWidth;
+  questionCard.classList.add("animate-fade-up");
+
+  // Header stats
+  document.getElementById("progressText").textContent = `Question ${current + 1} of ${activeQuestions.length}`;
+  const pct = (current / activeQuestions.length) * 100;
+  document.getElementById("progressFill").style.width = `${record ? ((current + 1) / activeQuestions.length) * 100 : pct}%`;
+  document.getElementById("chapterPill").textContent = item.chapter;
+  document.getElementById("typePill").textContent =
+    item.type === "mcq" ? "Multiple Choice" : item.type === "tf" ? "True / False" : "Fill in the Blank";
+  document.getElementById("questionNumber").textContent = `Q${current + 1}`;
+  questionText.textContent = item.q;
+
+  // Reset feedback & area
+  feedback.className = "hidden mt-5 rounded-xl p-4 text-sm sm:text-base leading-relaxed";
+  feedback.innerHTML = "";
+  answerArea.innerHTML = "";
+
+  // Navigation buttons
+  prevButton.disabled = current === 0;
+  nextButton.disabled = record === null;
+  nextBtnLabel.textContent = current === activeQuestions.length - 1 ? "See Results" : "Next Question";
+
+  if (item.type === "mcq") {
+    const list = document.createElement("div");
+    list.className = "grid gap-2.5";
+    item.options.forEach((option, index) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const letter = String.fromCharCode(65 + index);
+      let classes = "option-btn w-full text-left flex items-start gap-3 p-3.5 sm:p-4 rounded-xl border-2 transition font-medium text-sm sm:text-base ";
+      if (record) {
+        btn.disabled = true;
+        if (index === item.a) classes += "border-emerald-500 bg-emerald-50 text-emerald-900";
+        else if (index === record.chosenIndex && !record.correct) classes += "border-rose-500 bg-rose-50 text-rose-900";
+        else classes += "border-slate-200 bg-slate-50 text-slate-400";
+      } else {
+        classes += "border-slate-200 bg-white hover:border-brand-500 hover:bg-brand-50/50 text-slate-800 active:scale-[0.99]";
+      }
+      btn.className = classes;
+      btn.innerHTML = `<span class="shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold border ${record && index === item.a ? "bg-emerald-500 text-white border-emerald-500" : record && index === record.chosenIndex && !record.correct ? "bg-rose-500 text-white border-rose-500" : "bg-slate-100 text-slate-600 border-slate-200"}">${letter}</span><span class="pt-0.5">${escapeHTML(option)}</span>`;
+      if (!record) btn.addEventListener("click", () => chooseMCQ(index));
+      list.appendChild(btn);
+    });
+    answerArea.appendChild(list);
+  } else if (item.type === "tf") {
+    const list = document.createElement("div");
+    list.className = "grid grid-cols-1 sm:grid-cols-2 gap-3";
+    ["True", "False"].forEach((label, index) => {
+      const val = index === 0;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const correctText = item.a ? "True" : "False";
+      let classes = "option-btn w-full text-center p-4 rounded-xl border-2 transition font-bold text-base flex items-center justify-center gap-2 ";
+      if (record) {
+        btn.disabled = true;
+        if (label === correctText) classes += "border-emerald-500 bg-emerald-50 text-emerald-900";
+        else if (label === record.given && !record.correct) classes += "border-rose-500 bg-rose-50 text-rose-900";
+        else classes += "border-slate-200 bg-slate-50 text-slate-400";
+      } else {
+        classes += "border-slate-200 bg-white hover:border-brand-500 hover:bg-brand-50/50 text-slate-800 active:scale-[0.99]";
+      }
+      btn.className = classes;
+      btn.innerHTML = `<span class="text-xs font-extrabold px-2 py-0.5 rounded bg-slate-100 text-slate-500 border border-slate-200">${val ? "T" : "F"}</span><span>${label}</span>`;
+      if (!record) btn.addEventListener("click", () => chooseTF(val));
+      list.appendChild(btn);
+    });
+    answerArea.appendChild(list);
+  } else {
+    const wrap = document.createElement("div");
+    wrap.className = "space-y-3";
+
+    const row = document.createElement("div");
+    row.className = "flex flex-col sm:flex-row gap-2.5";
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.id = "fillAnswer";
+    input.placeholder = "Type your answer here...";
+    input.setAttribute("aria-label", "Your answer");
+    input.className = "flex-1 min-w-0 border-2 border-slate-200 focus:border-brand-500 rounded-xl px-4 py-3 text-base font-medium text-slate-900 bg-white disabled:bg-slate-50 disabled:text-slate-600 transition";
+
+    const submit = document.createElement("button");
+    submit.type = "button";
+    submit.className = "px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm sm:text-base shadow-sm disabled:opacity-45 disabled:cursor-not-allowed transition shrink-0";
+    submit.textContent = "Check Answer";
+
+    if (record) {
+      input.value = record.given;
+      input.disabled = true;
+      submit.disabled = true;
+      if (record.correct) input.classList.add("border-emerald-500", "bg-emerald-50");
+      else input.classList.add("border-rose-500", "bg-rose-50");
+    } else {
+      submit.addEventListener("click", submitFill);
+      input.addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          e.stopPropagation();
+          submitFill();
+        }
+      });
+    }
+
+    row.append(input, submit);
+    wrap.appendChild(row);
+
+    // Hint Button & Area for unanswered fill-in-the-blank
+    if (!record) {
+      const hintWrap = document.createElement("div");
+      hintWrap.className = "flex flex-wrap items-center gap-2";
+      const hintBtn = document.createElement("button");
+      hintBtn.type = "button";
+      hintBtn.className = "inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3 py-1.5 rounded-lg transition";
+      hintBtn.innerHTML = `<span>💡</span><span>Show Hint</span>`;
+      const hintBox = document.createElement("span");
+      hintBox.className = "hidden text-xs font-semibold text-amber-800 bg-amber-50/80 border border-amber-200/80 px-3 py-1.5 rounded-lg";
+      hintBox.textContent = getHintText(item.answers[0]);
+      hintBtn.addEventListener("click", () => {
+        hintBox.classList.remove("hidden");
+        hintBtn.classList.add("hidden");
+        input.focus();
+      });
+      hintWrap.append(hintBtn, hintBox);
+      wrap.appendChild(hintWrap);
+    }
+
+    answerArea.appendChild(wrap);
+    if (!record) setTimeout(() => input.focus(), 60);
+  }
+
+  // Restore feedback if already answered
+  if (record) {
+    showFeedback(record.correct, record.correctText, false);
+  }
+}
+
+function showFeedback(isCorrect, correctText, animate = true) {
+  feedback.className = `mt-5 rounded-xl p-4 text-sm sm:text-base leading-relaxed border ${
+    isCorrect
+      ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+      : "bg-rose-50 border-rose-200 text-rose-800"
+  }`;
+  if (animate) feedback.classList.add(isCorrect ? "animate-pop" : "animate-shake");
+  feedback.innerHTML = isCorrect
+    ? `<div class="font-bold flex items-center gap-2"><span class="text-lg">✓</span> Correct! Great job!</div>`
+    : `<div class="font-bold flex items-center gap-2 mb-1"><span class="text-lg">✕</span> Not quite right.</div><div class="text-sm"><strong>Correct answer:</strong> ${escapeHTML(correctText)}</div>`;
+  nextButton.disabled = false;
+  document.getElementById("progressFill").style.width = `${((current + 1) / activeQuestions.length) * 100}%`;
+}
+
+function recordOutcome(isCorrect, given, correctText, extra = {}) {
+  answered[current] = { correct: isCorrect, given, correctText, ...extra };
+  if (isCorrect) {
+    score++;
+    streak++;
+    playSound("correct");
+  } else {
+    streak = 0;
+    playSound("wrong");
+  }
+  updateBadges();
+  showFeedback(isCorrect, correctText, true);
+}
+
+function chooseMCQ(index) {
+  if (answered[current] !== null) return;
+  const item = activeQuestions[current];
+  const isCorrect = index === item.a;
+  recordOutcome(isCorrect, item.options[index], item.options[item.a], { chosenIndex: index });
+  renderQuestion();
+}
+
+function chooseTF(value) {
+  if (answered[current] !== null) return;
+  const item = activeQuestions[current];
+  const isCorrect = value === item.a;
+  const correctText = item.a ? "True" : "False";
+  recordOutcome(isCorrect, value ? "True" : "False", correctText);
+  renderQuestion();
+}
+
+function submitFill() {
+  if (answered[current] !== null) return;
+  const input = document.getElementById("fillAnswer");
+  if (!input) return;
+  const value = input.value.trim();
+  if (!value) {
+    input.classList.add("animate-shake", "border-rose-400");
+    setTimeout(() => input.classList.remove("animate-shake", "border-rose-400"), 350);
+    input.focus();
+    return;
+  }
+  const item = activeQuestions[current];
+  const normalized = normalize(value);
+  const isCorrect = item.answers.some(ans => normalize(ans) === normalized);
+  recordOutcome(isCorrect, value, item.answers[0]);
+  renderQuestion();
+}
+
+prevButton.addEventListener("click", () => {
+  if (current > 0) {
+    current--;
+    renderQuestion();
+  }
+});
+
+nextButton.addEventListener("click", advanceQuiz);
+
+function advanceQuiz() {
+  if (answered[current] === null) return;
+  if (current < activeQuestions.length - 1) {
+    current++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+// Keyboard Shortcuts
+document.addEventListener("keydown", e => {
+  if (quizScreen.classList.contains("hidden")) return;
+  const activeTag = document.activeElement ? document.activeElement.tagName : "";
+  const isTyping = activeTag === "INPUT" || activeTag === "TEXTAREA";
+
+  if (e.key === "Enter" && !isTyping && !nextButton.disabled) {
+    e.preventDefault();
+    advanceQuiz();
+    return;
+  }
+
+  if (isTyping || answered[current] !== null) return;
+  const key = e.key.toLowerCase();
+  const item = activeQuestions[current];
+
+  if (item.type === "mcq") {
+    const idx = { a: 0, b: 1, c: 2, d: 3 }[key];
+    if (idx !== undefined && idx < item.options.length) {
+      e.preventDefault();
+      chooseMCQ(idx);
+    }
+  } else if (item.type === "tf") {
+    if (key === "t") { e.preventDefault(); chooseTF(true); }
+    if (key === "f") { e.preventDefault(); chooseTF(false); }
+  }
+});
+
+// ================= RESULTS SCREEN =================
+function showResults() {
+  stopTimer();
+  quizScreen.classList.add("hidden");
+  resultScreen.classList.remove("hidden");
+  document.getElementById("progressFill").style.width = "100%";
+
+  const total = activeQuestions.length;
+  const percent = Math.round((score / total) * 100);
+  const wrongCount = total - score;
+
+  document.getElementById("finalPercent").textContent = `${percent}%`;
+  document.getElementById("finalFraction").textContent = `${score} / ${total}`;
+  document.getElementById("statCorrect").textContent = score;
+  document.getElementById("statWrong").textContent = wrongCount;
+
+  const statTimeWrap = document.getElementById("statTimeWrap");
+  if (timerEnabled) {
+    statTimeWrap.classList.remove("hidden");
+    document.getElementById("statTime").textContent = formatTime(elapsedSeconds);
+  } else {
+    statTimeWrap.classList.add("hidden");
+  }
+
+  // Ring color & animation
+  const ring = document.getElementById("scoreRingCircle");
+  const circumference = 326.73;
+  const offset = circumference - (percent / 100) * circumference;
+  ring.setAttribute("stroke", percent >= 70 ? "#10b981" : percent >= 50 ? "#f59e0b" : "#ef4444");
+  ring.style.strokeDashoffset = circumference;
+  requestAnimationFrame(() => {
+    setTimeout(() => { ring.style.strokeDashoffset = offset; }, 80);
+  });
+
+  // Message & Confetti
+  let msg = "";
+  if (percent >= 90) msg = "Outstanding work! You have mastered these topics.";
+  else if (percent >= 70) msg = "Great job! Keep up the strong preparation.";
+  else if (percent >= 50) msg = "Good effort! Review the highlighted answers and try again.";
+  else msg = "Keep practising! You can improve quickly by retrying.";
+  document.getElementById("resultMessage").textContent = msg;
+
+  if (percent >= 70) {
+    playSound("finish");
+    launchConfetti();
+  }
+
+  // Retry Wrong Answers button visibility
+  const retryBtn = document.getElementById("retryWrongBtn");
+  if (wrongCount > 0) {
+    retryBtn.classList.remove("hidden");
+    retryBtn.textContent = `↻ Retry ${wrongCount} Wrong Answer${wrongCount > 1 ? "s" : ""}`;
+  } else {
+    retryBtn.classList.add("hidden");
+  }
+
+  // Chapter Breakdown
+  const chapterMap = {};
+  activeQuestions.forEach((item, i) => {
+    if (!chapterMap[item.chapter]) chapterMap[item.chapter] = { correct: 0, total: 0 };
+    chapterMap[item.chapter].total++;
+    if (answered[i] && answered[i].correct) chapterMap[item.chapter].correct++;
+  });
+
+  const breakdownEl = document.getElementById("chapterBreakdown");
+  breakdownEl.innerHTML = "";
+  Object.entries(chapterMap).forEach(([chap, stat]) => {
+    const cPct = Math.round((stat.correct / stat.total) * 100);
+    const barColor = cPct >= 70 ? "bg-emerald-500" : cPct >= 50 ? "bg-amber-500" : "bg-rose-500";
+    const row = document.createElement("div");
+    row.innerHTML = `
+      <div class="flex items-center justify-between text-sm mb-1.5">
+        <span class="font-semibold text-slate-800">${escapeHTML(chap)}</span>
+        <span class="font-bold text-slate-600">${stat.correct}/${stat.total} <span class="text-xs text-slate-400">(${cPct}%)</span></span>
+      </div>
+      <div class="h-2.5 w-full bg-slate-100 rounded-full overflow-hidden">
+        <div class="h-full ${barColor} rounded-full transition-all duration-700" style="width:${cPct}%"></div>
+      </div>`;
+    breakdownEl.appendChild(row);
+  });
+
+  // Reset review filter & render
+  currentReviewFilter = "all";
+  updateReviewFilterUI();
+  renderReviewList();
+}
+
+// Review Filters
+document.querySelectorAll(".rev-filter").forEach(btn => {
+  btn.addEventListener("click", () => {
+    currentReviewFilter = btn.dataset.filter;
+    updateReviewFilterUI();
+    renderReviewList();
+  });
+});
+
+function updateReviewFilterUI() {
+  document.querySelectorAll(".rev-filter").forEach(b => {
+    if (b.dataset.filter === currentReviewFilter) {
+      b.className = "rev-filter px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-brand-700 shadow-sm transition";
+    } else {
+      b.className = "rev-filter px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition";
+    }
+  });
+}
+
+function renderReviewList() {
+  const list = document.getElementById("reviewList");
+  list.innerHTML = "";
+  const items = activeQuestions.map((item, i) => ({ item, rec: answered[i], idx: i }))
+    .filter(({ rec }) => {
+      if (currentReviewFilter === "correct") return rec && rec.correct;
+      if (currentReviewFilter === "wrong") return !rec || !rec.correct;
+      return true;
+    });
+
+  if (items.length === 0) {
+    list.innerHTML = `<div class="py-8 text-center text-sm font-medium text-slate-400">No questions match this filter.</div>`;
+    return;
+  }
+
+  items.forEach(({ item, rec, idx }) => {
+    const isRight = rec && rec.correct;
+    const correctText = item.type === "mcq" ? item.options[item.a]
+      : item.type === "tf" ? (item.a ? "True" : "False") : item.answers[0];
+    const given = rec ? rec.given : "Not answered";
+
+    const div = document.createElement("div");
+    div.className = "py-4 text-sm leading-relaxed";
+    div.innerHTML = `
+      <div class="flex items-start justify-between gap-2 mb-1">
+        <strong class="text-slate-900">${idx + 1}. ${escapeHTML(item.q)}</strong>
+        <span class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full ${isRight ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-rose-50 text-rose-700 border border-rose-200"}">${isRight ? "Correct" : "Wrong"}</span>
+      </div>
+      <div class="text-xs font-semibold text-slate-400 mb-1.5">${escapeHTML(item.chapter)}</div>
+      <div class="${isRight ? "text-emerald-700" : "text-rose-700"} font-medium">Your answer: ${escapeHTML(given)}</div>
+      ${!isRight ? `<div class="text-emerald-700 font-semibold mt-0.5">Correct answer: ${escapeHTML(correctText)}</div>` : ""}`;
+    list.appendChild(div);
+  });
+}
+
+// ================= CONFETTI CELEBRATION =================
+const confettiCanvas = document.getElementById("confettiCanvas");
+const ctx = confettiCanvas.getContext("2d");
+let confettiParticles = [];
+let confettiAnimId = null;
+
+function resizeConfetti() {
+  confettiCanvas.width = window.innerWidth;
+  confettiCanvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resizeConfetti);
+resizeConfetti();
+
+function launchConfetti() {
+  stopConfetti();
+  const colors = ["#2457c5", "#3978e7", "#10b981", "#f59e0b", "#ef4444", "#8b5cf6"];
+  confettiParticles = Array.from({ length: 110 }, () => ({
+    x: Math.random() * confettiCanvas.width,
+    y: -15 - Math.random() * 140,
+    w: 7 + Math.random() * 6,
+    h: 5 + Math.random() * 5,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    vx: (Math.random() - 0.5) * 3.5,
+    vy: 2.8 + Math.random() * 3.8,
+    rot: Math.random() * 360,
+    vrot: (Math.random() - 0.5) * 10
+  }));
+
+  function frame() {
+    ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    let alive = false;
+    confettiParticles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vrot;
+      if (p.y < confettiCanvas.height + 20) alive = true;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate((p.rot * Math.PI) / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    if (alive) confettiAnimId = requestAnimationFrame(frame);
+    else stopConfetti();
+  }
+  confettiAnimId = requestAnimationFrame(frame);
+}
+
+function stopConfetti() {
+  if (confettiAnimId) {
+    cancelAnimationFrame(confettiAnimId);
+    confettiAnimId = null;
+  }
+  ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+}
+</script>
+</body>
+</html>
