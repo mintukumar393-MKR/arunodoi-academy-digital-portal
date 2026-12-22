@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class VII Computer Science Quiz</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #e0e7ff 0%, #f1f5f9 50%, #dbeafe 100%);
+    color: #1e293b;
+    min-height: 100vh;
+  }
+  .container {
+    max-width: 840px;
+    margin: 24px auto;
+    padding: 16px;
+  }
+  .header {
+    background: linear-gradient(135deg, #172554, #1d4ed8, #2563eb);
+    color: #fff;
+    padding: 28px 22px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(29, 78, 216, 0.25);
+  }
+  .header h1 { margin: 0 0 8px; font-size: 25px; letter-spacing: 0.4px; }
+  .header .sub { font-size: 15px; opacity: 0.95; margin-bottom: 6px; font-weight: 500; }
+  .header .info { font-size: 13px; opacity: 0.85; line-height: 1.6; }
+
+  .stats-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 18px 0 10px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    background: #fff;
+    border: 1px solid #dbe3ef;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #334155;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  }
+  .badge.score-badge { color: #1d4ed8; background: #eff6ff; border-color: #bfdbfe; }
+  .badge.streak-badge { color: #b45309; background: #fffbeb; border-color: #fde68a; }
+  .badge.timer-badge { color: #0f766e; background: #f0fdfa; border-color: #99f6e4; }
+  .badge.timer-badge.low { color: #b91c1c; background: #fef2f2; border-color: #fca5a5; animation: pulse 1s infinite; }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(14px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+  }
+
+  .progress {
+    height: 11px;
+    background: #cbd5e1;
+    border-radius: 10px;
+    margin: 0 0 18px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.12);
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #2563eb, #10b981);
+    transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .card {
+    background: #fff;
+    padding: 26px;
+    border-radius: 18px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    animation: slideIn 0.28s ease;
+  }
+
+  /* Welcome screen */
+  .welcome h2 { margin: 0 0 8px; font-size: 21px; color: #0f172a; }
+  .welcome p { margin: 0 0 16px; color: #475569; font-size: 14px; line-height: 1.6; }
+  .filter-group { margin-bottom: 16px; }
+  .filter-label { font-size: 13px; font-weight: 700; color: #334155; margin-bottom: 8px; display: block; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    padding: 8px 14px;
+    border-radius: 20px;
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.12s, background 0.15s, border-color 0.15s;
+  }
+  .chip:hover { border-color: #2563eb; background: #eff6ff; transform: translateY(-1px); }
+  .chip.active { background: #2563eb; color: #fff; border-color: #2563eb; box-shadow: 0 3px 8px rgba(37, 99, 235, 0.3); }
+
+  .settings-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 14px 0 20px;
+    padding: 12px 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #334155;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .toggle-row input { width: 17px; height: 17px; accent-color: #2563eb; }
+
+  /* Quiz area */
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .chapter-tag {
+    color: #2563eb;
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .section-tag {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .question {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.5;
+    margin: 10px 0 18px;
+    color: #0f172a;
+  }
+  .options { display: grid; gap: 11px; }
+  .option {
+    padding: 14px 16px;
+    border: 2px solid #dbe3ef;
+    border-bottom-width: 4px;
+    border-radius: 12px;
+    cursor: pointer;
+    background: #fff;
+    text-align: left;
+    font-size: 16px;
+    color: #1e293b;
+    transition: transform 0.12s, background 0.15s, border-color 0.15s, box-shadow 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .option .key-hint {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .option:hover:not(:disabled) {
+    background: #eff6ff;
+    border-color: #2563eb;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(37, 99, 235, 0.12);
+  }
+  .option:active:not(:disabled) { transform: translateY(1px); }
+  .option.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+  .option.correct .key-hint { background: #16a34a; color: #fff; }
+  .option.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; animation: shake 0.35s ease; }
+  .option.wrong .key-hint { background: #dc2626; color: #fff; }
+  .option:disabled { cursor: default; opacity: 1; }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 14px;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  input[type="text"]:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  }
+
+  .blank-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .blank-actions button { flex: 1; }
+  #hintBtn { flex: 0 0 auto; background: #f59e0b; color: #fff; }
+  #hintBtn:hover:not(:disabled) { background: #d97706; }
+
+  .hint-box {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: #fffbeb;
+    border: 1px dashed #f59e0b;
+    color: #92400e;
+    font-size: 13px;
+    font-weight: 600;
+    display: none;
+  }
+
+  .feedback {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    display: none;
+    line-height: 1.55;
+    animation: slideIn 0.2s ease;
+  }
+  .feedback.good { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+  .feedback.bad { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+  .feedback strong { display: block; font-size: 15px; margin-bottom: 4px; }
+
+  .buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+  }
+  button.btn {
+    padding: 12px 22px;
+    border: 0;
+    border-bottom: 3px solid rgba(0,0,0,0.2);
+    border-radius: 10px;
+    background: #2563eb;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.15s;
+  }
+  button.btn:hover:not(:disabled) { background: #1d4ed8; transform: translateY(-1px); }
+  button.btn:active:not(:disabled) { transform: translateY(1px); }
+  button.btn:disabled { background: #94a3b8; border-bottom-color: #64748b; cursor: not-allowed; }
+  button.secondary { background: #475569; }
+  button.secondary:hover:not(:disabled) { background: #334155; }
+  button.success { background: #16a34a; }
+  button.success:hover:not(:disabled) { background: #15803d; }
+
+  .dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin-top: 18px;
+  }
+  .dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #cbd5e1;
+    transition: 0.2s;
+  }
+  .dot.current { background: #2563eb; transform: scale(1.3); }
+  .dot.ok { background: #16a34a; }
+  .dot.no { background: #dc2626; }
+
+  .shortcut-hint {
+    text-align: center;
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 14px;
+  }
+
+  /* Results */
+  .result { text-align: center; display: none; }
+  .score-big { font-size: 54px; font-weight: 800; color: #2563eb; margin: 10px 0 4px; }
+  .breakdown {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin: 20px 0;
+    text-align: left;
+  }
+  .breakdown-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 13px;
+  }
+  .breakdown-card .label { color: #64748b; font-weight: 600; margin-bottom: 4px; }
+  .breakdown-card .val { font-size: 19px; font-weight: 700; color: #0f172a; }
+
+  .review-list { text-align: left; margin-top: 18px; display: none; }
+  .review-item {
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    border: 1px solid #e2e8f0;
+  }
+  .review-item.r-ok { background: #f0fdf4; border-color: #bbf7d0; }
+  .review-item.r-no { background: #fef2f2; border-color: #fecaca; }
+
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  @media (max-width: 600px) {
+    .container { padding: 10px; margin: 8px auto; }
+    .card { padding: 18px; }
+    .header h1 { font-size: 20px; }
+    .question { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confettiCanvas"></canvas>
+
+<div class="container">
+  <div class="header">
+    <h1>CLASS VII – COMPUTER SCIENCE</h1>
+    <div class="sub">Interactive Practice Quiz</div>
+    <div class="info">
+      Chapter 6: Introduction to HTML and CSS &nbsp;|&nbsp;
+      Chapter 7: Images, Links and Frames in HTML &nbsp;|&nbsp;
+      Chapter 8: More on Artificial Intelligence
+    </div>
+  </div>
+
+  <!-- Welcome Screen -->
+  <div class="card welcome" id="welcome" style="margin-top:18px;">
+    <h2>Ready to practise?</h2>
+    <p>Choose a chapter or question type below, or keep <strong>All</strong> selected to attempt the full set.</p>
+
+    <div class="filter-group">
+      <span class="filter-label">Select Chapter</span>
+      <div class="chips" id="chapterChips">
+        <button class="chip active" data-val="ALL">All Chapters</button>
+        <button class="chip" data-val="Ch 6">Chapter 6 (HTML & CSS)</button>
+        <button class="chip" data-val="Ch 7">Chapter 7 (Images & Links)</button>
+        <button class="chip" data-val="Ch 8">Chapter 8 (AI)</button>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <span class="filter-label">Select Question Type</span>
+      <div class="chips" id="typeChips">
+        <button class="chip active" data-val="ALL">All Types</button>
+        <button class="chip" data-val="MCQ">MCQs</button>
+        <button class="chip" data-val="TRUE/FALSE">True / False</button>
+        <button class="chip" data-val="FILL">Fill in the Blanks</button>
+      </div>
+    </div>
+
+    <div class="settings-grid">
+      <label class="toggle-row">
+        <input type="checkbox" id="shuffleToggle" checked>
+        Shuffle questions
+      </label>
+      <label class="toggle-row">
+        <input type="checkbox" id="timerToggle" checked>
+        Enable timer (30s / question)
+      </label>
+      <label class="toggle-row">
+        <input type="checkbox" id="soundToggle" checked>
+        Sound effects
+      </label>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <span id="matchCount" style="font-size:14px;color:#475569;font-weight:700;"></span>
+      <button class="btn" onclick="startQuiz()">Start Quiz →</button>
+    </div>
+  </div>
+
+  <!-- Quiz Screen -->
+  <div id="quizWrap" style="display:none;">
+    <div class="stats-bar">
+      <span class="badge" id="counter">Question 1 of 40</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <span class="badge timer-badge" id="liveTimer" style="display:none;">⏱ 00:00</span>
+        <span class="badge score-badge" id="liveScore">Score: 0</span>
+        <span class="badge streak-badge" id="liveStreak">🔥 Streak: 0</span>
+      </div>
+    </div>
+    <div class="progress">
+      <div class="progress-bar" id="progress"></div>
+    </div>
+
+    <div class="card" id="quizCard">
+      <div class="meta-row">
+        <span class="chapter-tag" id="chapterLabel"></span>
+        <span class="section-tag" id="typeLabel"></span>
+      </div>
+      <p class="question" id="question"></p>
+      <div class="options" id="options"></div>
+      <div id="hintBox" class="hint-box"></div>
+      <div id="feedback" class="feedback"></div>
+      <div class="buttons">
+        <button class="btn secondary" onclick="goHome()">← Menu</button>
+        <button class="btn" id="next" onclick="nextQuestion()" disabled>Next Question →</button>
+      </div>
+      <div class="dots" id="dots"></div>
+      <div class="shortcut-hint">Tip: Press <b>A/B/C</b> or <b>1/2/3</b> to answer, and <b>Enter</b> for the next question.</div>
+    </div>
+  </div>
+
+  <!-- Result Screen -->
+  <div class="card result" id="result" style="margin-top:18px;">
+    <h2>Quiz Completed!</h2>
+    <div class="score-big" id="scoreBig">0 / 0</div>
+    <h3 id="message" style="margin:6px 0 8px;"></h3>
+    <p id="summaryText" style="color:#475569;font-size:14px;margin:0;"></p>
+
+    <div class="breakdown" id="breakdown"></div>
+
+    <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:18px;">
+      <button class="btn" id="retryWrongBtn" onclick="retryWrong()" style="display:none;">Retry Wrong Answers</button>
+      <button class="btn secondary" onclick="toggleReview()">Review Answers</button>
+      <button class="btn success" onclick="startQuiz()">Restart Same Set</button>
+      <button class="btn secondary" onclick="goHome()">Change Filters</button>
+    </div>
+
+    <div class="review-list" id="reviewList"></div>
+  </div>
+</div>
+
+<script>
+const ALL_QUESTIONS = [
+  // CHAPTER 6: INTRODUCTION TO HTML AND CSS
+  { ch: "Ch 6", chName: "Chapter 6: HTML & CSS", type: "MCQ",
+    q: "Every HTML document consists of ______.",
+    o: ["values", "tags", "none of these"], a: 1 },
+  { ch: "Ch 6", chName: "Chapter 6: HTML & CSS", type: "MCQ",
+    q: "Tags are always enclosed within a pair of ______ brackets.",
+    o: ["curly", "square", "angular"], a: 2 },
+  { ch: "Ch 6", chName: "Chapter 6: HTML & CSS", type: "MCQ",
+    q: "What is the default position of a background image?",
+    o: ["top left corner", "bottom", "center"], a: 0 },
+  { ch: "Ch 6", chName: "Chapter 6: HTML & CSS", type: "MCQ",
+    q: "An HTML document is saved with the extension ______.",
+    o: [".htm", ".html", "both (a) and (b)"], a: 2 },
+  { ch: "Ch 6", chName: "Chapter 6: HTML & CSS", type: "MCQ",
+    q: "CSS stands for:",
+    o: ["Cascading Style Sheets", "Colourful Style Sheets", "Creative Style System"], a: 0 },
+  { ch: "Ch 6", chName: "Chapter 6: HTML & CSS", type: "TRUE/FALSE",
+    q: "HTML is a case-sensitive language.",
+    o: ["True", "False"], a: 1,
+    note: "HTML is not case-sensitive." },
+  { ch: "Ch 6", chName: "Chapter 6: HTML & CSS", type: "FILL",
+    q: "An HTML document can be saved with the extension ______ or ______.",
+    a: [".htm or .html", ".html or .htm", "htm or html", "html or htm"],
+    display: ".htm or .html" },
+
+  // CHAPTER 7: IMAGES, LINKS AND FRAMES IN HTML
+  { ch: "Ch 7", chName: "Chapter 7: Images, Links & Frames", type: "MCQ",
+    q: "______ is used to create an e-mail link.",
+    o: ["e-mail link", "mailto", "mailme"], a: 1 },
+  { ch: "Ch 7", chName: "Chapter 7: Images, Links & Frames", type: "MCQ",
+    q: "What is the colour of a visited link?",
+    o: ["Blue", "Red", "Purple"], a: 2 },
+  { ch: "Ch 7", chName: "Chapter 7: Images, Links & Frames", type: "MCQ",
+    q: "______ specifies the path to the location of another website or webpage.",
+    o: ["Alt", "Href", "Link"], a: 1 },
+  { ch: "Ch 7", chName: "Chapter 7: Images, Links & Frames", type: "MCQ",
+    q: "Which attribute specifies the path of an image file?",
+    o: ["HREF", "SRC", "ALT"], a: 1 },
+  { ch: "Ch 7", chName: "Chapter 7: Images, Links & Frames", type: "MCQ",
+    q: "Which tag is used to create a hyperlink?",
+    o: ["<IMG>", "<A>", "<LINK>"], a: 1 },
+  { ch: "Ch 7", chName: "Chapter 7: Images, Links & Frames", type: "TRUE/FALSE",
+    q: "Audio and video cannot be embedded in the same website.",
+    o: ["True", "False"], a: 1,
+    note: "Both audio and video can be embedded in the same website." },
+  { ch: "Ch 7", chName: "Chapter 7: Images, Links & Frames", type: "TRUE/FALSE",
+    q: "You can send an e-mail through e-mail links.",
+    o: ["True", "False"], a: 0 },
+  { ch: "Ch 7", chName: "Chapter 7: Images, Links & Frames", type: "TRUE/FALSE",
+    q: "Images can be used as hyperlinks.",
+    o: ["True", "False"], a: 0 },
+  { ch: "Ch 7", chName: "Chapter 7: Images, Links & Frames", type: "TRUE/FALSE",
+    q: "When a website is linked to another part of the same website, it is called external linking.",
+    o: ["True", "False"], a: 1,
+    note: "Linking to another part of the same website is called internal linking." },
+  { ch: "Ch 7", chName: "Chapter 7: Images, Links & Frames", type: "TRUE/FALSE",
+    q: "The size of an image is fixed and cannot be changed.",
+    o: ["True", "False"], a: 1,
+    note: "Image size can be changed using width and height attributes." },
+  { ch: "Ch 7", chName: "Chapter 7: Images, Links & Frames", type: "TRUE/FALSE",
+    q: "The visited link is blue in colour.",
+    o: ["True", "False"], a: 1,
+    note: "By default, a visited link is purple in colour." },
+  { ch: "Ch 7", chName: "Chapter 7: Images, Links & Frames", type: "FILL",
+    q: "______ attribute specifies an image with a complete path.",
+    a: ["src"], display: "SRC" },
+  { ch: "Ch 7", chName: "Chapter 7: Images, Links & Frames", type: "FILL",
+    q: "______ attribute specifies the broadness of an image.",
+    a: ["width"], display: "width" },
+  { ch: "Ch 7", chName: "Chapter 7: Images, Links & Frames", type: "FILL",
+    q: "You go to a different webpage by clicking on ______.",
+    a: ["hyperlink", "hyperlinks", "link", "a hyperlink"], display: "hyperlink" },
+  { ch: "Ch 7", chName: "Chapter 7: Images, Links & Frames", type: "FILL",
+    q: "______ tag is used to create a link.",
+    a: ["a", "<a>", "<a tag>", "a tag", "anchor", "anchor tag"], display: "<A> tag" },
+  { ch: "Ch 7", chName: "Chapter 7: Images, Links & Frames", type: "FILL",
+    q: "______ and ______ tags are used to embed audio and video in a webpage.",
+    a: ["audio and video", "video and audio", "<audio> and <video>", "<video> and <audio>", "audio video", "audio, video"],
+    display: "<audio> and <video>" },
+
+  // CHAPTER 8: MORE ON ARTIFICIAL INTELLIGENCE
+  { ch: "Ch 8", chName: "Chapter 8: Artificial Intelligence", type: "MCQ",
+    q: "The data that is not well organised like tabular formats but still shows some readable and understandable format is called ______.",
+    o: ["Structured Data", "Unstructured Data", "Semi-Structured Data"], a: 2 },
+  { ch: "Ch 8", chName: "Chapter 8: Artificial Intelligence", type: "MCQ",
+    q: "Data is ______.",
+    o: ["Audio", "Video", "Both (a) and (b)"], a: 2 },
+  { ch: "Ch 8", chName: "Chapter 8: Artificial Intelligence", type: "MCQ",
+    q: "Voice assistant takes only ______ type of data.",
+    o: ["Audio", "Text", "Video"], a: 0 },
+  { ch: "Ch 8", chName: "Chapter 8: Artificial Intelligence", type: "MCQ",
+    q: "Google Photos uses ______ technology to identify your picture.",
+    o: ["Computer Vision", "Natural Language Processing", "Image Processing"], a: 0 },
+  { ch: "Ch 8", chName: "Chapter 8: Artificial Intelligence", type: "MCQ",
+    q: "What is the name of the process in which machines learn automatically from the experience of handling similar tasks?",
+    o: ["Deep Learning", "Machine Learning", "Computer Vision"], a: 1 },
+  { ch: "Ch 8", chName: "Chapter 8: Artificial Intelligence", type: "MCQ",
+    q: "Which of the following is a subset of Machine Learning?",
+    o: ["Computer Vision", "Deep Learning", "Speech Recognition"], a: 1 },
+  { ch: "Ch 8", chName: "Chapter 8: Artificial Intelligence", type: "TRUE/FALSE",
+    q: "The technology of converting spoken phrases into written text is Speech Recognition.",
+    o: ["True", "False"], a: 0 },
+  { ch: "Ch 8", chName: "Chapter 8: Artificial Intelligence", type: "TRUE/FALSE",
+    q: "Wait time is the time taken by a device to respond to a request.",
+    o: ["True", "False"], a: 1,
+    note: "Correct Statement: Response time is the time taken by a device to respond to a request." },
+  { ch: "Ch 8", chName: "Chapter 8: Artificial Intelligence", type: "TRUE/FALSE",
+    q: "Big Data is a large volume of data that is required to run a business.",
+    o: ["True", "False"], a: 0 },
+  { ch: "Ch 8", chName: "Chapter 8: Artificial Intelligence", type: "TRUE/FALSE",
+    q: "The best spam detection technologies use NLP's text classification abilities.",
+    o: ["True", "False"], a: 0 },
+  { ch: "Ch 8", chName: "Chapter 8: Artificial Intelligence", type: "TRUE/FALSE",
+    q: "Machine Learning and Deep Learning are subsets of each other.",
+    o: ["True", "False"], a: 1,
+    note: "Correct Statement: Deep Learning is a subset of Machine Learning." },
+  { ch: "Ch 8", chName: "Chapter 8: Artificial Intelligence", type: "TRUE/FALSE",
+    q: "Deep Learning is a subset of Machine Learning.",
+    o: ["True", "False"], a: 0 },
+  { ch: "Ch 8", chName: "Chapter 8: Artificial Intelligence", type: "FILL",
+    q: "______ is a subject in language technology that has the purpose of understanding human movement by mathematical processes.",
+    a: ["gesture recognition"], display: "Gesture Recognition" },
+  { ch: "Ch 8", chName: "Chapter 8: Artificial Intelligence", type: "FILL",
+    q: "Any data that is available in a well-organised manner is called ______.",
+    a: ["structured data", "structured"], display: "Structured Data" },
+  { ch: "Ch 8", chName: "Chapter 8: Artificial Intelligence", type: "FILL",
+    q: "A machine draws ______ from the data to solve any query.",
+    a: ["patterns", "pattern"], display: "Patterns" },
+  { ch: "Ch 8", chName: "Chapter 8: Artificial Intelligence", type: "FILL",
+    q: "______ enables self-driving cars to make sense of their surroundings.",
+    a: ["computer vision"], display: "Computer Vision" },
+  { ch: "Ch 8", chName: "Chapter 8: Artificial Intelligence", type: "FILL",
+    q: "Google Translate is an example of ______ technology at work.",
+    a: ["natural language processing", "nlp", "natural language processing (nlp)"],
+    display: "Natural Language Processing (NLP)" }
+];
+
+let selectedCh = "ALL";
+let selectedType = "ALL";
+let activeList = [];
+let current = 0;
+let score = 0;
+let streak = 0;
+let answered = false;
+let history = [];
+let timerId = null;
+let timeLeft = 0;
+let audioCtx = null;
+
+function playTone(type) {
+  if (!document.getElementById("soundToggle").checked) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+    if (type === "ok") {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(523, now);
+      osc.frequency.setValueAtTime(659, now + 0.08);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      osc.start(now);
+      osc.stop(now + 0.25);
+    } else if (type === "bad") {
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.setValueAtTime(165, now + 0.1);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      osc.start(now);
+      osc.stop(now + 0.25);
+    }
+  } catch (e) {}
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function normalize(s) {
+  return s.toLowerCase().trim()
+    .replace(/[<>]/g, "")
+    .replace(/[.,()]/g, "")
+    .replace(/\s+/g, " ");
+}
+
+function getFiltered() {
+  return ALL_QUESTIONS.filter(q =>
+    (selectedCh === "ALL" || q.ch === selectedCh) &&
+    (selectedType === "ALL" || q.type === selectedType)
+  );
+}
+
+function updateMatchCount() {
+  const count = getFiltered().length;
+  document.getElementById("matchCount").textContent = `${count} question${count === 1 ? "" : "s"} selected`;
+}
+
+document.querySelectorAll("#chapterChips .chip").forEach(chip => {
+  chip.onclick = () => {
+    document.querySelectorAll("#chapterChips .chip").forEach(c => c.classList.remove("active"));
+    chip.classList.add("active");
+    selectedCh = chip.dataset.val;
+    updateMatchCount();
+  };
+});
+
+document.querySelectorAll("#typeChips .chip").forEach(chip => {
+  chip.onclick = () => {
+    document.querySelectorAll("#typeChips .chip").forEach(c => c.classList.remove("active"));
+    chip.classList.add("active");
+    selectedType = chip.dataset.val;
+    updateMatchCount();
+  };
+});
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function stopTimer() {
+  if (timerId) {
+    clearInterval(timerId);
+    timerId = null;
+  }
+}
+
+function startTimer(totalSeconds) {
+  stopTimer();
+  const badge = document.getElementById("liveTimer");
+  if (!document.getElementById("timerToggle").checked) {
+    badge.style.display = "none";
+    return;
+  }
+  timeLeft = totalSeconds;
+  badge.style.display = "inline-block";
+  updateTimerUI();
+  timerId = setInterval(() => {
+    timeLeft--;
+    updateTimerUI();
+    if (timeLeft <= 0) {
+      stopTimer();
+      autoFinishOnTimeout();
+    }
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const badge = document.getElementById("liveTimer");
+  const m = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+  const s = String(timeLeft % 60).padStart(2, "0");
+  badge.textContent = `⏱ ${m}:${s}`;
+  badge.classList.toggle("low", timeLeft <= 30);
+}
+
+function autoFinishOnTimeout() {
+  for (let i = history.length; i < activeList.length; i++) {
+    const item = activeList[i];
+    const correctAns = item.type === "FILL" ? (item.display || item.a[0]) : item.o[item.a];
+    history.push({ item, ok: false, userAns: "(Time up)", correctAns });
+  }
+  showResult(true);
+}
+
+function startQuiz(customList) {
+  const list = customList || getFiltered();
+  if (!list.length) {
+    alert("No questions match that filter. Please select another combination.");
+    return;
+  }
+  activeList = (!customList && document.getElementById("shuffleToggle").checked) ? shuffle(list) : list.slice();
+  current = 0;
+  score = 0;
+  streak = 0;
+  history = [];
+
+  document.getElementById("welcome").style.display = "none";
+  document.getElementById("result").style.display = "none";
+  document.getElementById("reviewList").style.display = "none";
+  document.getElementById("quizWrap").style.display = "block";
+
+  startTimer(activeList.length * 30);
+  render();
+}
+
+function goHome() {
+  stopTimer();
+  document.getElementById("quizWrap").style.display = "none";
+  document.getElementById("result").style.display = "none";
+  document.getElementById("welcome").style.display = "block";
+}
+
+function renderDots() {
+  const dots = document.getElementById("dots");
+  dots.innerHTML = activeList.map((_, i) => {
+    let cls = "dot";
+    if (i < history.length) cls += history[i].ok ? " ok" : " no";
+    else if (i === current) cls += " current";
+    return `<span class="${cls}" title="Question ${i + 1}"></span>`;
+  }).join("");
+}
+
+function render() {
+  const item = activeList[current];
+  answered = false;
+
+  const card = document.getElementById("quizCard");
+  card.style.animation = "none";
+  card.offsetHeight;
+  card.style.animation = "slideIn 0.25s ease";
+
+  document.getElementById("counter").textContent = `Question ${current + 1} of ${activeList.length}`;
+  document.getElementById("liveScore").textContent = `Score: ${score}`;
+  document.getElementById("liveStreak").textContent = `🔥 Streak: ${streak}`;
+  document.getElementById("progress").style.width = `${(current / activeList.length) * 100}%`;
+
+  document.getElementById("chapterLabel").textContent = item.chName;
+  document.getElementById("typeLabel").textContent =
+    item.type === "MCQ" ? "Multiple Choice" :
+    item.type === "TRUE/FALSE" ? "True / False" : "Fill in the Blank";
+
+  document.getElementById("question").textContent = item.q;
+
+  const options = document.getElementById("options");
+  options.innerHTML = "";
+  const fb = document.getElementById("feedback");
+  fb.style.display = "none";
+  const hintBox = document.getElementById("hintBox");
+  hintBox.style.display = "none";
+
+  if (item.type === "FILL") {
+    const input = document.createElement("input");
+    input.type = "text";
+    input.id = "blankAnswer";
+    input.placeholder = "Type your answer here...";
+    input.autocomplete = "off";
+    options.appendChild(input);
+
+    const row = document.createElement("div");
+    row.className = "blank-actions";
+
+    const submit = document.createElement("button");
+    submit.id = "submitBlank";
+    submit.className = "btn";
+    submit.textContent = "Submit Answer";
+    submit.onclick = checkBlank;
+    row.appendChild(submit);
+
+    const hintBtn = document.createElement("button");
+    hintBtn.id = "hintBtn";
+    hintBtn.className = "btn";
+    hintBtn.textContent = "💡 Hint";
+    hintBtn.onclick = () => {
+      const ans = item.display || item.a[0];
+      const words = ans.split(/\s+/).length;
+      hintBox.textContent = `Hint: Starts with "${ans.charAt(0)}" (${words} word${words > 1 ? "s" : ""}).`;
+      hintBox.style.display = "block";
+    };
+    row.appendChild(hintBtn);
+
+    options.appendChild(row);
+    setTimeout(() => input.focus(), 60);
+  } else {
+    item.o.forEach((opt, i) => {
+      const btn = document.createElement("button");
+      btn.className = "option";
+      btn.innerHTML = `<span class="key-hint">${String.fromCharCode(65 + i)}</span><span>${escapeHtml(opt)}</span>`;
+      btn.onclick = () => checkOption(i);
+      options.appendChild(btn);
+    });
+  }
+
+  const nextBtn = document.getElementById("next");
+  nextBtn.disabled = true;
+  nextBtn.textContent = current === activeList.length - 1 ? "View Result →" : "Next Question →";
+  renderDots();
+}
+
+function showFeedback(ok, answerText, note) {
+  const fb = document.getElementById("feedback");
+  fb.style.display = "block";
+  fb.className = "feedback " + (ok ? "good" : "bad");
+  let html = ok
+    ? `<strong>✓ Correct! Well done.</strong>`
+    : `<strong>✗ Incorrect.</strong>Correct answer: <b>${escapeHtml(answerText)}</b>`;
+  if (note) html += `<div style="margin-top:4px;">${escapeHtml(note)}</div>`;
+  fb.innerHTML = html;
+
+  document.getElementById("liveScore").textContent = `Score: ${score}`;
+  document.getElementById("liveStreak").textContent = `🔥 Streak: ${streak}`;
+  document.getElementById("next").disabled = false;
+  renderDots();
+}
+
+function checkOption(idx) {
+  if (answered) return;
+  answered = true;
+  const item = activeList[current];
+  const btns = document.querySelectorAll(".option");
+  btns.forEach((b, i) => {
+    b.disabled = true;
+    if (i === item.a) b.classList.add("correct");
+    if (i === idx && idx !== item.a) b.classList.add("wrong");
+  });
+
+  const ok = idx === item.a;
+  if (ok) { score++; streak++; playTone("ok"); } else { streak = 0; playTone("bad"); }
+  history.push({ item, ok, userAns: item.o[idx], correctAns: item.o[item.a] });
+  showFeedback(ok, item.o[item.a], item.note);
+}
+
+function checkBlank() {
+  if (answered) return;
+  const input = document.getElementById("blankAnswer");
+  const raw = input.value.trim();
+  const val = normalize(raw);
+  if (!val) { input.focus(); return; }
+
+  const item = activeList[current];
+  const ok = item.a.some(ans => normalize(ans) === val);
+  answered = true;
+  input.disabled = true;
+  document.getElementById("submitBlank").disabled = true;
+  document.getElementById("hintBtn").disabled = true;
+
+  if (ok) { score++; streak++; playTone("ok"); } else { streak = 0; playTone("bad"); }
+  const correctAns = item.display || item.a[0];
+  history.push({ item, ok, userAns: raw, correctAns });
+  showFeedback(ok, correctAns, item.note);
+}
+
+function nextQuestion() {
+  if (!answered) return;
+  if (current < activeList.length - 1) {
+    current++;
+    render();
+  } else {
+    showResult(false);
+  }
+}
+
+function showResult(timedOut) {
+  stopTimer();
+  document.getElementById("quizWrap").style.display = "none";
+  document.getElementById("result").style.display = "block";
+  const total = activeList.length;
+  const pct = Math.round((score / total) * 100);
+
+  document.getElementById("scoreBig").textContent = `${score} / ${total}`;
+  document.getElementById("message").textContent = timedOut
+    ? "Time's Up! Here is your score."
+    : pct >= 90 ? "Excellent Performance! 🏆"
+    : pct >= 75 ? "Very Good Job! 👏"
+    : pct >= 50 ? "Good Effort! 👍" : "Keep Practising! 📚";
+  document.getElementById("summaryText").textContent =
+    `Accuracy: ${pct}%  •  Correct: ${score}  •  Incorrect: ${total - score}`;
+
+  const types = ["MCQ", "TRUE/FALSE", "FILL"];
+  const bd = document.getElementById("breakdown");
+  bd.innerHTML = "";
+  types.forEach(t => {
+    const sub = history.filter(h => h.item.type === t);
+    if (!sub.length) return;
+    const ok = sub.filter(h => h.ok).length;
+    const label = t === "MCQ" ? "MCQs" : t === "TRUE/FALSE" ? "True / False" : "Fill in Blanks";
+    bd.innerHTML += `<div class="breakdown-card"><div class="label">${label}</div><div class="val">${ok} / ${sub.length}</div></div>`;
+  });
+
+  const wrongItems = history.filter(h => !h.ok).map(h => h.item);
+  document.getElementById("retryWrongBtn").style.display = wrongItems.length ? "inline-block" : "none";
+
+  const rev = document.getElementById("reviewList");
+  rev.innerHTML = history.map((h, i) => `
+    <div class="review-item ${h.ok ? "r-ok" : "r-no"}">
+      <div><b>Q${i + 1}.</b> ${escapeHtml(h.item.q)}</div>
+      <div style="margin-top:4px;">Your answer: <b>${escapeHtml(h.userAns)}</b> ${h.ok ? "✓" : `✗ &nbsp;|&nbsp; Correct: <b>${escapeHtml(h.correctAns)}</b>`}</div>
+      ${h.item.note ? `<div style="font-size:13px;color:#475569;margin-top:2px;">${escapeHtml(h.item.note)}</div>` : ""}
+    </div>
+  `).join("");
+
+  if (pct >= 75) launchConfetti();
+}
+
+function toggleReview() {
+  const rev = document.getElementById("reviewList");
+  rev.style.display = rev.style.display === "block" ? "none" : "block";
+}
+
+function retryWrong() {
+  const wrongItems = history.filter(h => !h.ok).map(h => h.item);
+  if (wrongItems.length) startQuiz(wrongItems);
+}
+
+// Keyboard shortcuts
+document.addEventListener("keydown", e => {
+  if (document.getElementById("quizWrap").style.display !== "block") return;
+  const item = activeList[current];
+  if (e.key === "Enter") {
+    if (answered) nextQuestion();
+    else if (item.type === "FILL" && e.target.tagName !== "BUTTON") checkBlank();
+    return;
+  }
+  if (!answered && item.type !== "FILL") {
+    const k = e.key.toLowerCase();
+    const map = { a: 0, b: 1, c: 2, "1": 0, "2": 1, "3": 2 };
+    if (k in map && map[k] < item.o.length) checkOption(map[k]);
+  }
+});
+
+// Confetti burst
+function launchConfetti() {
+  const canvas = document.getElementById("confettiCanvas");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ["#2563eb", "#16a34a", "#f59e0b", "#ef4444", "#8b5cf6"];
+  const pieces = Array.from({ length: 120 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * -canvas.height,
+    r: 4 + Math.random() * 5,
+    d: 2 + Math.random() * 4,
+    c: colors[Math.floor(Math.random() * colors.length)]
+  }));
+  let frames = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      ctx.fillStyle = p.c;
+      ctx.fillRect(p.x, p.y, p.r, p.r * 1.4);
+      p.y += p.d;
+      p.x += Math.sin(frames * 0.05 + p.r) * 1.2;
+    });
+    frames++;
+    if (frames < 180) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  draw();
+}
+
+updateMatchCount();
+</script>
+</body>
+</html>
