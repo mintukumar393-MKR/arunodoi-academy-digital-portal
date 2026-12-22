@@ -1,944 +1,565 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Class VII Computer Science - Interactive Practice Test</title>
-<!-- Confetti library for high-score celebration -->
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-<style>
-:root {
-  --primary: #0b3d91;
-  --primary-light: #1976d2;
-  --accent: #ff9800;
-  --bg: #f4f7fc;
-  --card-bg: #ffffff;
-  --text-main: #1e293b;
-  --text-muted: #64748b;
-  --border: #e2e8f0;
-  --correct: #10b981;
-  --correct-bg: #ecfdf5;
-  --wrong: #ef4444;
-  --wrong-bg: #fef2f2;
-  --radius: 14px;
-}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MS PowerPoint – Interactive Test Paper</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
 
-* { box-sizing: border-box; transition: all 0.2s ease; }
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text-main);
-  line-height: 1.5;
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
 
-/* Sticky Header Bar */
-.sticky-bar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border);
-  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-  padding: 10px 16px;
-}
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px;
+    }
 
-.sticky-content {
-  max-width: 1000px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  flex-wrap: wrap;
-}
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
 
-.progress-container {
-  flex: 1;
-  min-width: 180px;
-}
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
 
-.progress-info {
-  display: flex;
-  justify-content: space-between;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--primary);
-  margin-bottom: 4px;
-}
+    header h1 {
+      font-size: 1.6rem;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
 
-.progress-bar-bg {
-  height: 8px;
-  background: #e2e8f0;
-  border-radius: 99px;
-  overflow: hidden;
-}
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
 
-.progress-bar-fill {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, #1976d2, #0b7a3e);
-  border-radius: 99px;
-  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
 
-.timer-box {
-  background: #0b3d91;
-  color: white;
-  padding: 6px 14px;
-  border-radius: 30px;
-  font-size: 14px;
-  font-weight: bold;
-  letter-spacing: 0.5px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
+    .student-info {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
 
-/* Page Container */
-.container {
-  max-width: 1000px;
-  margin: 20px auto;
-  padding: 0 16px 40px;
-}
+    .student-info label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
 
-/* Hero Header */
-.hero {
-  background: linear-gradient(135deg, #0b3d91, #1e88e5);
-  color: white;
-  padding: 30px 24px;
-  border-radius: var(--radius);
-  text-align: center;
-  box-shadow: 0 10px 30px rgba(11, 61, 145, 0.2);
-  margin-bottom: 20px;
-}
+    .student-info input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
 
-.hero h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: -0.5px; }
-.hero h2 { margin: 0 0 12px; font-size: 18px; font-weight: 500; opacity: 0.95; }
-.badge-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
-.badge {
-  background: rgba(255,255,255,0.2);
-  backdrop-filter: blur(5px);
-  padding: 5px 14px;
-  border-radius: 20px;
-  font-size: 13px;
-  font-weight: 600;
-}
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
 
-/* Interactive Navigation Filter */
-.filter-tabs {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding: 6px 2px 14px;
-  margin-bottom: 12px;
-}
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--bg);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
 
-.filter-tab {
-  padding: 8px 16px;
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 30px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  color: var(--text-muted);
-}
+    .section-header h2 {
+      font-size: 1.15rem;
+      color: var(--text);
+    }
 
-.filter-tab.active, .filter-tab:hover {
-  background: var(--primary);
-  color: white;
-  border-color: var(--primary);
-}
+    .marks-badge {
+      background: #eff6ff;
+      color: var(--primary-dark);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
 
-/* Sections & Questions */
-.section {
-  background: var(--card-bg);
-  border-radius: var(--radius);
-  padding: 24px;
-  margin-bottom: 22px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-  border: 1px solid var(--border);
-}
+    .question {
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s, background 0.2s;
+    }
 
-.section-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 14px;
-  margin-bottom: 18px;
-  border-bottom: 2px solid #edf2f7;
-}
+    .question:last-child {
+      margin-bottom: 0;
+    }
 
-.section-head h3 {
-  margin: 0;
-  color: var(--primary);
-  font-size: 19px;
-}
+    .question.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
 
-.badge-counter {
-  font-size: 12px;
-  font-weight: bold;
-  background: #eff6ff;
-  color: var(--primary-light);
-  padding: 4px 10px;
-  border-radius: 20px;
-}
+    .question.incorrect {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
 
-/* Question Cards */
-.question-card {
-  background: #f8fafc;
-  border: 1.5px solid var(--border);
-  border-radius: 12px;
-  padding: 16px;
-  margin-bottom: 14px;
-  position: relative;
-}
+    .q-title {
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-size: 0.98rem;
+    }
 
-.question-card.answered {
-  border-color: #93c5fd;
-  background: #fdfefe;
-}
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
 
-.q-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 12px;
-}
+    .options.inline {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
 
-.q-title {
-  font-weight: 700;
-  font-size: 15px;
-  color: #0f172a;
-}
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
 
-.q-status {
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  padding: 2px 8px;
-  border-radius: 8px;
-  background: #e2e8f0;
-  color: #64748b;
-  flex-shrink: 0;
-}
+    .fill-input {
+      width: 100%;
+      max-width: 320px;
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+    }
 
-.q-status.done {
-  background: #dbeafe;
-  color: #1d4ed8;
-}
+    .fill-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+    }
 
-/* Option Buttons for MCQs / TF */
-.options-grid {
-  display: grid;
-  gap: 8px;
-}
+    .feedback {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+    }
 
-.option-label {
-  display: flex;
-  align-items: center;
-  padding: 11px 14px;
-  background: white;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 10px;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 500;
-}
+    .question.correct .feedback,
+    .question.incorrect .feedback {
+      display: block;
+    }
 
-.option-label:hover {
-  background: #f1f5f9;
-  border-color: #cbd5e1;
-  transform: translateY(-1px);
-}
+    .question.correct .feedback {
+      color: #166534;
+    }
 
-.option-label input {
-  margin-right: 12px;
-  accent-color: var(--primary);
-  width: 17px;
-  height: 17px;
-}
+    .question.incorrect .feedback {
+      color: #991b1b;
+    }
 
-.option-label.selected {
-  background: #eff6ff;
-  border-color: var(--primary-light);
-  color: var(--primary);
-  font-weight: 600;
-}
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin: 24px 0;
+    }
 
-/* Inputs */
-input[type="text"] {
-  width: 100%;
-  padding: 12px 14px;
-  border: 1.5px solid #cbd5e1;
-  border-radius: 10px;
-  font-size: 15px;
-  outline: none;
-  background: white;
-}
+    button {
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+    }
 
-input[type="text"]:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(11, 61, 145, 0.15);
-}
+    button:active {
+      transform: scale(0.98);
+    }
 
-textarea {
-  width: 100%;
-  min-height: 80px;
-  padding: 12px;
-  border: 1.5px solid #cbd5e1;
-  border-radius: 10px;
-  font-size: 14px;
-  font-family: inherit;
-  resize: vertical;
-  outline: none;
-}
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
 
-textarea:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(11, 61, 145, 0.15);
-}
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
 
-/* Feedback message box inside cards */
-.feedback-box {
-  margin-top: 10px;
-  padding: 10px 14px;
-  border-radius: 8px;
-  font-size: 13px;
-  display: none;
-}
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
 
-.feedback-box.show { display: block; }
-.feedback-box.correct-text { background: var(--correct-bg); color: #065f46; border: 1px solid #a7f3d0; }
-.feedback-box.wrong-text { background: var(--wrong-bg); color: #991b1b; border: 1px solid #fecaca; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
 
-.model-answer-toggle {
-  display: inline-block;
-  margin-top: 8px;
-  color: var(--primary-light);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: underline;
-}
+    #resultBox {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
 
-.model-answer {
-  display: none;
-  background: #f1f5f9;
-  border-left: 4px solid var(--primary-light);
-  padding: 10px 14px;
-  border-radius: 0 8px 8px 0;
-  margin-top: 8px;
-  font-size: 13px;
-  color: #334155;
-}
+    #resultBox h3 {
+      font-size: 1.4rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
 
-/* Result Screen */
-#resultModal {
-  display: none;
-  background: white;
-  border: 2px solid var(--border);
-  border-radius: var(--radius);
-  padding: 30px 20px;
-  text-align: center;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-  margin-bottom: 24px;
-}
-
-.score-circle {
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #0b3d91, #1e88e5);
-  color: white;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 16px;
-  box-shadow: 0 8px 25px rgba(11, 61, 145, 0.3);
-}
-
-.score-circle .score-num { font-size: 32px; font-weight: 800; line-height: 1; }
-.score-circle .score-total { font-size: 14px; opacity: 0.85; }
-
-/* Control Buttons */
-.controls {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  flex-wrap: wrap;
-  margin: 30px 0;
-}
-
-.btn {
-  padding: 14px 28px;
-  border: none;
-  border-radius: 10px;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.btn-primary { background: #0b7a3e; color: white; }
-.btn-primary:hover { background: #086332; }
-
-.btn-shuffle { background: var(--primary); color: white; }
-.btn-shuffle:hover { background: #092e6e; }
-
-.btn-secondary { background: #e2e8f0; color: #1e293b; }
-.btn-secondary:hover { background: #cbd5e1; }
-
-@media(max-width: 600px) {
-  .hero h1 { font-size: 20px; }
-  .section { padding: 16px; }
-  .sticky-content { gap: 8px; }
-}
-</style>
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .actions, #resultBox, .feedback {
+        display: none !important;
+      }
+      .section-card, header, .student-info {
+        box-shadow: none;
+        border: 1px solid #ccc;
+      }
+    }
+  </style>
 </head>
 <body>
-
-<!-- Sticky Header Bar for Progress -->
-<div class="sticky-bar">
-  <div class="sticky-content">
-    <div class="progress-container">
-      <div class="progress-info">
-        <span id="progressText">0 of 0 Completed</span>
-        <span id="percentText">0%</span>
+  <div class="container">
+    <header>
+      <h1>Arunodoi Academy, Tangla</h1>
+      <p>Computer Science – MS PowerPoint Interactive Test Paper</p>
+      <div class="meta-bar">
+        <span>Total Questions: 15</span>
+        <span>Full Marks: 15</span>
+        <span>Time: 25 Minutes</span>
       </div>
-      <div class="progress-bar-bg">
-        <div class="progress-bar-fill" id="progressFill"></div>
-      </div>
-    </div>
-    <div class="timer-box">
-      ⏱️ <span id="timeElapsed">00:00</span>
-    </div>
-  </div>
-</div>
+    </header>
 
-<div class="container">
-
-  <!-- Header -->
-  <div class="hero">
-    <h1>ARUNODOI ACADEMY, TANGLA</h1>
-    <h2>Class VII • Computer Science Practice Test</h2>
-    <div class="badge-row">
-      <span class="badge">🔀 Auto-Shuffled</span>
-      <span class="badge">💡 Instant Interactive Feedback</span>
-      <span class="badge">📖 With Suggested Answers</span>
-    </div>
-  </div>
-
-  <!-- Filter Tabs -->
-  <div class="filter-tabs">
-    <button class="filter-tab active" onclick="filterSection('all', this)">All Sections</button>
-    <button class="filter-tab" onclick="filterSection('sec-mcq', this)">MCQs</button>
-    <button class="filter-tab" onclick="filterSection('sec-fill', this)">Fill in the Blanks</button>
-    <button class="filter-tab" onclick="filterSection('sec-tf', this)">True or False</button>
-    <button class="filter-tab" onclick="filterSection('sec-short', this)">Short Answers</button>
-  </div>
-
-  <!-- Results Box -->
-  <div id="resultModal">
-    <div class="score-circle">
-      <div class="score-num" id="finalScore">0</div>
-      <div class="score-total" id="finalMax">/ 0</div>
-    </div>
-    <h2 id="resultTitle" style="margin: 0 0 8px;">Good Effort!</h2>
-    <p id="resultSubtitle" style="color: var(--text-muted); margin: 0 0 15px;">Check the color-coded answers below to review mistakes.</p>
-    <button class="btn btn-shuffle" onclick="newTest()">🔄 Try Another Random Set</button>
-  </div>
-
-  <!-- Questions Form -->
-  <form id="testForm">
-    
-    <!-- Section 1: MCQ -->
-    <div class="section sec-mcq">
-      <div class="section-head">
-        <h3>Question 1 — Choose the Correct Option</h3>
-        <span class="badge-counter" id="mcqCount">0 Questions</span>
-      </div>
-      <div id="mcqBox"></div>
-    </div>
-
-    <!-- Section 2: Fill in the Blanks -->
-    <div class="section sec-fill">
-      <div class="section-head">
-        <h3>Question 2 — Fill in the Blanks</h3>
-        <span class="badge-counter" id="fillCount">0 Questions</span>
-      </div>
-      <div id="fillBox"></div>
-    </div>
-
-    <!-- Section 3: True / False -->
-    <div class="section sec-tf">
-      <div class="section-head">
-        <h3>Question 3 — True or False</h3>
-        <span class="badge-counter" id="tfCount">0 Questions</span>
-      </div>
-      <div id="tfBox"></div>
-    </div>
-
-    <!-- Section 4: Short Answers -->
-    <div class="section sec-short">
-      <div class="section-head">
-        <h3>Question 4 — Short Answer Questions</h3>
-        <span class="badge-counter" id="shortCount">0 Questions</span>
-      </div>
-      <div id="shortBox"></div>
-    </div>
-
-    <!-- Bottom Actions -->
-    <div class="controls">
-      <button type="button" class="btn btn-primary" onclick="submitTest()">✓ Submit & Check Answers</button>
-      <button type="button" class="btn btn-shuffle" onclick="newTest()">🔀 New Random Test</button>
-      <button type="button" class="btn btn-secondary" onclick="resetForm()">Clear Form</button>
-    </div>
-
-  </form>
-
-</div>
-
-<script>
-// --- FULL QUESTION REPOSITORY (Deduplicated) ---
-const MCQ_BANK = [
-  {q:"In binary multiplication, 1 × 1 equals to", o:["2","8","1"], a:2},
-  {q:"To convert a decimal number into a binary number, divide the number by ..................... .", o:["2","8","10"], a:0},
-  {q:"Which of these is not a hexadecimal number?", o:["ABGH","CD23","12AB"], a:0},
-  {q:"Binary means composed of ........................ .", o:["2","4","8"], a:0},
-  {q:"The Octal number system is expressed with the power of ........................ .", o:["4","16","8"], a:2},
-  {q:"To sort data, we use the .............. tab on the Ribbon.", o:["Home","Data","View"], a:1},
-  {q:"................ is a quick way to find a set of data in a range.", o:["Sorting","Filtering","Grouping"], a:1},
-  {q:"When sorting is performed on more than one column, it is called", o:["many level sorting","multilevel sorting","column sorting"], a:1},
-  {q:".............. helps in combining data from multiple worksheets into one worksheet.", o:["Combination","Collection","Consolidation"], a:2},
-  {q:"A/An ................. chart shows the trend of values over time or categories.", o:["Bar","Area","Scatter"], a:0},
-  {q:"Charts present data and information in a .......................... manner.", o:["scattered","unarranged","compact"], a:2},
-  {q:"The Shortcut key to print a chart is .................. .", o:["Ctrl + F2","Ctrl + P","Ctrl + A"], a:1},
-  {q:"A combination of two or more charts into a single chart is called a ............. chart.", o:["Combo","Merged","Joint"], a:0},
-  {q:"Every HTML document consists of ............. .", o:["values","tags","none of these"], a:1},
-  {q:"Tags are always enclosed within a pair of ............ brackets.", o:["curly","square","angular"], a:2},
-  {q:"What is the default position of a background image in HTML?", o:["top left corner","bottom","center"], a:0},
-  {q:"An HTML document is saved with the extension ............. .", o:[".htm",".html","both (a) and (b)"], a:2},
-  {q:"Which part of a chart identifies each data series using a colour or pattern?", o:["Plot Area","Legend","Axis"], a:1},
-  {q:"CSS stands for:", o:["Cascading Style Sheets","Colourful Style Sheets","Creative Style System"], a:0}
-];
-
-const FILL_BANK = [
-  {q:"The most common number system is the ................ number system.", a:["decimal"]},
-  {q:"The base of the binary number system is ................ .", a:["2"]},
-  {q:"The base of the octal number system is ............... .", a:["8"]},
-  {q:"The hexadecimal number system consists of ............... digits.", a:["16"]},
-  {q:"In binary addition, 1 + 0 equals to ............. .", a:["1"]},
-  {q:"To perform multi-level sorting, click the ............... button from the Sort dialog box.", a:["add level"]},
-  {q:".................... is a way to filter data based on some specific conditions.", a:["custom filter"]},
-  {q:"................ is a tool for summarising and presenting the data.", a:["consolidation"]},
-  {q:"To filter data in Excel, click the .............. tab.", a:["data"]},
-  {q:"The Consolidate function is available in the ................. tab.", a:["data"]},
-  {q:"A picture showing numeric data is called ................ .", a:["chart"]},
-  {q:"Charts are easier to .................. and ............... .", a:["compare and understand","understand and compare"]},
-  {q:".................... identifies each data series in a unique colour or pattern.", a:["legend","legends"]},
-  {q:"The Chart Styles group is present in the ................... tab of the Ribbon.", a:["chart design","design"]},
-  {q:"The ........... and ............ tab display various chart tools.", a:["design and format","format and design"]},
-  {q:"A digit in the binary number system is called a __________.", a:["bit","bits"]},
-  {q:"_____ means arranging data in ascending or descending order.", a:["sorting"]},
-  {q:"An HTML document can be saved with the extension ____ or ____.", a:[".htm or .html",".html or .htm",".html",".htm"]}
-];
-
-const TF_BANK = [
-  {q:"The decimal number system consists of 10 digits.", a:true},
-  {q:"1 multiplied by 0 is equal to 1 in the binary number system.", a:false},
-  {q:"The hexadecimal number system has the base 16.", a:true},
-  {q:"A digit in the binary number system is called bits.", a:true},
-  {q:"The binary value of (2)₁₀ is 100.", a:false},
-  {q:"The octal number system has a base of 16.", a:false},
-  {q:"Conditional Formatting is available in the Home tab of Excel.", a:true},
-  {q:"A Pie Chart can show the contribution of each part to the total.", a:true},
-  {q:"An External Style Sheet is written directly inside an HTML element.", a:false}
-];
-
-const SHORT_BANK = [
-  {
-    q: "Which tab contains the conditional formatting option in MS Excel?",
-    ans: "The 'Home' tab (under the Styles group)."
-  },
-  {
-    q: "Define Data Point.",
-    ans: "A data point is a single value, bar, slice, or symbol in a chart that represents a single piece of data from a worksheet cell."
-  },
-  {
-    q: "What is the full form of WYSIWYG?",
-    ans: "WYSIWYG stands for 'What You See Is What You Get'."
-  },
-  {
-    q: "In how many ways can you sort the data in Excel?",
-    ans: "Data can be sorted in two primary ways: Single-level sorting and Multi-level sorting (in Ascending or Descending order)."
-  },
-  {
-    q: "Name the tabs on which Chart Tools are present.",
-    ans: "Chart Tools are present under the 'Design' (or 'Chart Design') 'Layout' and 'Format' tabs."
-   
-  },
-  {
-    q: "Which feature is used to highlight important data automatically in Excel?",
-    ans: "Conditional Formatting."
-  },
-  {
-    q: "Which feature combines data from multiple worksheets into a single worksheet?",
-    ans: "The Data Consolidation feature."
-  },
-  {
-    q: "What is Multi-level Sorting?",
-    ans: "Multi-level sorting is the process of sorting data on more than one column or field sequentially."
-  },
-  {
-    q: "Who developed the HTML standard and when?",
-    ans: "Tim Berners-Lee developed HTML in 1991."
-  },
-  {
-    q: "What are the three ways of applying CSS to an HTML document?",
-    ans: "1. Inline CSS (using style attribute)\n2. Internal CSS (using <style> in head)\n3. External CSS (linking a .css file)"
-  }
-];
-
-// Utility: Array shuffle
-function shuffle(arr) {
-  const res = [...arr];
-  for(let i = res.length - 1; i > 0; i--){
-    const j = Math.floor(Math.random() * (i + 1));
-    [res[i], res[j]] = [res[j], res[i]];
-  }
-  return res;
-}
-
-// Timer
-let timerInterval = null;
-let seconds = 0;
-function startTimer() {
-  clearInterval(timerInterval);
-  seconds = 0;
-  timerInterval = setInterval(() => {
-    seconds++;
-    const m = String(Math.floor(seconds / 60)).padStart(2, '0');
-    const s = String(seconds % 60).padStart(2, '0');
-    document.getElementById("timeElapsed").innerText = `${m}:${s}`;
-  }, 1000);
-}
-
-// Render dynamic components
-function render() {
-  document.getElementById("resultModal").style.display = "none";
-
-  renderMCQs(shuffle(MCQ_BANK));
-  renderFills(shuffle(FILL_BANK));
-  renderTFs(shuffle(TF_BANK));
-  renderShorts(shuffle(SHORT_BANK));
-
-  startTimer();
-  updateProgress();
-  window.scrollTo({top: 0, behavior: "smooth"});
-}
-
-function renderMCQs(items) {
-  const box = document.getElementById("mcqBox");
-  box.innerHTML = "";
-  document.getElementById("mcqCount").innerText = `${items.length} Questions`;
-
-  items.forEach((item, i) => {
-    const card = document.createElement("div");
-    card.className = "question-card";
-    card.id = `mcq-card-${i}`;
-    card.dataset.correct = item.a;
-
-    let opts = item.o.map((opt, oIdx) => `
-      <label class="option-label" onclick="selectRadio(this, 'mcq-card-${i}')">
-        <input type="radio" name="mcq_${i}" value="${oIdx}" onchange="updateProgress()">
-        <span><strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt}</span>
-      </label>
-    `).join("");
-
-    card.innerHTML = `
-      <div class="q-header">
-        <span class="q-title">Q${i+1}. ${item.q}</span>
-        <span class="q-status" id="mcq-status-${i}">Pending</span>
-      </div>
-      <div class="options-grid">${opts}</div>
-      <div class="feedback-box" id="mcq-feed-${i}"></div>
-    `;
-    box.appendChild(card);
-  });
-}
-
-function renderFills(items) {
-  const box = document.getElementById("fillBox");
-  box.innerHTML = "";
-  document.getElementById("fillCount").innerText = `${items.length} Questions`;
-
-  items.forEach((item, i) => {
-    const card = document.createElement("div");
-    card.className = "question-card";
-    card.id = `fill-card-${i}`;
-    card.dataset.answers = JSON.stringify(item.a);
-
-    card.innerHTML = `
-      <div class="q-header">
-        <span class="q-title">Q${i+1}. ${item.q}</span>
-        <span class="q-status" id="fill-status-${i}">Pending</span>
-      </div>
-      <input type="text" placeholder="Type your answer here..." oninput="onTextInput(this, 'fill-card-${i}', 'fill-status-${i}')">
-      <div class="feedback-box" id="fill-feed-${i}"></div>
-    `;
-    box.appendChild(card);
-  });
-}
-
-function renderTFs(items) {
-  const box = document.getElementById("tfBox");
-  box.innerHTML = "";
-  document.getElementById("tfCount").innerText = `${items.length} Questions`;
-
-  items.forEach((item, i) => {
-    const card = document.createElement("div");
-    card.className = "question-card";
-    card.id = `tf-card-${i}`;
-    card.dataset.correct = item.a;
-
-    card.innerHTML = `
-      <div class="q-header">
-        <span class="q-title">Q${i+1}. ${item.q}</span>
-        <span class="q-status" id="tf-status-${i}">Pending</span>
-      </div>
-      <div class="options-grid">
-        <label class="option-label" onclick="selectRadio(this, 'tf-card-${i}')">
-          <input type="radio" name="tf_${i}" value="true" onchange="updateProgress()">
-          <span>✓ True</span>
-        </label>
-        <label class="option-label" onclick="selectRadio(this, 'tf-card-${i}')">
-          <input type="radio" name="tf_${i}" value="false" onchange="updateProgress()">
-          <span>✗ False</span>
-        </label>
-      </div>
-      <div class="feedback-box" id="tf-feed-${i}"></div>
-    `;
-    box.appendChild(card);
-  });
-}
-
-function renderShorts(items) {
-  const box = document.getElementById("shortBox");
-  box.innerHTML = "";
-  document.getElementById("shortCount").innerText = `${items.length} Questions`;
-
-  items.forEach((item, i) => {
-    const card = document.createElement("div");
-    card.className = "question-card";
-    card.id = `short-card-${i}`;
-
-    card.innerHTML = `
-      <div class="q-header">
-        <span class="q-title">Q${i+1}. ${item.q}</span>
-        <span class="q-status" id="short-status-${i}">Self-Check</span>
-      </div>
-      <textarea placeholder="Write key points of your answer..." oninput="onTextInput(this, 'short-card-${i}', 'short-status-${i}')"></textarea>
+    <div class="student-info">
       <div>
-        <span class="model-answer-toggle" onclick="toggleAnswer('model-${i}')">💡 Reveal Model Answer</span>
-        <div class="model-answer" id="model-${i}">${item.ans.replace(/\n/g, '<br>')}</div>
+        <label for="studentName">Student Name</label>
+        <input type="text" id="studentName" placeholder="Enter your full name" />
       </div>
-    `;
-    box.appendChild(card);
-  });
-}
+      <div>
+        <label for="studentClass">Class & Section</label>
+        <input type="text" id="studentClass" placeholder="e.g., V - A" />
+      </div>
+      <div>
+        <label for="studentRoll">Roll No.</label>
+        <input type="text" id="studentRoll" placeholder="e.g., 12" />
+      </div>
+    </div>
 
-// Interactive helper for radio choices
-function selectRadio(elem, cardId) {
-  const card = document.getElementById(cardId);
-  card.querySelectorAll(".option-label").forEach(l => l.classList.remove("selected"));
-  elem.classList.add("selected");
+    <div id="resultBox">
+      <h3 id="scoreText"></h3>
+      <p id="scoreDetails"></p>
+    </div>
 
-  const status = card.querySelector(".q-status");
-  if(status) {
-    status.innerText = "Answered";
-    status.classList.add("done");
-  }
-  card.classList.add("answered");
-  updateProgress();
-}
+    <form id="quizForm">
+      <!-- Section 1: MCQ -->
+      <div class="section-card">
+        <div class="section-header">
+          <h2>1) Multiple Choice Questions</h2>
+          <span class="marks-badge">1 × 5 = 5</span>
+        </div>
 
-function onTextInput(input, cardId, statusId) {
-  const status = document.getElementById(statusId);
-  const card = document.getElementById(cardId);
-  if (input.value.trim().length > 0) {
-    status.innerText = "Answered";
-    status.classList.add("done");
-    card.classList.add("answered");
-  } else {
-    status.innerText = "Pending";
-    status.classList.remove("done");
-    card.classList.remove("answered");
-  }
-  updateProgress();
-}
+        <div class="question" id="q-m1">
+          <div class="q-title">a) _________ are vertical and horizontal guides.</div>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="m1" value="Slides" /> i) Slides</label>
+            <label class="option-label"><input type="radio" name="m1" value="Rulers" /> ii) Rulers</label>
+            <label class="option-label"><input type="radio" name="m1" value="None of these" /> iii) None of these</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
 
-function toggleAnswer(id) {
-  const el = document.getElementById(id);
-  el.style.display = (el.style.display === "block") ? "none" : "block";
-}
+        <div class="question" id="q-m2">
+          <div class="q-title">b) The slide number tells the _______________ of the slides in a presentation.</div>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="m2" value="Pages" /> i) Pages</label>
+            <label class="option-label"><input type="radio" name="m2" value="Position" /> ii) Position</label>
+            <label class="option-label"><input type="radio" name="m2" value="Status" /> iii) Status</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
 
-// Progress calculation
-function updateProgress() {
-  const totalObj = document.querySelectorAll("#mcqBox .question-card, #fillBox .question-card, #tfBox .question-card").length;
-  let answered = 0;
+        <div class="question" id="q-m3">
+          <div class="q-title">c) To delete a slide, select the _________ option from the right-click menu.</div>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="m3" value="Delete" /> i) Delete</label>
+            <label class="option-label"><input type="radio" name="m3" value="Delete Slide" /> ii) Delete Slide</label>
+            <label class="option-label"><input type="radio" name="m3" value="Rename" /> iii) Rename</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
 
-  // MCQs
-  document.querySelectorAll("#mcqBox .question-card").forEach(c => {
-    if (c.querySelector("input:checked")) answered++;
-  });
-  // Fills
-  document.querySelectorAll("#fillBox .question-card").forEach(c => {
-    const val = c.querySelector("input").value.trim();
-    if (val) answered++;
-  });
-  // TF
-  document.querySelectorAll("#tfBox .question-card").forEach(c => {
-    if (c.querySelector("input:checked")) answered++;
-  });
+        <div class="question" id="q-m4">
+          <div class="q-title">d) The ______ group of the Home tab is used to make the text bold.</div>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="m4" value="Slides" /> i) Slides</label>
+            <label class="option-label"><input type="radio" name="m4" value="Font" /> ii) Font</label>
+            <label class="option-label"><input type="radio" name="m4" value="Paragraph" /> iii) Paragraph</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
 
-  const percent = totalObj > 0 ? Math.round((answered / totalObj) * 100) : 0;
-  document.getElementById("progressFill").style.width = percent + "%";
-  document.getElementById("progressText").innerText = `${answered} of ${totalObj} Objective Completed`;
-  document.getElementById("percentText").innerText = `${percent}%`;
-}
+        <div class="question" id="q-m5">
+          <div class="q-title">e) _____________ is a group of ready-made shapes.</div>
+          <div class="options">
+            <label class="option-label"><input type="radio" name="m5" value="Shapes" /> i) Shapes</label>
+            <label class="option-label"><input type="radio" name="m5" value="Picture" /> ii) Picture</label>
+            <label class="option-label"><input type="radio" name="m5" value="ClipArt" /> iii) ClipArt</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+      </div>
 
-// Check answers
-function cleanText(str) {
-  return str.toLowerCase().trim().replace(/[.,!?;:]/g, "").replace(/\s+/g, " ");
-}
+      <!-- Section 2: Fill in the Blanks -->
+      <div class="section-card">
+        <div class="section-header">
+          <h2>2) Fill in the Blanks</h2>
+          <span class="marks-badge">1 × 5 = 5</span>
+        </div>
 
-function submitTest() {
-  let score = 0;
-  let totalObjective = 0;
+        <div class="question" id="q-f1">
+          <div class="q-title">a) _________ displays the name of the presentation on which you are currently working. (1)</div>
+          <input type="text" class="fill-input" name="f1" placeholder="Type your answer..." autocomplete="off" />
+          <div class="feedback"></div>
+        </div>
 
-  // 1. Evaluate MCQs
-  document.querySelectorAll("#mcqBox .question-card").forEach((card, i) => {
-    totalObjective++;
-    const chosen = card.querySelector("input:checked");
-    const correctIdx = Number(card.dataset.correct);
-    const feed = document.getElementById(`mcq-feed-${i}`);
-    feed.className = "feedback-box show";
+        <div class="question" id="q-f2">
+          <div class="q-title">b) The ___________ tab is used to change the font colour. (1)</div>
+          <input type="text" class="fill-input" name="f2" placeholder="Type your answer..." autocomplete="off" />
+          <div class="feedback"></div>
+        </div>
 
-    const labels = card.querySelectorAll(".option-label");
-    const rightLabel = labels[correctIdx].innerText;
+        <div class="question" id="q-f3">
+          <div class="q-title">c) The __________ group of the Home tab is used to align the text. (1)</div>
+          <input type="text" class="fill-input" name="f3" placeholder="Type your answer..." autocomplete="off" />
+          <div class="feedback"></div>
+        </div>
 
-    if (chosen && Number(chosen.value) === correctIdx) {
-      score++;
-      feed.className += " correct-text";
-      feed.innerHTML = `✓ Correct! Good job.`;
-    } else {
-      feed.className += " wrong-text";
-      feed.innerHTML = `✗ Incorrect. Correct answer: <strong>${rightLabel}</strong>`;
-    }
-  });
+        <div class="question" id="q-f4">
+          <div class="q-title">d) ClipArt is found in the _____________ tab. (1)</div>
+          <input type="text" class="fill-input" name="f4" placeholder="Type your answer..." autocomplete="off" />
+          <div class="feedback"></div>
+        </div>
 
-  // 2. Evaluate Fills
-  document.querySelectorAll("#fillBox .question-card").forEach((card, i) => {
-    totalObjective++;
-    const userVal = cleanText(card.querySelector("input").value);
-    const validAnswers = JSON.parse(card.dataset.answers);
-    const feed = document.getElementById(`fill-feed-${i}`);
-    feed.className = "feedback-box show";
+        <div class="question" id="q-f5">
+          <div class="q-title">e) Microsoft PowerPoint comes with a ready-made picture gallery known as _______________. (1)</div>
+          <input type="text" class="fill-input" name="f5" placeholder="Type your answer..." autocomplete="off" />
+          <div class="feedback"></div>
+        </div>
+      </div>
 
-    const isMatch = validAnswers.some(ans => {
-      const target = cleanText(ans);
-      return userVal === target || (userVal.length > 2 && target.includes(userVal));
+      <!-- Section 3: True or False -->
+      <div class="section-card">
+        <div class="section-header">
+          <h2>3) Write True or False</h2>
+          <span class="marks-badge">1 × 5 = 5</span>
+        </div>
+
+        <div class="question" id="q-t1">
+          <div class="q-title">a) A text box is used to add text anywhere on your slide. (1)</div>
+          <div class="options inline">
+            <label class="option-label"><input type="radio" name="t1" value="True" /> True</label>
+            <label class="option-label"><input type="radio" name="t1" value="False" /> False</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question" id="q-t2">
+          <div class="q-title">b) You cannot insert a picture into a slide. (1)</div>
+          <div class="options inline">
+            <label class="option-label"><input type="radio" name="t2" value="True" /> True</label>
+            <label class="option-label"><input type="radio" name="t2" value="False" /> False</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question" id="q-t3">
+          <div class="q-title">c) Before deleting a slide, you must first select the slide you want to delete. (1)</div>
+          <div class="options inline">
+            <label class="option-label"><input type="radio" name="t3" value="True" /> True</label>
+            <label class="option-label"><input type="radio" name="t3" value="False" /> False</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question" id="q-t4">
+          <div class="q-title">d) You can add only one slide to a PowerPoint presentation. (1)</div>
+          <div class="options inline">
+            <label class="option-label"><input type="radio" name="t4" value="True" /> True</label>
+            <label class="option-label"><input type="radio" name="t4" value="False" /> False</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+
+        <div class="question" id="q-t5">
+          <div class="q-title">e) A font in MS PowerPoint can be formatted as in MS Word. (1)</div>
+          <div class="options inline">
+            <label class="option-label"><input type="radio" name="t5" value="True" /> True</label>
+            <label class="option-label"><input type="radio" name="t5" value="False" /> False</label>
+          </div>
+          <div class="feedback"></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-primary">Submit & Check Score</button>
+        <button type="button" class="btn-secondary" onclick="resetQuiz()">Reset Paper</button>
+        <button type="button" class="btn-outline" onclick="window.print()">Print Paper</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const answerKey = {
+      m1: { type: "radio", answers: ["Rulers"] },
+      m2: { type: "radio", answers: ["Position"] },
+      m3: { type: "radio", answers: ["Delete Slide"] },
+      m4: { type: "radio", answers: ["Font"] },
+      m5: { type: "radio", answers: ["Shapes"] },
+
+      f1: { type: "text", answers: ["title bar"], display: "Title Bar" },
+      f2: { type: "text", answers: ["home"], display: "Home" },
+      f3: { type: "text", answers: ["paragraph"], display: "Paragraph" },
+      f4: { type: "text", answers: ["insert"], display: "Insert" },
+      f5: { type: "text", answers: ["clipart", "clip art"], display: "ClipArt" },
+
+      t1: { type: "radio", answers: ["True"] },
+      t2: { type: "radio", answers: ["False"] },
+      t3: { type: "radio", answers: ["True"] },
+      t4: { type: "radio", answers: ["False"] },
+      t5: { type: "radio", answers: ["True"] }
+    };
+
+    const form = document.getElementById("quizForm");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      let score = 0;
+      const total = Object.keys(answerKey).length;
+
+      for (const [key, item] of Object.entries(answerKey)) {
+        const qBox = document.getElementById(`q-${key}`);
+        const feedback = qBox.querySelector(".feedback");
+        qBox.classList.remove("correct", "incorrect");
+
+        let userVal = "";
+        if (item.type === "radio") {
+          const checked = form.querySelector(`input[name="${key}"]:checked`);
+          userVal = checked ? checked.value.trim() : "";
+        } else {
+          const input = form.querySelector(`input[name="${key}"]`);
+          userVal = input ? input.value.trim().toLowerCase() : "";
+        }
+
+        const isCorrect =
+          item.type === "radio"
+            ? item.answers.includes(userVal)
+            : item.answers.includes(userVal);
+
+        if (isCorrect) {
+          score++;
+          qBox.classList.add("correct");
+          feedback.textContent = "✓ Correct!";
+        } else {
+          qBox.classList.add("incorrect");
+          const correctText = item.display || item.answers[0];
+          feedback.textContent = userVal
+            ? `✗ Incorrect. Correct answer: ${correctText}`
+            : `✗ Not answered. Correct answer: ${correctText}`;
+        }
+      }
+
+      const name = document.getElementById("studentName").value.trim() || "Student";
+      const pct = Math.round((score / total) * 100);
+      document.getElementById("scoreText").textContent = `${name}, you scored ${score} / ${total} (${pct}%)`;
+      document.getElementById("scoreDetails").textContent =
+        pct >= 80
+          ? "Excellent work! Keep it up."
+          : pct >= 50
+          ? "Good attempt! Review the highlighted answers above."
+          : "Keep practising! Check the correct answers highlighted below.";
+
+      const resultBox = document.getElementById("resultBox");
+      resultBox.style.display = "block";
+      resultBox.scrollIntoView({ behavior: "smooth", block: "center" });
     });
 
-    if (isMatch) {
-      score++;
-      feed.className += " correct-text";
-      feed.innerHTML = `✓ Correct! Expected: <strong>${validAnswers[0]}</strong>`;
-    } else {
-      feed.className += " wrong-text";
-      feed.innerHTML = `✗ Incorrect. Expected answer: <strong>${validAnswers.join(" or ")}</strong>`;
+    function resetQuiz() {
+      form.reset();
+      document.querySelectorAll(".question").forEach((q) => {
+        q.classList.remove("correct", "incorrect");
+        q.querySelector(".feedback").textContent = "";
+      });
+      document.getElementById("resultBox").style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
-  });
-
-  // 3. Evaluate True / False
-  document.querySelectorAll("#tfBox .question-card").forEach((card, i) => {
-    totalObjective++;
-    const chosen = card.querySelector("input:checked");
-    const correctVal = card.dataset.correct === "true";
-    const feed = document.getElementById(`tf-feed-${i}`);
-    feed.className = "feedback-box show";
-
-    if (chosen && (chosen.value === "true") === correctVal) {
-      score++;
-      feed.className += " correct-text";
-      feed.innerHTML = `✓ Correct! The statement is indeed <strong>${correctVal ? 'True' : 'False'}</strong>.`;
-    } else {
-      feed.className += " wrong-text";
-      feed.innerHTML = `✗ Incorrect. This statement is <strong>${correctVal ? 'True' : 'False'}</strong>.`;
-    }
-  });
-
-  // Results display
-  const resultModal = document.getElementById("resultModal");
-  resultModal.style.display = "block";
-  document.getElementById("finalScore").innerText = score;
-  document.getElementById("finalMax").innerText = `/ ${totalObjective}`;
-
-  const pct = Math.round((score / totalObjective) * 100);
-  const title = document.getElementById("resultTitle");
-  if (pct >= 80) {
-    title.innerText = "🌟 Outstanding Performance!";
-    confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
-  } else if (pct >= 50) {
-    title.innerText = "👍 Good Effort! Keep Practicing.";
-  } else {
-    title.innerText = "📚 Needs Improvement. Review Answers Below.";
-  }
-
-  resultModal.scrollIntoView({ behavior: "smooth", block: "center" });
-}
-
-// Section Filter
-function filterSection(secClass, btn) {
-  document.querySelectorAll(".filter-tab").forEach(t => t.classList.remove("active"));
-  btn.classList.add("active");
-
-  const sections = document.querySelectorAll(".section");
-  if (secClass === 'all') {
-    sections.forEach(s => s.style.display = "block");
-  } else {
-    sections.forEach(s => {
-      s.style.display = s.classList.contains(secClass) ? "block" : "none";
-    });
-  }
-}
-
-function resetForm() {
-  document.getElementById("testForm").reset();
-  document.querySelectorAll(".feedback-box").forEach(b => { b.className = "feedback-box"; b.innerHTML = ""; });
-  document.querySelectorAll(".option-label").forEach(l => l.classList.remove("selected"));
-  document.querySelectorAll(".question-card").forEach(c => c.classList.remove("answered"));
-  document.querySelectorAll(".q-status").forEach(s => { s.innerText = "Pending"; s.classList.remove("done"); });
-  document.getElementById("resultModal").style.display = "none";
-  updateProgress();
-}
-
-function newTest() {
-  resetForm();
-  render();
-}
-
-// Initialize on page load
-render();
-</script>
+  </script>
 </body>
 </html>
