@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 7 Mathematics Olympiad – Practice Test</title>
+<style>
+:root{--navy:#17243b;--orange:#e66b3d;--gold:#e5a72f;--bg:#f4f6fa;--ink:#202938;--muted:#687386;--line:#dce2eb;--green:#16845b;--red:#c34444;--amber:#d97706}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.5}
+header{background:linear-gradient(120deg,#17243b,#263c5d);color:#fff;padding:24px 16px}
+.wrap{max-width:1050px;margin:auto}
+header .tag{color:#ffd29c;font-size:.78rem;font-weight:bold;letter-spacing:2px}
+h1{margin:6px 0;font-size:clamp(1.5rem,4vw,2.35rem)}
+header p{margin:4px 0;color:#e4eaf2}
+.meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.meta span{background:#ffffff18;border:1px solid #ffffff35;border-radius:20px;padding:6px 12px;font-size:.88rem}
+main{max-width:1050px;margin:20px auto;padding:0 14px 40px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;margin-bottom:15px;box-shadow:0 3px 12px #15243b0a}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.row label{font-weight:bold}
+.row input{padding:10px 12px;border:1px solid #cbd3df;border-radius:8px;font-size:.95rem;min-width:190px;flex:1}
+.timer-box{display:flex;align-items:center;gap:8px;margin-left:auto}
+.timer{background:#fff2e9;color:#a74420;border-radius:9px;padding:9px 13px;font-weight:bold;font-variant-numeric:tabular-nums}
+.instructions{color:var(--muted);font-size:.9rem;margin:8px 0 0}
+.progressbar{height:8px;background:#e9edf3;border-radius:20px;overflow:hidden;margin-top:12px}
+.progressbar div{height:100%;width:0;background:var(--orange);transition:width .25s ease}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.filter-btn{padding:7px 14px;border-radius:20px;border:1px solid var(--line);background:#f3f6fa;color:var(--navy);font-size:.88rem;font-weight:bold;cursor:pointer}
+.filter-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.section-title{display:flex;align-items:center;gap:10px;margin:24px 0 12px;color:var(--navy);font-size:1.1rem}
+.section-title b{background:var(--orange);color:#fff;border-radius:7px;padding:5px 10px}
+.question{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin:10px 0;transition:border-color .2s}
+.question.flagged{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber)33}
+.qhead{display:flex;gap:10px;align-items:flex-start}
+.qnum{background:#edf1f7;color:#233a5a;border-radius:7px;padding:3px 9px;font-weight:bold;white-space:nowrap}
+.qtext{font-weight:600;flex:1}
+.flag-btn{background:#fff;border:1px solid #d7dfe9;color:var(--muted);border-radius:7px;padding:4px 9px;font-size:.78rem;cursor:pointer;white-space:nowrap}
+.flag-btn.active{background:#fef3c7;border-color:var(--amber);color:#92400e;font-weight:bold}
+.skill{font-size:.7rem;color:#a6532d;text-transform:uppercase;letter-spacing:.6px;margin:8px 0}
+.diagram{margin:12px 0;padding:10px;background:#fbfcfe;border:1px solid #e3e8f0;border-radius:9px}
+.diagram svg{display:block;width:100%;height:auto;max-height:190px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.option{display:flex;gap:9px;align-items:flex-start;border:1px solid #dce2eb;border-radius:9px;padding:10px;cursor:pointer;background:#fff;transition:background .15s,border-color .15s}
+.option:hover{border-color:#e38a61;background:#fffaf7}
+.option input{margin-top:4px;accent-color:var(--orange)}
+.option.correct{border-color:var(--green);background:#eaf7f1}
+.option.wrong{border-color:var(--red);background:#fff0f0}
+.explanation{display:none;margin-top:10px;padding:10px 12px;background:#f2f7fb;border-left:3px solid #6685ad;border-radius:6px;font-size:.9rem}
+.question.review .explanation{display:block}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:22px 0}
+button{border:0;border-radius:9px;padding:11px 16px;font-size:.95rem;font-weight:bold;cursor:pointer}
+.small-btn{padding:8px 12px;font-size:.82rem;border-radius:8px}
+.primary{background:var(--orange);color:#fff}
+.secondary{background:#e8edf4;color:#24354f}
+.danger{background:#fff0f0;color:#a63232}
+button:disabled{opacity:.5;cursor:not-allowed}
+#result{display:none}
+.score{font-size:2rem;font-weight:bold;color:var(--green)}
+.resultgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}
+.resultgrid div{background:#f3f6fa;border-radius:9px;padding:10px;text-align:center}
+.resultgrid strong{display:block;font-size:1.3rem}
+.navgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:12px}
+.navgrid button{padding:7px 2px;font-size:.8rem;background:#edf1f6;color:#263b5b;border:1px solid transparent}
+.navgrid button.answered{background:#dcefe7;color:#126747}
+.navgrid button.flagged{border-color:var(--amber);background:#fef3c7;color:#92400e}
+.navgrid button.is-correct{background:#16845b;color:#fff}
+.navgrid button.is-wrong{background:#c34444;color:#fff}
+.hidden{display:none !important}
+footer{text-align:center;color:#778196;font-size:.82rem;padding:22px}
+@media(max-width:600px){.options{grid-template-columns:1fr}.resultgrid{grid-template-columns:repeat(2,1fr)}.navgrid{grid-template-columns:repeat(8,1fr)}.timer-box{margin-left:0}}
+@media print{header{background:#fff;color:#111;border-bottom:2px solid #222}header p,header .tag{color:#333}.meta span{border:1px solid #aaa;color:#111}.panel{box-shadow:none}.timer-box,.actions,.navgrid,.filters,.flag-btn{display:none}.question{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="tag">SKILL-BASED • EXPERIENTIAL • OLYMPIAD PRACTICE</div>
+<h1>International Mathematics Olympiad – Class 7</h1>
+<p>Interactive Practice Test • Set A (AY 2026–27 Pattern)</p>
+<div class="meta"><span>40 Questions</span><span>50 Minutes</span><span>1 Mark Each</span><span>No Negative Marking</span><span>4 Sections</span></div>
+</div></header>
+
+<main>
+<section class="panel">
+  <div class="row">
+    <label for="student">Student Name</label>
+    <input id="student" placeholder="Enter your full name">
+    <label for="school">School</label>
+    <input id="school" placeholder="School name (optional)">
+    <div class="timer-box">
+      <div class="timer" id="timer">Time Left: 50:00</div>
+      <button type="button" class="secondary small-btn" id="pauseBtn" onclick="togglePause()">Pause</button>
+    </div>
+  </div>
+  <p class="instructions">Read each question carefully and choose one correct answer. Use the Flag button to mark questions for review. The test auto-submits when the timer reaches zero.</p>
+  <div class="progressbar"><div id="progress"></div></div>
+  <div class="instructions" id="progressText">0 of 40 answered • 0 flagged</div>
+  <div class="filters" id="sectionFilters">
+    <button type="button" class="filter-btn active" onclick="filterSection('ALL',this)">All Sections</button>
+    <button type="button" class="filter-btn" onclick="filterSection('A',this)">Section A (1–10)</button>
+    <button type="button" class="filter-btn" onclick="filterSection('B',this)">Section B (11–20)</button>
+    <button type="button" class="filter-btn" onclick="filterSection('C',this)">Section C (21–30)</button>
+    <button type="button" class="filter-btn" onclick="filterSection('D',this)">Section D (31–40)</button>
+    <button type="button" class="filter-btn hidden" id="wrongFilterBtn" onclick="filterWrong(this)">Show Wrong / Unanswered Only</button>
+  </div>
+</section>
+
+<section class="panel">
+  <strong>Question Navigator</strong>
+  <p class="instructions">Green = answered • Amber = flagged • Click any number to jump to that question.</p>
+  <div class="navgrid" id="navigator"></div>
+</section>
+
+<div id="paper"></div>
+
+<div class="actions">
+  <button type="button" class="secondary" onclick="window.print()">Print Question Paper</button>
+  <button type="button" class="primary" id="submitBtn" onclick="submitTest()">Submit Test</button>
+  <button type="button" class="danger" onclick="resetTest()">Reset Test</button>
+</div>
+
+<section class="panel" id="result">
+  <h2>Test Result</h2>
+  <div class="score" id="score"></div>
+  <div id="studentResult"></div>
+  <div class="resultgrid" id="breakdown"></div>
+  <p id="feedback"></p>
+  <button type="button" class="secondary" onclick="window.print()">Print Result / Save as PDF</button>
+</section>
+
+<footer>Prepared as a GitHub Pages-ready interactive practice test • Class 7 Mathematics</footer>
+</main>
+
+<script>
+const questions = [
+  {section:"A",title:"FOUNDATIONAL SKILLS",skill:"Conceptual discrimination",q:"Four score cards sit on the number line: A = −8, B = 6, C = −3, D = −4. The final score is S = A − B × C + D. Using the correct order of operations, what is S?",o:["6","38","−30","10"],a:0,e:"First multiply: B × C = 6 × (−3) = −18. Then S = −8 − (−18) + (−4) = −8 + 18 − 4 = 6."},
+  {section:"A",title:"FOUNDATIONAL SKILLS",skill:"Pattern generalisation",q:"A toy frog's first hop is 3/4 m and its second is 1/2 m. Each hop is exactly 2/3 as long as the hop before. What is the TOTAL length of the first three hops?",o:["1 1/4 m","1 1/2 m","1 7/12 m","5/9 m"],a:2,e:"Hop 1 = 3/4 m, Hop 2 = 1/2 m, Hop 3 = (2/3) × (1/2) = 1/3 m. Total = 3/4 + 1/2 + 1/3 = (9 + 6 + 4)/12 = 19/12 = 1 7/12 m."},
+  {section:"A",title:"FOUNDATIONAL SKILLS",skill:"Number sense and structural reasoning",q:"Light travels at 3 × 10⁵ km/s. A signal travels for 2 × 10² seconds. How far does it travel, written in standard form?",o:["6 × 10¹⁰ km","6 × 10⁷ km","5 × 10⁷ km","1.5 × 10³ km"],a:1,e:"Distance = speed × time = (3 × 10⁵) × (2 × 10²) = 6 × 10^(5+2) = 6 × 10⁷ km."},
+  {section:"A",title:"FOUNDATIONAL SKILLS",skill:"Relationship mapping",q:"A choir has boys and girls in the ratio 5 : 4. When 9 more girls join, boys and girls become equal. How many BOYS are in the choir?",o:["54","36","81","45"],a:3,e:"Let boys = 5x and girls = 4x. Then 5x = 4x + 9, so x = 9. Number of boys = 5 × 9 = 45."},
+  {section:"A",title:"FOUNDATIONAL SKILLS",skill:"Representation fluency",q:"A trader buys 50 pens at ₹12 each. He sells 40 pens at ₹18 each and the remaining 10 pens at ₹6 each. Taking cost and all sales together, what is his overall profit percent?",o:["25%","30%","20%","50%"],a:1,e:"Total Cost = 50 × 12 = ₹600. Total Sales = (40 × 18) + (10 × 6) = 720 + 60 = ₹780. Profit = ₹180. Profit % = (180/600) × 100 = 30%."},
+  {section:"A",title:"FOUNDATIONAL SKILLS",skill:"Symbolic interpretation",q:"A rectangular garden has length (2x + 1) m and breadth (x + 4) m. Write its perimeter in simplest form and find it when x = 5.",o:["6x + 5, i.e. 35 m","3x + 5, i.e. 20 m","6x + 10, i.e. 40 m","99 m"],a:2,e:"Perimeter = 2[(2x + 1) + (x + 4)] = 2(3x + 5) = 6x + 10. When x = 5, perimeter = 6(5) + 10 = 40 m."},
+  {section:"A",title:"FOUNDATIONAL SKILLS",skill:"Logical classification",q:"Rita is now three times as old as Sam. In 6 years, Rita will be exactly twice as old as Sam. How old is SAM now?",o:["6 years","18 years","24 years","12 years"],a:0,e:"Let Sam's age be s, so Rita = 3s. In 6 years: 3s + 6 = 2(s + 6) ⇒ 3s + 6 = 2s + 12 ⇒ s = 6 years."},
+  {section:"A",title:"FOUNDATIONAL SKILLS",skill:"Sequential reasoning",q:"Two parallel lines l and m are cut by a transversal. The marked same-side interior angles are (2x + 20)° and (3x − 10)°. What is the angle (2x + 20)°?",o:["34°","92°","80°","88°"],a:3,e:"Co-interior angles sum to 180°: (2x + 20) + (3x − 10) = 180 ⇒ 5x + 10 = 180 ⇒ x = 34. Thus (2x + 20)° = 2(34) + 20 = 88°."},
+  {section:"A",title:"FOUNDATIONAL SKILLS",skill:"Estimation and reasonableness",q:"A triangle has sides 7 cm and 13 cm; the third side is x cm, a whole number. How many different values can x take?",o:["12 values","14 values","13 values","6 values"],a:2,e:"By triangle inequality: 13 − 7 < x < 13 + 7 ⇒ 6 < x < 20. Whole numbers from 7 to 19 = 13 values."},
+  {section:"A",title:"FOUNDATIONAL SKILLS",skill:"Multi-concept integration",q:"In kite ABCD, AB = AD and CB = CD, and diagonal AC is drawn. Given ∠BAC = 40° and ∠ABC = 110°, find ∠BCD.",o:["30°","60°","40°","70°"],a:1,e:"In △ABC, ∠ACB = 180° − (40° + 110°) = 30°. Diagonal AC bisects ∠BCD, so ∠BCD = 2 × 30° = 60°."},
+  {section:"B",title:"FUNCTIONAL SKILLS",skill:"Real-life application",q:"A fair spinner has 8 equal sectors numbered 1 to 8. It is spun once. What is the probability that it lands on a PRIME number OR a multiple of 3?",o:["1/4","3/4","1/2","5/8"],a:3,e:"Prime numbers: {2, 3, 5, 7}. Multiples of 3: {3, 6}. Union = {2, 3, 5, 6, 7} (5 outcomes). Probability = 5/8."},
+  {section:"B",title:"FUNCTIONAL SKILLS",skill:"Constraint-based problem solving",q:"On the grid, triangle T has vertex A at (1, 2). T is reflected in the x-axis, and the image is then reflected in the line x = 4. Where does A finally land?",o:["(7, −2)","(1, −2)","(7, 2)","(−1, −2)"],a:0,e:"Reflected in x-axis: (1, 2) → (1, −2). Reflected in x = 4: new x = 4 + (4 − 1) = 7. Final point: (7, −2)."},
+  {section:"B",title:"FUNCTIONAL SKILLS",skill:"Quantitative decision-making",q:"The net shows a closed box measuring 5 cm × 4 cm × 3 cm. How much card (total surface area) is needed?",o:["60 cm²","47 cm²","94 cm²","70 cm²"],a:2,e:"Total surface area = 2(lb + bh + hl) = 2(5×4 + 4×3 + 3×5) = 2(20 + 12 + 15) = 94 cm²."},
+  {section:"B",title:"FUNCTIONAL SKILLS",skill:"Measurement and unit sense",q:"Square pools are surrounded by a single ring of border tiles (1×1, 2×2 and 3×3 pools need 8, 12 and 16 tiles). How many border tiles does a 10 × 10 pool need?",o:["40 tiles","44 tiles","48 tiles","100 tiles"],a:1,e:"Pattern for an n × n pool is 4n + 4. For n = 10: 4(10) + 4 = 44 tiles."},
+  {section:"B",title:"FUNCTIONAL SKILLS",skill:"Resource optimisation",q:"Triangle ABC has base BC = 8 cm, with 60° at B and 45° at C. Find ∠A and the SHORTEST side.",o:["∠A = 105°; shortest AB","∠A = 75°; shortest BC","∠A = 75°; shortest AC","∠A = 75°; shortest AB"],a:3,e:"∠A = 180° − (60° + 45°) = 75°. The shortest side is opposite the smallest angle (45° at C), which is AB."},
+  {section:"B",title:"FUNCTIONAL SKILLS",skill:"Evidence-based decision-making",q:"A fan earns ₹300 profit and a cooler ₹500. Summer sales: 120 fans, 80 coolers. Winter sales: 40 fans, 20 coolers. In which season is total profit higher, and by how much?",o:["Summer, by ₹54,000","Winter, by ₹54,000","Summer, by ₹22,000","Summer, by ₹98,000"],a:0,e:"Summer = 120×300 + 80×500 = ₹76,000. Winter = 40×300 + 20×500 = ₹22,000. Higher in Summer by ₹54,000."},
+  {section:"B",title:"FUNCTIONAL SKILLS",skill:"Financial numeracy",q:"A jar holds 7 black and 8 white stones. Each turn, 2 stones come out: if SAME colour, 1 black goes in; if DIFFERENT, 1 white goes in. What colour is the last stone?",o:["Either colour — depends on order","White — majority at start","Black — white count stays even","White — last operation"],a:2,e:"Each turn changes the white count by 0 or −2, so its parity stays even. Starting from 8, it can never reach 1. The last stone must be black."},
+  {section:"B",title:"FUNCTIONAL SKILLS",skill:"Spatial visualisation",q:"On the number line, P = −7/3 and Q = 5/3 are marked, and two points divide PQ into three EQUAL parts. What is the point nearer to P?",o:["1/3","−1","−1/3","−11/3"],a:1,e:"Distance PQ = 5/3 − (−7/3) = 4. Each third is 4/3. Point nearer to P = −7/3 + 4/3 = −3/3 = −1."},
+  {section:"B",title:"FUNCTIONAL SKILLS",skill:"Transfer of learning",q:"A tank is 3/5 full. Two-thirds of its water is used; then 12 litres are poured in, and the tank is exactly 1/2 full. What is the full capacity?",o:["60 litres","20 litres","24 litres","40 litres"],a:3,e:"Remaining after using 2/3 = (1/3)(3/5) = 1/5 of tank. Adding 12 L fills from 1/5 to 1/2, so 3/10 of tank = 12 L ⇒ Capacity = 40 litres."},
+  {section:"B",title:"FUNCTIONAL SKILLS",skill:"Solution evaluation",q:"The units digits of powers of 3 repeat in the cycle 3, 9, 7, 1. Using this pattern, what is the units digit of 3²⁰²⁶?",o:["9","3","1","7"],a:0,e:"Cycle length is 4. Since 2026 ÷ 4 leaves remainder 2, the units digit matches 3² = 9."},
+  {section:"C",title:"FUTURISTIC SKILLS",skill:"Problem decomposition",q:"An isosceles triangle has base angles (x + 20)° each and apex angle (x − 10)°. What is the APEX angle?",o:["50°","70°","40°","60°"],a:2,e:"(x + 20) + (x + 20) + (x − 10) = 180 ⇒ 3x + 30 = 180 ⇒ x = 50. Apex angle = 50 − 10 = 40°."},
+  {section:"C",title:"FUTURISTIC SKILLS",skill:"Algorithmic reasoning",q:"In the figure, AB ∥ CD and point E between them makes a 'Z' bend. Given ∠BAE = 40° and ∠DCE = 30°, find ∠AEC.",o:["110°","70°","10°","35°"],a:1,e:"Draw a line through E parallel to AB and CD. By alternate interior angles, ∠AEC = 40° + 30° = 70°."},
+  {section:"C",title:"FUTURISTIC SKILLS",skill:"Pattern recognition for automation",q:"Side BC of triangle ABC is extended to D. The exterior angle ∠ACD = 5x°; the remote interior angles are (2x + 10)° and (x + 30)°. Find the INTERIOR angle at C.",o:["50°","100°","20°","80°"],a:3,e:"Exterior angle theorem: 5x = (2x + 10) + (x + 30) ⇒ 2x = 40 ⇒ x = 20. Exterior ∠ACD = 100°, so interior angle at C = 180° − 100° = 80°."},
+  {section:"C",title:"FUTURISTIC SKILLS",skill:"Data literacy",q:"Four triangles are listed by two sides and the included angle: Δ1 (5, 6, 40°), Δ2 (5, 6, 50°), Δ3 (6, 5, 40°), Δ4 (5, 7, 40°). Which TWO are certainly congruent by SAS?",o:["Δ1 and Δ3, by SAS","Δ1 and Δ2, by SAS","Δ1 and Δ4, by SAS","None"],a:0,e:"Δ1 and Δ3 both have sides 5 cm and 6 cm with an included angle of 40°, so they are congruent by SAS."},
+  {section:"C",title:"FUTURISTIC SKILLS",skill:"Predictive reasoning",q:"A town's population is 8,000. It rises 25% in year 1, then falls 20% in year 2. What is the population after two years?",o:["8,400","8,000","10,000","7,600"],a:1,e:"Year 1: 8,000 × 1.25 = 10,000. Year 2: 10,000 × 0.80 = 8,000 (0% net change)."},
+  {section:"C",title:"FUTURISTIC SKILLS",skill:"Systems thinking",q:"A shape is a 28 cm × 14 cm rectangle with a semicircle outward on each 14 cm side. Find the total area. (π = 22/7)",o:["469 cm²","392 cm²","546 cm²","700 cm²"],a:2,e:"Rectangle = 28 × 14 = 392 cm². Two semicircles = 1 circle (r = 7): (22/7)×7×7 = 154 cm². Total = 546 cm²."},
+  {section:"C",title:"FUTURISTIC SKILLS",skill:"Mathematical modelling",q:"Runs in five matches are 10, 18, x, 26, 14 with mean 18. Find x, then the MEDIAN.",o:["x = 22, median 20","x = 22, median 22","x = 18, median 18","x = 22, median 18"],a:3,e:"Sum = 18 × 5 = 90 ⇒ 68 + x = 90 ⇒ x = 22. Ordered set: 10, 14, 18, 22, 26 ⇒ Median = 18."},
+  {section:"C",title:"FUTURISTIC SKILLS",skill:"Optimisation under constraints",q:"Two dice are rolled and added. Naming one sum in advance, which gives the BEST chance, and what is it?",o:["Sum 7, probability 1/6","Sum 7, probability 1/11","Sum 6, probability 5/36","Sum 12, probability 1/36"],a:0,e:"Sum 7 occurs in 6 out of 36 equally likely outcomes: 6/36 = 1/6."},
+  {section:"C",title:"FUTURISTIC SKILLS",skill:"Adaptive strategy",q:"A pinwheel logo is a central square with four identical flaps, all swept the same way. Give its order of rotational symmetry and its number of mirror lines.",o:["Order 4, 4 lines","Order 4, 0 lines","Order 1, 0 lines","Order 8, 4 lines"],a:1,e:"It matches itself every 90° (order 4), but the same-direction swirl has no lines of mirror symmetry (0 lines)."},
+  {section:"C",title:"FUTURISTIC SKILLS",skill:"Innovation and design thinking",q:"The cross net (with 2 in the centre) folds into a cube. Which number lands on the face OPPOSITE the face marked 2?",o:["1","4","5","3"],a:1,e:"On the standard cross net, face 4 is separated from face 2 by face 5, so 4 folds opposite to 2."},
+  {section:"D",title:"21ST-CENTURY SKILLS",skill:"Critical evaluation",q:"Priya claims: 'Divisible by both 4 and 6 ⇒ divisible by 24.' Which number DISPROVES her claim?",o:["48","24","30","36"],a:3,e:"36 is divisible by both 4 and 6, but 36 is not divisible by 24."},
+  {section:"D",title:"21ST-CENTURY SKILLS",skill:"Argument analysis",q:"A student evaluates (−12) ÷ (−3) + 4 × (−2) − (−5) in four steps: Step 1: 4 + 4×(−2) − (−5); Step 2: 4 + (−8) − (−5); Step 3: 4 − 8 − 5; Step 4: −9. In which step does the FIRST mistake appear?",o:["Step 3","Step 2","Step 4","Step 1"],a:0,e:"In Step 3, −(−5) must become +5, not −5. So the first mistake is in Step 3."},
+  {section:"D",title:"21ST-CENTURY SKILLS",skill:"Evidence-based communication",q:"Two ribbons cover 5/8 and 7/11 of their boards. Which statement compares them correctly with a valid reason?",o:["They are equal — both just over half","5/8 is larger — smaller denominator","7/11 is larger — 7×8 = 56 > 5×11 = 55","7/11 is larger — both numbers bigger"],a:2,e:"Cross-multiplying gives 7×8 = 56 and 5×11 = 55. Since 56 > 55, 7/11 is larger."},
+  {section:"D",title:"21ST-CENTURY SKILLS",skill:"Mathematical communication",q:"A server display reads 3,40,00,000 files. Which is this number in correct standard form?",o:["34 × 10⁶","3.4 × 10⁷","3.4 × 10⁸","3.4 × 10⁶"],a:1,e:"3,40,00,000 = 34,000,000 = 3.4 × 10⁷."},
+  {section:"D",title:"21ST-CENTURY SKILLS",skill:"Collaborative decision-making",q:"Three friends invest ₹4,000, ₹6,000 and ₹5,000 and share ₹4,500 profit in the ratio of investments. How much MORE is the largest share than the smallest?",o:["₹1,200","₹300","₹0","₹600"],a:3,e:"Ratio = 4:6:5 (15 parts). Difference = (6−4)/15 × 4,500 = (2/15) × 4,500 = ₹600."},
+  {section:"D",title:"21ST-CENTURY SKILLS",skill:"Conflict resolution through evidence",q:"A saver compares two banks for ₹5,000: X pays 8% for 3 years, Y pays 10% for 2 years (simple interest). Which gives MORE, and by how much?",o:["Bank X, by ₹200","Bank Y","Equal","Bank X, by ₹1,200"],a:0,e:"Bank X SI = ₹1,200. Bank Y SI = ₹1,000. Bank X gives ₹200 more."},
+  {section:"D",title:"21ST-CENTURY SKILLS",skill:"Creative problem solving",q:"The puzzle card shows 3(2x − 4) − 2(x − 5). Simplify it fully, then find its value when x = 7.",o:["4x − 22, i.e. 6","4x − 2, i.e. 26","4x + 6, i.e. 34","8x − 2, i.e. 54"],a:1,e:"6x − 12 − 2x + 10 = 4x − 2. When x = 7, 4(7) − 2 = 26."},
+  {section:"D",title:"21ST-CENTURY SKILLS",skill:"Design improvement",q:"A balance is level: the left pan holds 3 boxes + 5 kg; the right holds 1 box + 17 kg. If each box weighs x kg, find x.",o:["3 kg","4 kg","6 kg","11 kg"],a:2,e:"3x + 5 = x + 17 ⇒ 2x = 12 ⇒ x = 6 kg."},
+  {section:"D",title:"21ST-CENTURY SKILLS",skill:"Ethical quantitative reasoning",q:"Three rods rise from point O on a straight edge, making angles (2x + 10)°, 3x° and (x − 10)° on the upper side. What is the LARGEST of the three?",o:["20°","30°","70°","90°"],a:3,e:"(2x + 10) + 3x + (x − 10) = 180 ⇒ 6x = 180 ⇒ x = 30. Angles are 70°, 90°, 20°. Largest = 90°."},
+  {section:"D",title:"21ST-CENTURY SKILLS",skill:"Metacognitive strategy selection",q:"Triangle ABC has AB = AC and ∠BAC = 100°. Point D on BC has AD = BD. Find ∠DAC.",o:["60°","40°","50°","30°"],a:0,e:"∠B = ∠C = (180−100)/2 = 40°. Since AD = BD, ∠DAB = ∠B = 40°. So ∠DAC = 100° − 40° = 60°."}
+];
+
+const letters = ["A","B","C","D"];
+let submitted = false, paused = false, remaining = 50*60, timerHandle;
+const flagged = new Set();
+
+function diagramHTML(i){
+  const d = {
+    1:`<svg viewBox="0 0 500 100"><path d="M30 70H470 M30 64V76 M230 64V76 M363 64V76 M452 64V76" stroke="#526783" stroke-width="2" fill="none"/><path d="M30 68Q130 0 230 68 M230 68Q296 25 363 68 M363 68Q407 40 452 68" stroke="#e66b3d" stroke-width="3" fill="none"/><g fill="#263b5b" text-anchor="middle" font-size="14"><text x="130" y="18">3/4 m</text><text x="296" y="34">1/2 m</text><text x="407" y="48">1/3 m</text><text x="30" y="94">Start</text></g></svg>`,
+    3:`<svg viewBox="0 0 500 120"><g font-size="15" fill="#263b5b"><text x="10" y="35">Boys</text><text x="10" y="88">Girls</text></g><g fill="#4d78a8"><rect x="85" y="12" width="65" height="32" rx="4"/><rect x="152" y="12" width="65" height="32" rx="4"/><rect x="219" y="12" width="65" height="32" rx="4"/><rect x="286" y="12" width="65" height="32" rx="4"/><rect x="353" y="12" width="65" height="32" rx="4"/></g><g fill="#e6a34a"><rect x="85" y="65" width="65" height="32" rx="4"/><rect x="152" y="65" width="65" height="32" rx="4"/><rect x="219" y="65" width="65" height="32" rx="4"/><rect x="286" y="65" width="65" height="32" rx="4"/></g><g fill="#fff" font-size="14" text-anchor="middle"><text x="118" y="34">1</text><text x="185" y="34">2</text><text x="252" y="34">3</text><text x="319" y="34">4</text><text x="386" y="34">5</text><text x="118" y="87">1</text><text x="185" y="87">2</text><text x="252" y="87">3</text><text x="319" y="87">4</text></g><text x="386" y="87" fill="#a74420" font-size="13">+9</text></svg>`,
+    5:`<svg viewBox="0 0 500 130"><rect x="140" y="25" width="220" height="80" fill="#eaf7f1" stroke="#16845b" stroke-width="3" rx="4"/><g fill="#17243b" font-size="15" text-anchor="middle"><text x="250" y="18">Length: (2x + 1) m</text><text x="250" y="70">GARDEN</text><text x="80" y="70">(x + 4) m</text></g></svg>`,
+    7:`<svg viewBox="0 0 500 130"><path d="M80 35H420 M80 95H420" stroke="#4d78a8" stroke-width="2.5"/><path d="M190 10L310 120" stroke="#e66b3d" stroke-width="3"/><g fill="#263b5b" font-size="14"><text x="235" y="55">(2x + 20)°</text><text x="260" y="88">(3x − 10)°</text><text x="428" y="40">l</text><text x="428" y="100">m</text></g></svg>`,
+    8:`<svg viewBox="0 0 500 135"><path d="M110 110L390 110L230 20Z" fill="#f7f9fc" stroke="#4d78a8" stroke-width="3"/><g fill="#263b5b" font-size="15" text-anchor="middle"><text x="155" y="58">7 cm</text><text x="325" y="58">13 cm</text><text x="250" y="130">x cm (whole number)</text></g></svg>`,
+    9:`<svg viewBox="0 0 500 160"><path d="M250 12L390 80L250 148L110 80Z" fill="#f4f7fb" stroke="#4d78a8" stroke-width="3"/><path d="M250 12V148" stroke="#e66b3d" stroke-width="2" stroke-dasharray="5 4"/><g fill="#263b5b" font-size="16"><text x="242" y="16">A</text><text x="400" y="85">B</text><text x="242" y="158">C</text><text x="92" y="85">D</text><text x="265" y="43">40°</text><text x="270" y="120">?</text></g></svg>`,
+    10:`<svg viewBox="0 0 500 145"><circle cx="250" cy="72" r="58" fill="#f7f9fc" stroke="#4d78a8" stroke-width="2"/><g stroke="#4d78a8" stroke-width="2"><path d="M250 14V130 M192 72H308 M209 31L291 113 M291 31L209 113"/></g><g fill="#263b5b" font-size="16" text-anchor="middle"><text x="250" y="34">1</text><text x="282" y="51">2</text><text x="292" y="77">3</text><text x="282" y="105">4</text><text x="250" y="119">5</text><text x="218" y="105">6</text><text x="208" y="77">7</text><text x="218" y="51">8</text></g></svg>`,
+    11:`<svg viewBox="0 0 500 160"><path d="M55 130H455 M95 145V12" stroke="#263b5b" stroke-width="2"/><path d="M375 12V145" stroke="#e66b3d" stroke-width="2" stroke-dasharray="5 4"/><circle cx="140" cy="50" r="5" fill="#e66b3d"/><text x="150" y="46" fill="#263b5b" font-size="15">A (1, 2)</text><text x="382" y="18" fill="#a74420" font-size="14">x = 4</text><text x="460" y="135" fill="#263b5b">x</text><text x="80" y="15" fill="#263b5b">y</text></svg>`,
+    12:`<svg viewBox="0 0 500 145"><path d="M120 48L300 48L365 15L185 15Z M120 48V120H300V48 M300 48L365 15V87L300 120" fill="#eaf0f7" stroke="#4d78a8" stroke-width="2.5"/><g fill="#263b5b" font-size="15"><text x="205" y="140">5 cm</text><text x="370" y="60">3 cm</text><text x="130" y="35">4 cm</text></g></svg>`,
+    13:`<svg viewBox="0 0 500 140"><rect x="175" y="8" width="150" height="120" fill="#e5a72f" stroke="#a66b16" stroke-width="2"/><rect x="205" y="38" width="90" height="60" fill="#b9d5ed" stroke="#4d78a8" stroke-width="2"/><g fill="#263b5b" font-size="14" text-anchor="middle"><text x="250" y="27">One-tile border</text><text x="250" y="73">Pool</text><text x="250" y="138">Illustration (not to scale)</text></g></svg>`,
+    14:`<svg viewBox="0 0 500 145"><path d="M110 120L390 120L285 15Z" fill="#f7f9fc" stroke="#4d78a8" stroke-width="3"/><g fill="#263b5b" font-size="15"><text x="90" y="140">B = 60°</text><text x="360" y="140">C = 45°</text><text x="290" y="16">A = ?</text></g></svg>`,
+    15:`<svg viewBox="0 0 500 150"><path d="M55 120H460 M55 120V12" stroke="#263b5b" stroke-width="2"/><g fill="#4d78a8"><rect x="125" y="35" width="42" height="85"/><rect x="300" y="90" width="42" height="30"/></g><g fill="#e6a34a"><rect x="170" y="60" width="42" height="60"/><rect x="345" y="105" width="42" height="15"/></g><g fill="#263b5b" font-size="13" text-anchor="middle"><text x="146" y="30">120</text><text x="191" y="55">80</text><text x="321" y="85">40</text><text x="366" y="100">20</text><text x="168" y="142">Summer</text><text x="343" y="142">Winter</text><text x="250" y="15">Blue: Fans • Amber: Coolers</text></g></svg>`,
+    16:`<svg viewBox="0 0 500 120"><rect x="180" y="15" width="140" height="90" rx="16" fill="#f7f9fc" stroke="#4d78a8" stroke-width="2.5"/><g fill="#202938"><circle cx="215" cy="42" r="8"/><circle cx="238" cy="42" r="8"/><circle cx="261" cy="42" r="8"/><circle cx="284" cy="42" r="8"/><circle cx="225" cy="65" r="8"/><circle cx="248" cy="65" r="8"/><circle cx="271" cy="65" r="8"/></g><g fill="#fff" stroke="#4d78a8" stroke-width="1.5"><circle cx="205" cy="88" r="8"/><circle cx="227" cy="88" r="8"/><circle cx="249" cy="88" r="8"/><circle cx="271" cy="88" r="8"/><circle cx="293" cy="88" r="8"/><circle cx="227" cy="18" r="0"/></g><text x="340" y="50" fill="#263b5b" font-size="14">7 Black</text><text x="340" y="75" fill="#263b5b" font-size="14">8 White</text></svg>`,
+    17:`<svg viewBox="0 0 500 90"><path d="M35 42H465" stroke="#263b5b" stroke-width="2"/><path d="M35 35V49 M105 35V49 M175 35V49 M245 35V49 M315 35V49 M385 35V49 M455 35V49" stroke="#263b5b" stroke-width="2"/><circle cx="105" cy="42" r="5" fill="#e66b3d"/><circle cx="385" cy="42" r="5" fill="#4d78a8"/><g fill="#263b5b" font-size="13" text-anchor="middle"><text x="105" y="20">P = −7/3</text><text x="385" y="20">Q = 5/3</text><text x="35" y="70">−3</text><text x="175" y="70">−1</text><text x="315" y="70">1</text><text x="455" y="70">3</text></g></svg>`,
+    18:`<svg viewBox="0 0 500 120"><rect x="195" y="12" width="110" height="96" fill="#f7f9fc" stroke="#263b5b" stroke-width="3"/><rect x="197" y="50" width="106" height="56" fill="#9bc7ec"/><line x1="190" y1="60" x2="310" y2="60" stroke="#e66b3d" stroke-width="2" stroke-dasharray="4 3"/><text x="320" y="56" fill="#263b5b" font-size="13">3/5 Full</text><text x="320" y="76" fill="#a74420" font-size="13">1/2 Mark</text></svg>`,
+    20:`<svg viewBox="0 0 500 145"><path d="M120 120L380 120L250 12Z" fill="#f7f9fc" stroke="#4d78a8" stroke-width="3"/><g fill="#263b5b" font-size="14"><text x="75" y="140">B: (x + 20)°</text><text x="335" y="140">C: (x + 20)°</text><text x="255" y="17">A: (x − 10)°</text></g></svg>`,
+    21:`<svg viewBox="0 0 500 120"><path d="M40 25H460 M40 100H460" stroke="#4d78a8" stroke-width="2.5"/><path d="M130 25L330 100L410 25" stroke="#e66b3d" stroke-width="3" fill="none"/><g fill="#263b5b" font-size="14"><text x="90" y="20">40°</text><text x="365" y="95">30°</text><text x="240" y="57">?</text><text x="465" y="20">l</text><text x="465" y="100">m</text></g></svg>`,
+    22:`<svg viewBox="0 0 500 140"><path d="M100 112L300 112L235 18Z" fill="#f7f9fc" stroke="#4d78a8" stroke-width="3"/><path d="M300 112H455" stroke="#4d78a8" stroke-width="3"/><g fill="#263b5b" font-size="14"><text x="225" y="16">A</text><text x="80" y="132">B</text><text x="300" y="132">C</text><text x="450" y="132">D</text><text x="125" y="102">(2x + 10)°</text><text x="250" y="102">(x + 30)°</text><text x="345" y="102">5x°</text></g></svg>`,
+    25:`<svg viewBox="0 0 500 140"><path d="M130 20H370 A50 50 0 0 1 370 120H130 A50 50 0 0 1 130 20Z" fill="#eaf0f7" stroke="#4d78a8" stroke-width="3"/><path d="M130 20V120 M370 20V120" stroke="#4d78a8" stroke-dasharray="5 4"/><g fill="#263b5b" font-size="15"><text x="225" y="15">28 cm</text><text x="380" y="75">r = 7 cm</text><text x="225" y="78">Rectangle</text></g></svg>`,
+    26:`<svg viewBox="0 0 500 130"><path d="M80 105H420" stroke="#263b5b" stroke-width="2"/><rect x="105" y="70" width="40" height="35" fill="#4d78a8"/><rect x="170" y="45" width="40" height="60" fill="#e6a34a"/><rect x="235" y="30" width="40" height="75" fill="#e2e8f0" stroke="#64748b" stroke-dasharray="4 3"/><rect x="300" y="18" width="40" height="87" fill="#16845b"/><rect x="365" y="58" width="40" height="47" fill="#c34444"/><g fill="#263b5b" font-size="13" text-anchor="middle"><text x="125" y="64">10</text><text x="190" y="39">18</text><text x="255" y="24">x</text><text x="320" y="14">26</text><text x="385" y="52">14</text><text x="125" y="122">M1</text><text x="190" y="122">M2</text><text x="255" y="122">M3</text><text x="320" y="122">M4</text><text x="385" y="122">M5</text></g></svg>`,
+    28:`<svg viewBox="0 0 500 140"><g transform="translate(250,70)"><rect x="-18" y="-18" width="36" height="36" fill="#4d78a8"/><polygon points="-18,-18 18,-18 45,-50" fill="#e66b3d"/><polygon points="18,-18 18,18 50,45" fill="#e6a34a"/><polygon points="18,18 -18,18 -45,50" fill="#e66b3d"/><polygon points="-18,18 -18,-18 -50,-45" fill="#e6a34a"/></g></svg>`,
+    29:`<svg viewBox="0 0 500 130"><g fill="#f7f9fc" stroke="#263b5b" stroke-width="2" font-size="15" text-anchor="middle"><rect x="160" y="45" width="38" height="38"/><text x="179" y="70" fill="#263b5b" stroke="none">1</text><rect x="198" y="45" width="38" height="38" fill="#ffe6d5"/><text x="217" y="70" fill="#a74420" stroke="none">2</text><rect x="236" y="45" width="38" height="38"/><text x="255" y="70" fill="#263b5b" stroke="none">5</text><rect x="274" y="45" width="38" height="38"/><text x="293" y="70" fill="#263b5b" stroke="none">4</text><rect x="198" y="7" width="38" height="38"/><text x="217" y="32" fill="#263b5b" stroke="none">3</text><rect x="198" y="83" width="38" height="38"/><text x="217" y="108" fill="#263b5b" stroke="none">6</text></g></svg>`,
+    37:`<svg viewBox="0 0 500 135"><path d="M250 18V110 M155 110H345 M250 18L205 110 M250 18L295 110 M75 58H205 M295 58H425" stroke="#4d78a8" stroke-width="3" fill="none"/><path d="M75 58L55 100H95Z M425 58L405 100H445Z" fill="#eaf0f7" stroke="#4d78a8" stroke-width="2"/><g fill="#263b5b" font-size="14" text-anchor="middle"><text x="140" y="48">3 boxes + 5 kg</text><text x="360" y="48">1 box + 17 kg</text></g></svg>`,
+    38:`<svg viewBox="0 0 500 130"><path d="M70 110H430" stroke="#263b5b" stroke-width="3"/><path d="M250 110L160 35 M250 110L340 35" stroke="#e66b3d" stroke-width="3"/><g fill="#263b5b" font-size="14" text-anchor="middle"><text x="165" y="92">(2x + 10)°</text><text x="250" y="55">3x°</text><text x="335" y="92">(x − 10)°</text><text x="250" y="126">O</text></g></svg>`,
+    39:`<svg viewBox="0 0 500 140"><path d="M110 115L390 115L250 22Z" fill="#f7f9fc" stroke="#4d78a8" stroke-width="3"/><path d="M250 22L205 115" stroke="#e66b3d" stroke-width="2.5"/><g fill="#263b5b" font-size="14"><text x="245" y="16">A (100°)</text><text x="90" y="125">B</text><text x="200" y="133">D</text><text x="398" y="125">C</text></g></svg>`
+  };
+  return d[i] ? `<div class="diagram" aria-label="Question diagram">${d[i]}</div>` : "";
+}
+
+function render(){
+  const paper=document.getElementById("paper"), nav=document.getElementById("navigator");
+  let last="";
+  questions.forEach((q,i)=>{
+    if(q.section!==last){
+      last=q.section;
+      paper.insertAdjacentHTML("beforeend",`<h2 class="section-title" data-sec="${last}" id="section-${last}"><b>SECTION ${last}</b> ${q.title}</h2>`);
+    }
+    const html=`<article class="question" data-sec="${q.section}" id="question-${i}">
+      <div class="qhead">
+        <span class="qnum">Q${i+1}</span>
+        <div class="qtext">${q.q}</div>
+        <button type="button" class="flag-btn" id="flag-${i}" onclick="toggleFlag(${i})">Flag</button>
+      </div>
+      <div class="skill">${q.skill}</div>
+      ${diagramHTML(i)}
+      <div class="options">${q.o.map((v,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}" onchange="updateProgress()"> <span><b>${letters[j]}.</b> ${v}</span></label>`).join("")}</div>
+      <div class="explanation"></div>
+    </article>`;
+    paper.insertAdjacentHTML("beforeend",html);
+    nav.insertAdjacentHTML("beforeend",`<button type="button" id="nav-${i}" onclick="jumpTo(${i})">${i+1}</button>`);
+  });
+}
+
+function jumpTo(i){
+  const el=document.getElementById(`question-${i}`);
+  if(el.classList.contains("hidden")) filterSection("ALL", document.querySelector("#sectionFilters .filter-btn"));
+  el.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function toggleFlag(i){
+  if(submitted) return;
+  const card=document.getElementById(`question-${i}`), btn=document.getElementById(`flag-${i}`), nav=document.getElementById(`nav-${i}`);
+  if(flagged.has(i)){ flagged.delete(i); card.classList.remove("flagged"); btn.classList.remove("active"); btn.textContent="Flag"; nav.classList.remove("flagged"); }
+  else { flagged.add(i); card.classList.add("flagged"); btn.classList.add("active"); btn.textContent="Flagged"; nav.classList.add("flagged"); }
+  updateProgress();
+}
+
+function filterSection(sec, btn){
+  document.querySelectorAll("#sectionFilters .filter-btn").forEach(b=>b.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+  document.querySelectorAll(".question, .section-title").forEach(el=>{
+    if(sec==="ALL" || el.dataset.sec===sec) el.classList.remove("hidden");
+    else el.classList.add("hidden");
+  });
+}
+
+function filterWrong(btn){
+  document.querySelectorAll("#sectionFilters .filter-btn").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  document.querySelectorAll(".section-title").forEach(el=>el.classList.add("hidden"));
+  questions.forEach((q,i)=>{
+    const card=document.getElementById(`question-${i}`);
+    const chosen=document.querySelector(`input[name="q${i}"]:checked`);
+    const ok = chosen && Number(chosen.value)===q.a;
+    card.classList.toggle("hidden", ok);
+  });
+}
+
+function updateProgress(){
+  let count=0;
+  questions.forEach((q,i)=>{
+    const checked=document.querySelector(`input[name="q${i}"]:checked`);
+    const b=document.getElementById(`nav-${i}`);
+    if(checked){count++;b.classList.add("answered")}else b.classList.remove("answered");
+  });
+  document.getElementById("progress").style.width=(count/40*100)+"%";
+  document.getElementById("progressText").textContent=`${count} of 40 answered • ${flagged.size} flagged`;
+}
+
+function togglePause(){
+  if(submitted) return;
+  paused=!paused;
+  document.getElementById("pauseBtn").textContent=paused?"Resume":"Pause";
+}
+
+function tick(){
+  if(paused || submitted) return;
+  remaining--;
+  const m=Math.floor(remaining/60), s=remaining%60;
+  document.getElementById("timer").textContent=`Time Left: ${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+  if(remaining<=0){clearInterval(timerHandle);submitTest(true)}
+}
+
+function submitTest(auto=false){
+  if(submitted) return;
+  const answered=questions.filter((q,i)=>document.querySelector(`input[name="q${i}"]:checked`)).length;
+  if(!auto && answered<40 && !confirm(`You have answered ${answered} out of 40 questions. Submit anyway?`)) return;
+  submitted=true; clearInterval(timerHandle);
+  document.getElementById("pauseBtn").disabled=true;
+  document.getElementById("wrongFilterBtn").classList.remove("hidden");
+  let total=0, sections={A:0,B:0,C:0,D:0};
+  questions.forEach((q,i)=>{
+    const chosen=document.querySelector(`input[name="q${i}"]:checked`), selected=chosen?Number(chosen.value):-1;
+    const card=document.getElementById(`question-${i}`), labels=card.querySelectorAll(".option"), nav=document.getElementById(`nav-${i}`);
+    labels.forEach((lab,j)=>{
+      if(j===q.a) lab.classList.add("correct");
+      if(j===selected && selected!==q.a) lab.classList.add("wrong");
+      lab.querySelector("input").disabled=true;
+    });
+    const ok = selected===q.a;
+    if(ok){ total++; sections[q.section]++; nav.classList.add("is-correct"); }
+    else { nav.classList.add("is-wrong"); }
+    card.classList.add("review");
+    card.querySelector(".explanation").innerHTML=`<b>${ok?"Correct!":"Correct answer: "+letters[q.a]}</b> — ${q.e}`;
+  });
+  document.getElementById("score").textContent=`${total} / 40 (${(total/40*100).toFixed(1)}%)`;
+  document.getElementById("studentResult").textContent=`Student: ${document.getElementById("student").value||"Not entered"}${auto?" • Auto-submitted when time ended.":""}`;
+  document.getElementById("breakdown").innerHTML=Object.keys(sections).map(k=>`<div><strong>${sections[k]} / 10</strong>Section ${k}</div>`).join("");
+  document.getElementById("feedback").textContent=total>=36?"Excellent performance!":total>=28?"Very good! Review the explanations for mistakes.":total>=20?"Good effort. Practise the topics you missed.":"Keep practising. Review each explanation and try again.";
+  document.getElementById("result").style.display="block";
+  document.getElementById("submitBtn").disabled=true;
+  document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+
+function resetTest(){ if(!confirm("Clear all answers and restart the test?")) return; location.reload(); }
+
+render();
+updateProgress();
+timerHandle=setInterval(tick,1000);
+</script>
+</body>
+</html>
